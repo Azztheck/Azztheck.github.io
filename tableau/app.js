@@ -10,7 +10,8 @@ const PROJETS = [
 const FILES = ['TODO.md','PLAN.md','DECISIONS.md','etat/noe.md','etat/alexis.md','JOURNAL.md'];
 const NOMS = {N:'Noé', A:'Alexis'};
 const LOGINS = {Azztheck:'N', 'hades-x':'A'};
-const TABS = [['todo','To-do'],['plan','Plan'],['dec','Décisions'],['etat','Où on en est'],['journal','Journal']];
+const TABS = [['todo','To-do'],['plan','Plan'],['docs','Docs'],['dec','Décisions'],['etat','Où on en est'],['journal','Journal']];
+const DOCS = new Map(); // sha -> texte (chargé à la demande)
 
 const ls = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 let CFG = ls('tab-cfg', {});
@@ -35,28 +36,36 @@ async function getFile(repo, path) {
 }
 
 /* ======================= synchro (seulement quand la page est ouverte) ======================= */
-let syncing = false, lastSync = 0;
+let syncing = false, lastSync = 0, PROBLEMES = [];
 async function sync(force = false) {
   if (syncing || !CFG.token) return;
   if (!force && Date.now() - lastSync < 15000) return;
   syncing = true; setSync('busy', 'Mise à jour…');
   let maj = 0, rendre = false;
   try {
-    await Promise.all(PROJETS.map(async p => {
+    const res = await Promise.allSettled(PROJETS.map(async p => {
       const commits = await api(`/repos/${p.repo}/commits?sha=main&per_page=20`);
       const c = CACHE[p.id] || (CACHE[p.id] = {files:{}});
       c.commits = commits.map(x => ({sha:x.sha, msg:x.commit.message.split('\n')[0], who:x.author?.login || x.commit.author.name, date:x.commit.author.date}));
       const head = commits[0]?.sha;
-      if (head !== c.head) {
+      if (head !== c.head || !c.docs) {
         const fs = await Promise.all(FILES.map(f => getFile(p.repo, f)));
         let diff = false;
         FILES.forEach((f, i) => { if ((c.files[f]?.text ?? null) !== (fs[i]?.text ?? null)) diff = true; c.files[f] = fs[i]; });
+        const tr = await api(`/repos/${p.repo}/git/trees/${head}?recursive=1`);
+        const docs = tr.tree.filter(x => x.type === 'blob' && /\.md$/i.test(x.path)).map(x => ({path:x.path, sha:x.sha, size:x.size}));
+        if (JSON.stringify(docs) !== JSON.stringify(c.docs || [])) diff = true;
+        c.docs = docs;
         if (diff) { rendre = true; if (c.head) maj++; }
         c.head = head;
       }
     }));
     save(); lastSync = Date.now();
-    setSync('ok', 'À jour · ' + hhmm(new Date()));
+    const ko = PROJETS.map((p, i) => [p, res[i]]).filter(([, r]) => r.status === 'rejected');
+    if (ko.some(([, r]) => r.reason?.status === 401)) throw ko.find(([, r]) => r.reason?.status === 401)[1].reason;
+    PROBLEMES = ko.map(([p, r]) => [p, r.reason?.status === 404 || r.reason?.status === 403 ? 'ton jeton n\'a pas accès à ce dépôt' : r.reason?.message || 'erreur']);
+    if (ko.length) { setSync('err', `${PROJETS.length - ko.length}/${PROJETS.length} projets à jour`); toast(ko.map(([p]) => p.nom).join(', ') + ' : ' + PROBLEMES[0][1], true); rendre = true; }
+    else setSync('ok', 'À jour · ' + hhmm(new Date()));
     if (maj) toast(maj + ' projet' + (maj > 1 ? 's' : '') + ' mis à jour');
     majNav();
     if (!$('#main').children.length) render(true); else if (rendre) render(false);
@@ -130,6 +139,7 @@ function md(text) {
       h += '<table>' + rows.filter(r => !/^\|[\s\-:|]+\|$/.test(r)).map((r, j) => '<tr>' + cells(r).map(c => j ? `<td>${inl(c)}</td>` : `<th>${inl(c)}</th>`).join('') + '</tr>').join('') + '</table>';
       continue; }
     let m;
+    if (/^\s*(-{3,}|\*{3,})\s*$/.test(l)) { flushP(); flushL(); h += '<hr>'; continue; }
     if ((m = l.match(/^(#{1,3}) (.*)/))) { flushP(); flushL(); h += `<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`; continue; }
     if ((m = l.match(/^(\s*)(?:[-*]|(\d+)\.) (.*)/))) { flushP(); const t = m[2] ? 'ol' : 'ul';
       if (list !== t) { flushL(); h += `<${t}>`; list = t; }
@@ -185,7 +195,7 @@ function vAccueil() {
       <div class="bar"><i style="width:${pct}%"></i></div>
       <div class="barl"><span>${s.done} faites sur ${s.tot}</span><span>${s.doing ? s.doing + ' en cours' : ''}</span></div>
       <div class="tasks">${nx.length ? nx.map(t => taskRow(p, t)).join('') : '<div class="empty">Rien à faire 🎉</div>'}</div>
-      <div class="open"><a class="btn lg int light" href="#p/${p.id}/todo">Ouvrir le projet →</a> <a class="btn lg int light" href="#p/${p.id}/plan">Plan</a></div>
+      <div class="open"><a class="btn lg int light" href="#p/${p.id}/todo">Ouvrir le projet →</a> <a class="btn lg int light" href="#p/${p.id}/plan">Plan</a> <a class="btn lg int light" href="#p/${p.id}/docs">Docs · ${(CACHE[p.id]?.docs || []).length}</a></div>
     </div>`;
   }
   h += `</div><div class="grid2"><div>`;
@@ -227,6 +237,7 @@ function vProjet(p, tab) {
     if (!td.secs.length) h += `<div class="card lg big-glass"><div class="empty">Pas encore de TODO.md dans ce dépôt.</div></div>`;
   }
   if (tab === 'plan') h += vPlan(p);
+  if (tab === 'docs') h += vDocs(p);
   if (tab === 'dec') h += vDec(p);
   if (tab === 'etat') h += `<div class="grid2">${['noe', 'alexis'].map(w => `<div class="card lg big-glass md"><div class="k" style="margin-bottom:8px">${w === 'noe' ? 'Noé' : 'Alexis'}</div>${md(fileText(p, `etat/${w}.md`)?.replace(/^# .*\n/, '') || '_Rien encore._')}</div>`).join('')}</div>`;
   if (tab === 'journal') {
@@ -235,6 +246,42 @@ function vProjet(p, tab) {
       return `<div class="dec"><span class="d">${m ? m[1] : ''}</span><span>${inl(m ? m[2] : l.replace(/^\s*- /, ''))}</span></div>`; }).join('') || '<div class="empty">Journal vide</div>'}</div>`;
   }
   return h;
+}
+const NOM_DOSSIER = {'':'À la racine', a_voir:'Docs à jour (a_voir)', transcriptions:'Transcriptions des appels', import:'Travail importé', etat:'Où en est chacun', lab:'Lab', outils:'Outils'};
+const prettyNom = f => f.split('/').pop().replace(/\.md$/i, '').replace(/[-_]+/g, ' ').replace(/^\w/, c => c.toUpperCase());
+function trouverDoc(p, chemin) {
+  let q = P(p.id); chemin = chemin.replace(/^\.?\//, '');
+  const m = chemin.match(/^(projet-alexis|ticketing|sites-web|sites-clients|immo-3d|visites360)\/(.*)$/);
+  if (m) { q = P({'projet-alexis':'ticketing', ticketing:'ticketing', 'sites-web':'sites', 'sites-clients':'sites', 'immo-3d':'immo', visites360:'immo'}[m[1]]); chemin = m[2]; }
+  const docs = CACHE[q.id]?.docs || [];
+  const d = docs.find(x => x.path === chemin) || (docs.filter(x => x.path.endsWith('/' + chemin)).length === 1 ? docs.find(x => x.path.endsWith('/' + chemin)) : null);
+  return d ? [q, d] : null;
+}
+function lierDocs(html, p) {
+  return html.replace(/<code>([^<]+?\.md)<\/code>/g, (all, c) => { const t = trouverDoc(p, c); return t ? `<a class="doclink" href="#p/${t[0].id}/docs/${encodeURIComponent(t[1].path)}"><code>${c}</code></a>` : all; });
+}
+function vDocs(p) {
+  const docs = CACHE[p.id]?.docs || [];
+  if (V.doc) {
+    const d = docs.find(x => x.path === V.doc);
+    if (!d) return `<div class="card lg big-glass"><div class="empty">Ce doc n'existe plus dans le dépôt.</div></div>`;
+    const t = DOCS.get(d.sha);
+    if (t == null) { chargerDoc(p, d); return `<div class="card lg big-glass"><div class="empty">Chargement de ${esc(d.path)}…</div></div>`; }
+    return `<div style="margin-bottom:12px"><a class="btn lg int light" href="#p/${p.id}/docs">← Tous les docs</a> <a class="btn lg int light" href="https://github.com/${p.repo}/blob/main/${d.path}" target="_blank" rel="noopener">Sur GitHub ↗</a> <span class="small">${esc(d.path)} · ${Math.max(1, Math.round(d.size / 1024))} Ko</span></div>
+      <div class="card lg big-glass md doc">${md(t)}</div>`;
+  }
+  if (!docs.length) return `<div class="card lg big-glass"><div class="empty">Pas encore chargé : clique sur « À jour » en haut à droite.</div></div>`;
+  const groupes = {};
+  docs.forEach(d => { const dir = d.path.includes('/') ? d.path.split('/')[0] : ''; (groupes[dir] = groupes[dir] || []).push(d); });
+  const ordreD = ['a_voir', 'transcriptions', '', 'import', 'etat'];
+  const cles = Object.keys(groupes).sort((a, b) => ((ordreD.indexOf(a) + 1) || 99) - ((ordreD.indexOf(b) + 1) || 99) || a.localeCompare(b));
+  return `<p class="intro">Tous les documents du dépôt (${docs.length}). Clique pour lire.</p>` + cles.map(k => `<div class="card lg big-glass"><div class="k" style="margin-bottom:6px">${esc(NOM_DOSSIER[k] ?? k)} · ${groupes[k].length}</div>
+    <div class="docs">${groupes[k].sort((a, b) => k === 'transcriptions' ? b.path.localeCompare(a.path) : a.path.localeCompare(b.path)).map(d => `<a class="docl" href="#p/${p.id}/docs/${encodeURIComponent(d.path)}"><span>📄</span><span><b>${esc(prettyNom(d.path))}</b><small>${esc(d.path)}</small></span><small>${Math.max(1, Math.round(d.size / 1024))} Ko</small></a>`).join('')}</div></div>`).join('');
+}
+async function chargerDoc(p, d) {
+  try { const j = await api(`/repos/${p.repo}/git/blobs/${d.sha}`); DOCS.set(d.sha, dec64(j.content)); }
+  catch (e) { DOCS.set(d.sha, '_Impossible de charger ce doc : ' + e.message + '_'); }
+  if (V.v === 'projet' && V.doc === d.path) render(false);
 }
 function vPlan(p) {
   const t = fileText(p, 'PLAN.md');
@@ -287,10 +334,12 @@ function vRecherche(q) {
     const ts = todos(p).secs.flatMap(s => s.tasks).filter(t => re.test(t.txt + ' ' + t.note));
     const plan = (fileText(p, 'PLAN.md') || '').split('\n').filter(l => re.test(l) && l.trim());
     const decs = (fileText(p, 'DECISIONS.md') || '').split('\n').filter(l => /^\s*- /.test(l) && re.test(l));
-    if (!ts.length && !plan.length && !decs.length) continue; n += ts.length + plan.length + decs.length;
+    const dd = (CACHE[p.id]?.docs || []).filter(d => re.test(d.path));
+    if (!ts.length && !plan.length && !decs.length && !dd.length) continue; n += ts.length + plan.length + decs.length + dd.length;
     h += `<div class="card lg big-glass hit" style="--pcol:${p.col}"><div class="k">${p.n} · ${esc(p.nom)}</div>
       ${ts.length ? `<div class="tasks">${mark(ts.map(t => taskRow(p, t)).join(''))}</div>` : ''}
       ${plan.length ? `<div class="k" style="margin-top:14px">Dans le plan</div>${plan.slice(0, 12).map(l => `<div class="dec"><span class="d"></span><a href="#p/${p.id}/plan" style="color:inherit;text-decoration:none">${mark(inl(l.replace(/^\s*[-*]\s*/, '').replace(/^\*\*|\*\*$/g, '')))}</a></div>`).join('')}` : ''}
+      ${dd.length ? `<div class="k" style="margin-top:14px">Docs</div>${dd.map(d => `<div class="dec"><span class="d">📄</span><a href="#p/${p.id}/docs/${encodeURIComponent(d.path)}">${mark(esc(d.path))}</a></div>`).join('')}` : ''}
       ${decs.length ? `<div class="k" style="margin-top:14px">Dans les décisions</div>${decs.map(l => `<div class="dec"><span class="d"></span><span>${mark(inl(l.replace(/^\s*- /, '')))}</span></div>`).join('')}` : ''}</div>`;
   }
   return h || `<div class="card lg big-glass"><div class="empty">Rien trouvé pour « ${esc(q)} »</div></div>`;
@@ -311,7 +360,9 @@ function render(anime = true) {
   else if (V.v === 'accueil') h = vAccueil();
   else if (V.v === 'moi') { titre = 'Mes tâches · ' + NOMS[CFG.moi]; h = vMoi(); }
   else if (V.v === 'activite') { titre = 'Activité'; h = vActivite(); }
-  else if (V.v === 'projet') { const p = P(V.p); titre = p.n + ' · ' + p.nom; h = vProjet(p, V.tab); }
+  else if (V.v === 'projet') { const p = P(V.p); titre = p.n + ' · ' + p.nom; h = lierDocs(vProjet(p, V.tab), p); }
+  if (V.v === 'accueil' && !q) h = lierDocs(h, P('ticketing'));
+  if (PROBLEMES.length) h = PROBLEMES.map(([p, m]) => `<div class="atr" style="margin:0 0 12px"><b>${esc(p.nom)}</b> : ${esc(m)}. Avec un jeton classique (case « repo »), il faut avoir été invité sur le dépôt ${esc(p.repo)}.</div>`).join('') + h;
   $('#title').textContent = titre; document.title = titre + ' · Tableau';
   main.innerHTML = h;
   if (anime) { initGlass(main); main.scrollTop = 0; } else { initQuiet(main); main.scrollTop = y; }
@@ -333,7 +384,7 @@ const dy = new Spring(0, {response:.45, damping:.62}, (v, vel) => { const s = Ma
 function moveDrop(jump) { const on = $('.mi.on'); drop.style.opacity = on ? '' : 0; if (!on) return; const y = on.offsetTop; if (jump || !dy.v) { dy.v = dy.t = y; dy.vel = 0; dy.on(y, 0); } else dy.to(y); }
 function lireHash() {
   const h = location.hash.slice(1).split('/');
-  if (h[0] === 'p' && P(h[1])) V = {v:'projet', p:h[1], tab:TABS.some(t => t[0] === h[2]) ? h[2] : 'todo'};
+  if (h[0] === 'p' && P(h[1])) V = {v:'projet', p:h[1], tab:TABS.some(t => t[0] === h[2]) ? h[2] : 'todo', doc:h[2] === 'docs' && h[3] ? decodeURIComponent(h.slice(3).join('/')) : null};
   else if (['moi', 'activite'].includes(h[0])) V = {v:h[0]}; else V = {v:'accueil'};
 }
 window.addEventListener('hashchange', () => { lireHash(); $('#q').value = ''; render(true); });
@@ -462,9 +513,13 @@ function ecranConnexion(err = '') {
     const tok = $('#tok').value.trim(); if (!tok) return;
     CFG.token = tok; $('#err').textContent = 'Vérification…';
     try {
-      const u = await api('/user'); await api('/repos/' + PROJETS[2].repo);
+      const u = await api('/user');
+      const acc = await Promise.allSettled(PROJETS.map(p => api('/repos/' + p.repo)));
+      const non = PROJETS.filter((p, i) => acc[i].status === 'rejected');
+      if (non.length === PROJETS.length) { const e = new Error('aucun'); e.status = 404; throw e; }
+      if (non.length) toast('Pas accès à : ' + non.map(p => p.repo).join(', '), true);
       CFG.login = u.login; CFG.moi = CFG.moi || LOGINS[u.login] || 'N'; save(); demarrer();
-    } catch (e) { CFG = {}; $('#err').textContent = e.status === 401 ? 'GitHub refuse ce jeton.' : e.status === 404 ? "Ce compte n'a pas accès aux dépôts du projet." : 'Erreur : ' + e.message; }
+    } catch (e) { CFG = {}; $('#err').textContent = e.status === 401 ? 'GitHub refuse ce jeton.' : e.status === 404 ? "Ce jeton n'a accès à aucun des 3 dépôts. Prends un jeton classique avec la case « repo »." : 'Erreur : ' + e.message; }
   };
   $('#go').onclick = go; $('#tok').onkeydown = e => { if (e.key === 'Enter') go(); };
 }
