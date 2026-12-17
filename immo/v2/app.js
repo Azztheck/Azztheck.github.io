@@ -67,28 +67,37 @@ function majMenu() {
   barre.classList.toggle('basse', scrollY > innerHeight * .6);
 }
 
-/* ---------- plans : coupe au défilement ---------- */
-const plans = $('#plans'), calques = $$('.calque', plans), etapes = $$('.etapes-plan li', plans), ligne = $('.ligne-coupe', plans);
-let etapeVue = 0;
+/* ---------- plans : coupe au défilement (toutes les sections .plans) ---------- */
+const coupes = $$('.plans').map(sec => ({ sec, calques: $$('.calque', sec), etapes: $$('.etapes-plan li', sec), ligne: $('.ligne-coupe', sec), vue: 0 }));
 function majPlans() {
-  if (calme || !plans) return;
-  const r = plans.getBoundingClientRect(), total = r.height - innerHeight;
-  if (r.bottom < 0 || r.top > innerHeight) return;
-  const p = Math.min(1, Math.max(0, -r.top / total));          // 0 → 1 sur la hauteur de la section
-  const n = calques.length - 1, x = p * n * 1.15;                // un peu de pause sur la dernière vue
-  let ligneY = 0, ligneO = 0;
-  calques.forEach((c, i) => {
-    if (i === 0) return;
-    const t = Math.min(1, Math.max(0, (x - (i - 1)) / .75));     // chaque vue descend comme une coupe
-    const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    c.style.setProperty('--c', (e * 100).toFixed(2) + '%');
-    c.style.setProperty('--z', (1.04 - .04 * e).toFixed(4));
-    if (t > 0 && t < 1) { ligneY = e * 100; ligneO = 1; }
-  });
-  ligne.style.setProperty('--ligne', ligneY + '%'); ligne.style.setProperty('--ligne-o', ligneO);
-  const k = Math.min(n, Math.floor(x + .35));
-  if (k !== etapeVue) { etapes.forEach((li, i) => li.classList.toggle('actif', i === k)); etapeVue = k; }
+  if (calme) return;
+  for (const C of coupes) {
+    const r = C.sec.getBoundingClientRect(), total = r.height - innerHeight;
+    if (r.bottom < 0 || r.top > innerHeight) continue;
+    const p = Math.min(1, Math.max(0, -r.top / total));          // 0 → 1 sur la hauteur de la section
+    const n = C.calques.length - 1, x = p * n * 1.15;              // un peu de pause sur la dernière vue
+    let ligneY = 0, ligneO = 0;
+    C.calques.forEach((c, i) => {
+      if (i === 0) return;
+      const t = Math.min(1, Math.max(0, (x - (i - 1)) / .75));   // chaque vue descend comme une coupe
+      const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      c.style.setProperty('--c', (e * 100).toFixed(2) + '%');
+      c.style.setProperty('--z', (1.04 - .04 * e).toFixed(4));
+      if (t > 0 && t < 1) { ligneY = e * 100; ligneO = 1; }
+    });
+    if (C.ligne) { C.ligne.style.setProperty('--ligne', ligneY + '%'); C.ligne.style.setProperty('--ligne-o', ligneO); }
+    const k = Math.min(n, Math.floor(x + .35));
+    if (k !== C.vue) { C.etapes.forEach((li, i) => li.classList.toggle('actif', i === k)); C.vue = k; }
+  }
 }
+// un clic sur une étape fait défiler jusqu'à elle
+coupes.forEach(C => C.etapes.forEach((li, i) => { li.style.cursor = 'pointer'; li.tabIndex = 0; li.setAttribute('role', 'button');
+  li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.onclick(); } };
+  li.onclick = () => {
+  const r = C.sec.getBoundingClientRect(), total = r.height - innerHeight, n = C.calques.length - 1;
+  const p = i ? Math.min(1, (i - .2) / (n * 1.15)) : 0;
+  scrollTo({ top: scrollY + r.top + p * total + 2, behavior: calme ? 'auto' : 'smooth' });
+}; }));
 
 let attente = false;
 function auDefilement() { if (attente) return; attente = true; requestAnimationFrame(() => { attente = false; majMenu(); majPlans(); }); }
