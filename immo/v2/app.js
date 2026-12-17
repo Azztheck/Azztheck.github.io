@@ -15,12 +15,12 @@ const hero = $('.hero');
 new IntersectionObserver(es => hero.classList.toggle('cache', !es[0].isIntersecting)).observe(hero);
 
 /* ---------- arrivée : curseur d'heure (jour → soir) ---------- */
-const heure = $('#heure'), heureVal = $('#heure-val'), soir = $('.hero-fond .soir');
+const heure = $('#heure'), heureVal = $('#heure-val'), couches = $$('.hero-fond .ambiance[data-de]');   // chaque couche apparaît entre data-de et data-a heures
 let heureAuto = !calme, h0 = performance.now();
 function poserHeure(h) {
   heure.value = h; const hh = Math.floor(h), mm = Math.round((h - hh) * 6) * 10;
   heureVal.textContent = hh + ' h' + (mm ? ' ' + String(mm % 60).padStart(2, '0') : '');
-  const t = Math.min(1, Math.max(0, (h - 16.5) / 3.5)); soir.style.opacity = (t * t * (3 - 2 * t)).toFixed(3);
+  for (const c of couches) { const t = Math.min(1, Math.max(0, (h - c.dataset.de) / (c.dataset.a - c.dataset.de))); c.style.opacity = (t * t * (3 - 2 * t)).toFixed(3); }
 }
 heure.addEventListener('input', () => { heureAuto = false; poserHeure(+heure.value); });
 function boucleHeure(t) {
