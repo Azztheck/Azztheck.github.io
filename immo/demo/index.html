@@ -22,20 +22,21 @@
   .choix button[aria-pressed="true"] { background: #f0b43c; color: #12231c; font-weight: 600; }
   :focus-visible { outline: 3px solid #f0b43c; outline-offset: 2px; }
   iframe { flex: 1; width: 100%; border: 0; background: #0b1612; display: block; min-height: 0; }
-  @media (max-width: 560px) { .haut .ecrire { display: none; } .choix button { padding: 0 14px; } }
+  @media (max-width: 560px) { .haut .ecrire { display: none; } .haut { gap: 8px; font-size: 16px; } .choix { gap: 0; } .choix button { padding: 0 10px; white-space: nowrap; } }
 </style>
 </head>
 <body>
 <header class="haut">
   <a href="../">Retour</a>
   <div class="choix" role="group" aria-label="Type de visite">
-    <button data-v="3d">3D</button><button data-v="360">360°</button>
+    <button data-v="berlin">Berlin</button><button data-v="3d">New York</button><button data-v="360">360°</button>
   </div>
   <nav><a class="ecrire" href="../#contact">Un bien à filmer&nbsp;?</a><a href="../credits.html">Crédits</a></nav>
 </header>
 <iframe id="vue" title="Visite immersive" allow="fullscreen; gyroscope; accelerometer"></iframe>
 <script>
 const VUES = {
+  'berlin': '../visite3d.html?lieu=demo/berlin/',
   '3d': '../visite3d.html?lieu=demo/appartement/',
   '360': 'visite360/index.html',
 };
