@@ -66,8 +66,9 @@ document.body.prepend(rendu.domElement);
 const toile = rendu.domElement; toile.tabIndex = 0; toile.setAttribute('aria-label', 'Visite 3D. Flèches pour avancer et tourner.');
 const scene = new THREE.Scene(); scene.background = new THREE.Color(q.get('fond') ? '#' + q.get('fond') : S.fond || '#000000');   // vu à travers les endroits jamais photographiés
 const camera = new THREE.PerspectiveCamera(70, 1, .03, 200);
+// sortRadial : tri par distance, l'ordre ne change pas quand on tourne la tête (sinon les objets deviennent transparents le temps du retri)
 // clipXY et maxPixelRadius larges : les murs sont faits de très grandes taches dont le centre est souvent hors de l'écran
-scene.add(new SparkRenderer({ renderer: rendu, sortRadial: false, maxPixelRadius: 4096, clipXY: 4, ...JSON.parse(q.get('spark') || '{}') }));
+scene.add(new SparkRenderer({ renderer: rendu, sortRadial: true, maxPixelRadius: 4096, clipXY: 4, ...JSON.parse(q.get('spark') || '{}') }));
 
 // Des centaines de taches transparentes se superposent : en 8 bits par couleur, chaque mélange arrondit et les murs se tachent de vert et de violet.
 // On mélange donc en virgule flottante (16 bits), puis on copie à l'écran avec un léger tramage.
@@ -86,7 +87,7 @@ function afficher() {
   THREE.ColorManagement.workingColorSpace = avantEspace;
   rendu.setRenderTarget(null); rendu.render(sceneCopie, camera);
 }
-let finesse = Math.min(devicePixelRatio || 1, tactile ? 1.25 : 1.5);
+const FINESSE = Math.min(devicePixelRatio || 1, tactile ? 1.25 : 1.5); let finesse = FINESSE;
 function cadrer() {
   rendu.setPixelRatio(finesse); rendu.setSize(innerWidth, innerHeight, false); const T = rendu.getDrawingBufferSize(new THREE.Vector2()); cible?.setSize(T.x, T.y);
   camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 82 : 66; camera.updateProjectionMatrix();
@@ -216,12 +217,16 @@ function image(t) {
   camera.position.set(moi.x, S.oeil, moi.z);
   euler.set(moi.pente, moi.cap + Math.PI, 0); camera.quaternion.setFromEuler(euler);
   afficher();
+  window.apresImage?.();                                   // pour les tests automatiques
   placer();
   images++;
   if (t - depuisMesure > 1500) {                           // appareil lent : on baisse un peu la finesse plutôt que la fluidité
     const ips = images * 1000 / (t - depuisMesure); images = 0; depuisMesure = t; window.ips = ips;
-    lent = ips < 38 ? lent + 1 : 0;
-    if (lent >= 2 && finesse > .7) { finesse = Math.max(.7, finesse * .82); lent = 0; cadrer(); }
+    if (!q.has('fixe')) {                                  // un coup de mou passager ne doit pas laisser l'image floue : la netteté remonte toute seule
+      lent = ips < 32 ? Math.max(1, lent + 1) : ips > 52 ? Math.min(-1, lent - 1) : 0;
+      if (lent >= 3 && finesse > FINESSE * .72) { finesse = Math.max(FINESSE * .7, finesse * .88); lent = 0; cadrer(); }
+      else if (lent <= -5 && finesse < FINESSE) { finesse = Math.min(FINESSE, finesse / .88); lent = 0; cadrer(); }
+    }
   }
 }
 
