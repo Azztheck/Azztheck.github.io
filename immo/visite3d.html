@@ -64,7 +64,7 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, tactile = 
 const rendu = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
 document.body.prepend(rendu.domElement);
 const toile = rendu.domElement; toile.tabIndex = 0; toile.setAttribute('aria-label', 'Visite 3D. Flèches pour avancer et tourner.');
-const scene = new THREE.Scene(); scene.background = new THREE.Color('#12231c');
+const scene = new THREE.Scene(); scene.background = new THREE.Color(q.get('fond') ? '#' + q.get('fond') : S.fond || '#000000');   // vu à travers les endroits jamais photographiés
 const camera = new THREE.PerspectiveCamera(70, 1, .03, 200);
 scene.add(new SparkRenderer({ renderer: rendu, sortRadial: false, maxPixelRadius: 1024, clipXY: 1.4 }));
 
@@ -81,6 +81,11 @@ const modele = new SplatMesh({
 });
 modele.quaternion.set(...S.quaternion); modele.scale.setScalar(S.echelle);
 scene.add(modele);
+if (S.plafond) {                                           // plafond peu photographié : une surface unie juste derrière, au lieu de voir le vide à travers
+  const P = S.plan, m = new THREE.Mesh(new THREE.PlaneGeometry(P.largeur, P.hauteur), new THREE.MeshBasicMaterial({ color: S.plafond.couleur, side: THREE.DoubleSide }));
+  m.rotation.x = Math.PI / 2; m.position.set(P.x0 + P.largeur / 2, S.plafond.y + .06, P.z0 + P.hauteur / 2);
+  scene.add(m);
+}
 
 // ---- Où l'on peut marcher ----
 const N = S.marche, RAYON = .5;
@@ -118,6 +123,7 @@ function lisser(L) {                                       // points espacés de
 }
 
 // ---- État ----
+const HAUT = (S.pente_max ?? 69) * Math.PI / 180;           // on ne lève pas les yeux vers ce qui n'a pas été photographié
 const tour = a => Math.atan2(Math.sin(a), Math.cos(a));
 const p0 = (S.pieces || [{ x: N[0][0], z: N[0][1], cap: 0 }])[0];
 const moi = { x: p0.x, z: p0.z, cap: (p0.cap ?? 0) * Math.PI / 180, pente: 0, vCap: 0, vPente: 0, vx: 0, vz: 0 };
@@ -180,7 +186,7 @@ function avancer(dt) {
   else if (but !== null && !saisie) { const e = tour(but - moi.cap); moi.vCap += (Math.max(-vite, Math.min(vite, e * 2.2)) - moi.vCap) * (1 - Math.exp(-dt * 5)); moi.pente *= Math.exp(-dt * 1.5); }
   else if (!saisie) moi.vCap *= Math.exp(-dt * 5);
   if (!saisie) { moi.cap += moi.vCap * dt; moi.vPente *= Math.exp(-dt * 5); moi.pente += moi.vPente * dt; }
-  moi.pente = Math.max(-1.2, Math.min(1.2, moi.pente));
+  moi.pente = Math.max(-1.2, Math.min(HAUT, moi.pente));
 }
 
 const euler = new THREE.Euler(0, 0, 0, 'YXZ');
