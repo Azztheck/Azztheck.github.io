@@ -341,3 +341,16 @@ body[data-public="agence"] .pourvous .pour-particulier, body[data-public="partic
 .lentille-ok { box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,.32), inset -1px -1px 0 rgba(255,255,255,.08), 0 10px 40px rgba(0,6,24,.35) !important; }
 .barre.lentille-ok { background: rgba(10,30,80,.30); }
 .barre.lentille-ok.basse { background: rgba(8,24,66,.55); }
+
+/* plans de la maison : 5 vues, plans 2D empilés ; galerie de l'appartement */
+.calque.deux-plans { grid-template-rows: 1fr 1fr; gap: 2%; padding: 4%; }
+.calque.deux-plans > div { min-height: 0; height: 100%; display: grid; place-items: center; }
+.calque.deux-plans img { width: 100%; height: 100%; object-fit: contain; }
+.autres-plans { padding-top: clamp(40px, 6vw, 80px); }
+.autres-plans h3 { font-size: clamp(22px, 2.4vw, 30px); margin-bottom: 8px; }
+.galerie { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+.galerie figure { margin: 0; background: #f1efea; border-radius: 18px; overflow: hidden; display: grid; grid-template-rows: 1fr auto; aspect-ratio: 4 / 4.4; }
+.galerie img { width: 100%; height: 100%; object-fit: contain; padding: 8%; }
+.galerie figcaption { padding: 10px 14px 12px; color: #1a2440; font-size: 14px; font-weight: 600; }
+@media (max-width: 900px) { .galerie { grid-template-columns: repeat(2, 1fr); } .plans { height: 460vh; } .etapes-plan { grid-template-columns: repeat(5, 1fr); } .etapes-plan b { font-size: 12px; } }
+@media (min-width: 901px) { .plans { height: 500vh; } }
