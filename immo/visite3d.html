@@ -68,7 +68,25 @@ const scene = new THREE.Scene(); scene.background = new THREE.Color(q.get('fond'
 const camera = new THREE.PerspectiveCamera(70, 1, .03, 200);
 // sortRadial : tri par distance, l'ordre ne change pas quand on tourne la tête (sinon les objets deviennent transparents le temps du retri)
 // clipXY et maxPixelRadius larges : les murs sont faits de très grandes taches dont le centre est souvent hors de l'écran
-scene.add(new SparkRenderer({ renderer: rendu, sortRadial: true, maxPixelRadius: 4096, clipXY: 4, ...JSON.parse(q.get('spark') || '{}') }));
+const dessin = new SparkRenderer({ renderer: rendu, sortRadial: true, maxPixelRadius: 4096, clipXY: 4, ...JSON.parse(q.get('spark') || '{}') });
+scene.add(dessin);
+{ // Passages de portes : deux retouches dans le dessin de chaque tache
+  let v = dessin.material.vertexShader; const avantV = v;
+  const ici = (motif, code, apres) => { if (!v.includes(motif)) return console.warn('Spark a changé, retouche ignorée :', motif); v = v.replace(motif, apres ? motif + code : code + motif); };
+  // 1. caméra DANS une tache = voile sur toute l'image : elle s'efface en douceur (distance comptée en épaisseurs de tache, un mur fin qu'on longe reste)
+  if (q.get('voile') !== '0') ici('mat3 RS = scaleQuaternionToMatrix(scales, viewQuaternion);', `
+        { vec4 qRetour = vec4(-viewQuaternion.xyz, viewQuaternion.w);
+          float dedans = length(quatVec(qRetour, viewCenter) / max(scales, vec3(1e-4)));
+          rgba.a *= smoothstep(${q.get('v0') || '2.0'}, ${q.get('v1') || '4.5'}, dedans) * smoothstep(.08, .28, length(viewCenter));
+          if (rgba.a < minAlpha) return; }
+        `);
+  // 2. tache très près et très de côté : la perspective l'étire sans fin, on borne
+  if (q.get('etire') !== '0') ici('vec2 J2 = -(J1 * viewCenter.xy) * invZ;', `
+        { vec2 borne = ${q.get('borne') || '1.2'} / vec2(projectionMatrix[0][0], projectionMatrix[1][1]);
+          J2 = J1 * clamp(-viewCenter.xy * invZ, -borne, borne); }
+        `, true);
+  if (v !== avantV) { dessin.material.vertexShader = v; dessin.material.needsUpdate = true; }
+}
 
 // Des centaines de taches transparentes se superposent : en 8 bits par couleur, chaque mélange arrondit et les murs se tachent de vert et de violet.
 // On mélange donc en virgule flottante (16 bits), puis on copie à l'écran avec un léger tramage.
@@ -178,7 +196,7 @@ function guider() {
 function avancer(dt) {
   let but = null, vite = 2.4;
   if (trajet) {
-    const T = trajet, fin = (T.L.length - 1) * .06, vmax = T.guide ? .85 : 1.7;
+    const T = trajet, fin = (T.L.length - 1) * .06, vmax = T.guide ? .85 : +(q.get('vmax') || 1.7);
     let cible = vmax, borne = fin;
     if (T.guide && T.arrets.length) borne = T.arrets[0].i * .06;
     cible = Math.min(vmax, Math.sqrt(2 * .8 * Math.max(0, borne - T.s)) + .03);
