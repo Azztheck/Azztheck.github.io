@@ -328,3 +328,12 @@ body[data-public="agence"] .pourvous .pour-particulier, body[data-public="partic
 /* arrivée : animations en pause hors écran, et pas de zoom lent sur téléphone (coût CPU) */
 .hero.cache .ambiance img, .hero.cache .soir, .hero.cache .defiler span { animation-play-state: paused; }
 @media (max-width: 700px) { .hero-fond .ambiance img { animation: none; transform: scale(1.04); } }
+/* curseur d'heure de l'arrivée (remplace le fondu automatique) */
+.hero-fond .soir { animation: none; opacity: 0; }
+.heure { position: absolute; right: calc(var(--marge) + 50px); bottom: clamp(56px, 10vh, 110px); display: flex; align-items: center; gap: 14px; padding: 8px 18px; border-radius: 999px;
+  background: rgba(8,24,66,.45); border: 1px solid var(--bord); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.2); color: #fff; font-size: 14px; font-weight: 600; }
+.heure-txt { white-space: nowrap; min-width: 92px; }
+.heure b { font-variant-numeric: tabular-nums; }
+.heure input { width: 170px; min-height: 0; padding: 0; border: 0; background: none; accent-color: var(--chaud); height: 28px; }
+@media (max-width: 700px) { .heure { position: static; margin-top: 18px; width: 100%; justify-content: space-between; } .heure input { flex: 1; width: auto; } .hero { align-items: end; } }

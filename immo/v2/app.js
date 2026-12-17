@@ -14,6 +14,22 @@ $$('.apparait').forEach((el, i) => { el.style.transitionDelay = (el.parentElemen
 const hero = $('.hero');
 new IntersectionObserver(es => hero.classList.toggle('cache', !es[0].isIntersecting)).observe(hero);
 
+/* ---------- arrivée : curseur d'heure (jour → soir) ---------- */
+const heure = $('#heure'), heureVal = $('#heure-val'), soir = $('.hero-fond .soir');
+let heureAuto = !calme, h0 = performance.now();
+function poserHeure(h) {
+  heure.value = h; const hh = Math.floor(h), mm = Math.round((h - hh) * 6) * 10;
+  heureVal.textContent = hh + ' h' + (mm ? ' ' + String(mm % 60).padStart(2, '0') : '');
+  const t = Math.min(1, Math.max(0, (h - 16.5) / 3.5)); soir.style.opacity = (t * t * (3 - 2 * t)).toFixed(3);
+}
+heure.addEventListener('input', () => { heureAuto = false; poserHeure(+heure.value); });
+function boucleHeure(t) {
+  if (!heureAuto) return;
+  if (!hero.classList.contains('cache')) poserHeure(13 + 8.5 * (0.5 - 0.5 * Math.cos((t - h0) / 9000 * Math.PI)));
+  requestAnimationFrame(boucleHeure);
+}
+poserHeure(13); requestAnimationFrame(boucleHeure);
+
 /* ---------- boutons : gel + lueur qui part du point d'appui ---------- */
 document.addEventListener('pointerdown', e => {
   const b = e.target.closest('.btn'); if (!b) return;
