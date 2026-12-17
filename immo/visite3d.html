@@ -126,27 +126,43 @@ if (S.plafond) {                                           // plafond peu photog
 }
 
 // ---- Où l'on peut marcher ----
-const N = S.marche, RAYON = .5;
-const proche = (x, z) => { let m = 1e9, k = 0; for (let i = 0; i < N.length; i++) { const d = (N[i][0] - x) ** 2 + (N[i][1] - z) ** 2; if (d < m) { m = d; k = i; } } return [k, Math.sqrt(m)]; };
-let PORTEE = .7, G;
-const relier = () => { G = N.map((a, i) => N.flatMap((b, j) => { const d = Math.hypot(a[0] - b[0], a[1] - b[1]); return i !== j && d < PORTEE ? [[j, d ** 1.5]] : []; })); };
+// marche = [[x, z, dégagement], ...] calculé par visites360/degager.py : jamais collé à un mur, au milieu des portes.
+const N = S.marche, FIN = N[0].length > 2, RAYON = FIN ? .15 : .5;
+const caseDe = (x, z) => Math.floor(x / .3) + ',' + Math.floor(z / .3), CASES = new Map();
+N.forEach((n, i) => { const c = caseDe(n[0], n[1]); CASES.has(c) ? CASES.get(c).push(i) : CASES.set(c, [i]); });
+function proche(x, z) {                                    // point permis le plus près : d'abord les cases voisines, sinon partout
+  let m = 1e9, k = 0; const cx = Math.floor(x / .3), cz = Math.floor(z / .3);
+  const voir = i => { const d = (N[i][0] - x) ** 2 + (N[i][1] - z) ** 2; if (d < m) { m = d; k = i; } };
+  for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) CASES.get((cx + a) + ',' + (cz + b))?.forEach(voir);
+  if (m > .09) for (let i = 0; i < N.length; i++) voir(i);
+  return [k, Math.sqrt(m)];
+}
+let PORTEE = FIN ? .26 : .7, G;
+// un trajet près d'un mur « coûte » plus cher : la caméra prend le large et passe au milieu des portes
+const relier = () => { G = N.map((a, i) => { const L = []; for (let j = 0; j < N.length; j++) { const dx = Math.abs(a[0] - N[j][0]); if (dx > PORTEE || i === j) continue; const d = Math.hypot(dx, a[1] - N[j][1]); if (d < PORTEE) L.push([j, FIN ? d * (1 + 6 * Math.max(0, .7 - Math.min(a[2], N[j][2])) / .7) : d ** 1.5]); } return L; }); };
+let memoire = { a: -1 };
+function explorer(a) {                                     // tous les chemins depuis a (gardés en mémoire : un clic en demande plusieurs)
+  if (memoire.a === a && memoire.G === G) return memoire;
+  const dist = new Float64Array(N.length).fill(1e9), prec = new Int32Array(N.length).fill(-1), T = [[0, a]]; dist[a] = 0;
+  const pousser = e => { let i = T.push(e) - 1; while (i) { const p = (i - 1) >> 1; if (T[p][0] <= e[0]) break; T[i] = T[p]; i = p; } T[i] = e; };
+  const sortir = () => { const r = T[0], e = T.pop(); if (T.length) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= T.length) break; if (c + 1 < T.length && T[c + 1][0] < T[c][0]) c++; if (T[c][0] >= e[0]) break; T[i] = T[c]; i = c; } T[i] = e; } return r; };
+  while (T.length) { const [c, i] = sortir(); if (c > dist[i]) continue; for (const [j, w] of G[i]) if (c + w < dist[j]) { dist[j] = c + w; prec[j] = i; pousser([dist[j], j]); } }
+  return memoire = { a, G, dist, prec };
+}
 function route(a, b) {
-  const dist = new Float64Array(N.length).fill(1e9), prec = new Int32Array(N.length).fill(-1), vu = new Uint8Array(N.length);
-  dist[a] = 0;
-  for (;;) {
-    let i = -1, m = 1e9;
-    for (let k = 0; k < N.length; k++) if (!vu[k] && dist[k] < m) { m = dist[k]; i = k; }
-    if (i < 0) return null;
-    if (i === b) break;
-    vu[i] = 1;
-    for (const [j, w] of G[i]) if (dist[i] + w < dist[j]) { dist[j] = dist[i] + w; prec[j] = i; }
-  }
-  const r = []; for (let i = b; i >= 0; i = prec[i]) r.push(N[i]);
+  const { dist, prec } = explorer(a); if (dist[b] > 1e8) return null;
+  const r = []; for (let i = b; i >= 0; i = prec[i]) r.push(N[i].slice(0, 2));
   return r.reverse();
 }
 relier();
 for (const b of S.pieces || []) while (PORTEE < 2.5 && !route(proche(S.pieces[0].x, S.pieces[0].z)[0], proche(b.x, b.z)[0])) { PORTEE += .2; relier(); }
 
+function poser(x, z) {                                      // où s'arrêter : près de l'endroit demandé, mais avec du recul si c'est possible
+  if (!FIN) return proche(x, z)[0];
+  let m = 1e9, k = proche(x, z)[0]; const d0 = Math.hypot(N[k][0] - x, N[k][1] - z);
+  for (let i = 0; i < N.length; i++) { const d = Math.hypot(N[i][0] - x, N[i][1] - z); if (d > d0 + .6) continue; const c = d + 1.6 * Math.max(0, .8 - N[i][2]); if (c < m) { m = c; k = i; } }
+  return k;
+}
 function lisser(L) {                                       // points espacés de 6 cm, angles arrondis
   const D = []; let reste = 0;
   for (let i = 1; i < L.length; i++) {
@@ -169,7 +185,9 @@ let trajet = null;                                         // { L, s, v, regarde
 const touches = new Set();
 
 function partir(x, z, regarder) {
-  const L = route(proche(moi.x, moi.z)[0], proche(x, z)[0]);
+  const depart = proche(moi.x, moi.z)[0]; let but = poser(x, z); const direct = proche(x, z)[0];
+  if (explorer(depart).dist[but] > explorer(depart).dist[direct] + 2) but = direct;   // l'endroit dégagé est derrière un mur : on garde le point demandé
+  const L = route(depart, but);
   if (!L) return;
   arreter();
   const P = lisser([[moi.x, moi.z], ...(L.length > 1 ? L.slice(1) : L)]);
@@ -217,7 +235,7 @@ function avancer(dt) {
     moi.vx += ((s * a - o * c) * 1.5 - moi.vx) * k; moi.vz += ((o * a + s * c) * 1.5 - moi.vz) * k;
     let x = moi.x + moi.vx * dt, z = moi.z + moi.vz * dt; const [n, d] = proche(x, z);
     if (d > RAYON) { x = N[n][0] + (x - N[n][0]) * RAYON / d; z = N[n][1] + (z - N[n][1]) * RAYON / d; }
-    moi.x = x; moi.z = z;
+    const g = d > RAYON ? 1 - Math.exp(-dt * 12) : 1; moi.x += (x - moi.x) * g; moi.z += (z - moi.z) * g;   // glisse le long des murs sans à-coups
   }
   const t = (touches.has('gauche') ? 1 : 0) - (touches.has('droite') ? 1 : 0);
   if (t) moi.vCap += (t * 1.4 - moi.vCap) * (1 - Math.exp(-dt * 6));
@@ -298,7 +316,8 @@ function viser(px, py) {                                   // toucher le sol = y
   loin = Math.min(loin, 6);
   for (; loin > .4; loin -= .25) {                         // on s'arrête avant les murs : le chemin doit rester à peu près droit
     const x = moi.x + d.x / haut * loin, z = moi.z + d.z / haut * loin, [n, e] = proche(x, z);
-    if (e > .7) continue;
+    if (e > (FIN ? .35 : .7)) continue;
+    if (FIN && proche(x + d.x / haut * .65, z + d.z / haut * .65)[1] > .25) continue;   // garder plus d'un mètre de recul devant ce qu'on regarde
     const r = route(proche(moi.x, moi.z)[0], n); if (!r) continue;
     let l = 0; for (let i = 1; i < r.length; i++) l += Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]);
     if (l < loin * 1.5 + .6) return partir(N[n][0], N[n][1], false);
