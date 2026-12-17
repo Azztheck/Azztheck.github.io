@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visites immersives : faites visiter avant la visite</title>
+<meta name="description" content="Visite 360°, jumeau 3D, maquette interactive, plans, photos jour et soir, home staging virtuel et vol FPV : tout ce qu'il faut pour vendre un bien, à partir d'un seul passage chez vous.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230a2a6e'/%3E%3Cpath d='M8 17l8-7 8 7v7H8z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06122e">
+<link rel="preload" as="image" href="media/jour-immo-800.avif" type="image/avif" media="(max-width: 700px)">
+<link rel="preload" as="image" href="media/jour-immo-1600.avif" type="image/avif" media="(min-width: 701px)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-public="agence">
+<a class="saut" href="#visites">Aller au contenu</a>
+
+<header class="barre" id="barre">
+  <a class="marque" href="#haut" aria-label="Visites immersives, haut de page"><span class="logo" aria-hidden="true"></span>Visites immersives</a>
+  <nav class="menu" aria-label="Sections">
+    <span class="goutte" aria-hidden="true"></span>
+    <a href="#visites">Visites</a><a href="#plans">Plans</a><a href="#photos">Photos</a><a href="#staging">Staging</a><a href="#fpv">Vol FPV</a><a href="#offres">Offres</a>
+  </nav>
+  <a class="btn btn-clair petit" href="#contact">Demander un devis</a>
+</header>
+
+<main id="haut">
+<!-- 1. Arrivée -->
+<section class="hero" aria-labelledby="titre">
+  <div class="hero-fond">
+    <picture class="ambiance jour">
+      <source type="image/avif" srcset="media/jour-immo-800.avif 800w, media/jour-immo-1600.avif 1393w" sizes="100vw">
+      <img src="media/jour-immo-1600.webp" srcset="media/jour-immo-800.webp 800w, media/jour-immo-1600.webp 1393w" sizes="100vw" alt="Salon rendu en 3D, en journée" fetchpriority="high">
+    </picture>
+    <picture class="ambiance soir">
+      <source type="image/avif" srcset="media/soir-immo-800.avif 800w, media/soir-immo-1600.avif 1393w" sizes="100vw">
+      <img src="media/soir-immo-1600.webp" srcset="media/soir-immo-800.webp 800w, media/soir-immo-1600.webp 1393w" sizes="100vw" alt="" loading="lazy">
+    </picture>
+    <div id="hero-3d" class="hero-3d" hidden></div>
+  </div>
+  </div>
+  <div class="hero-texte">
+    <p class="surtitre">Visites 3D, plans, photos, staging, vol FPV</p>
+    <h1 id="titre">Faites visiter<br>avant la visite.</h1>
+    <p class="chapo">Un seul passage chez vous. Ensuite, le bien se visite en ligne, de jour comme de nuit, meublé ou vide, vu du ciel ou à hauteur d'œil.</p>
+    <div class="choix-public" role="group" aria-label="Vous êtes">
+      <button class="btn btn-clair" data-public="agence">Je suis une agence</button>
+      <button class="btn btn-verre" data-public="particulier">Je vends ma maison</button>
+    </div>
+  </div>
+  <a class="defiler" href="#visites" aria-label="Voir les démos"><span></span></a>
+</section>
+
+<!-- Sommaire des méthodes -->
+<section class="sommaire apparait" aria-label="Ce qu'on fait">
+  <p class="surtitre">Un relevé, sept façons de montrer le bien</p>
+  <ol class="puces">
+    <li><a href="#v360"><b>360°</b><span>Pièce par pièce</span></a></li>
+    <li><a href="#jumeau"><b>Jumeau 3D</b><span>On marche dedans</span></a></li>
+    <li><a href="#maquette"><b>Maquette</b><span>Tourner autour</span></a></li>
+    <li><a href="#plans"><b>Plans</b><span>2D, 3D, coupe</span></a></li>
+    <li><a href="#photos"><b>Photos</b><span>Jour, soir</span></a></li>
+    <li><a href="#staging"><b>Staging</b><span>Meublé, rénové</span></a></li>
+    <li><a href="#fpv"><b>Vol FPV</b><span>Le film du bien</span></a></li>
+  </ol>
+</section>
+
+<div id="visites"></div>
+<!-- 2. 360 -->
+<section class="bloc" id="v360" aria-labelledby="t360">
+  <div class="bloc-texte apparait">
+    <p class="surtitre"><span class="num">01</span> Visite 360°</p>
+    <h2 id="t360">On passe de pièce en pièce, comme si on y était.</h2>
+    <p>La plus simple et la plus légère. Elle s'ouvre en une seconde sur un téléphone, même en 4G. On tourne la tête, on suit les flèches.</p>
+    <ul class="atouts"><li>Lien et QR code à partager</li><li>Marche sur tous les téléphones</li><li>Idéale en vitrine et sur les annonces</li></ul>
+  </div>
+  <div class="essai apparait" data-src="../demo/visite360/index.html" data-titre="Visite 360° de démonstration" data-poids="≈ 3 Mo">
+    <img src="../img/affiche.webp" alt="Terrasse d'une maison, point de départ de la visite 360°" loading="lazy" width="800" height="420">
+    <button class="btn btn-clair lancer">Essayer la visite 360°</button>
+    <span class="etiquette">Démo · Poly Haven, CC0</span>
+  </div>
+</section>
+
+<!-- 3. Jumeau 3D -->
+<section class="bloc inverse" id="jumeau" aria-labelledby="tjum">
+  <div class="bloc-texte apparait">
+    <p class="surtitre"><span class="num">02</span> Jumeau 3D réel</p>
+    <h2 id="tjum">Le vrai logement, reconstruit en 3D à partir de photos.</h2>
+    <p>On marche librement, on s'arrête où on veut, on passe d'une pièce à l'autre par le plan. Ce n'est pas un dessin : ce sont les vraies matières, la vraie lumière.</p>
+    <div class="onglets" role="tablist" aria-label="Choisir un lieu">
+      <button role="tab" aria-selected="true" data-lieu="demo/newyork/" data-image="../img/demo-3d.webp">New York</button>
+      <button role="tab" aria-selected="false" data-lieu="demo/berlin/" data-image="../img/demo-3d.webp">Berlin</button>
+    </div>
+  </div>
+  <div class="essai apparait" id="essai-3d" data-src="../visite3d.html?lieu=demo/newyork/" data-titre="Jumeau 3D de démonstration" data-poids="≈ 35 Mo">
+    <img src="../img/demo-3d.webp" alt="Intérieur d'appartement reconstruit en 3D" loading="lazy" width="1600" height="1000">
+    <button class="btn btn-clair lancer">Entrer dans l'appartement</button>
+    <span class="etiquette">Démo · photos Zip-NeRF, CC BY 4.0</span>
+  </div>
+</section>
+
+<!-- 4. Maquette 3D interactive -->
+<section class="bloc" id="maquette" aria-labelledby="tmaq">
+  <div class="bloc-texte apparait">
+    <p class="surtitre"><span class="num">03</span> Maquette 3D interactive</p>
+    <h2 id="tmaq">Tourner autour de la maison, puis entrer.</h2>
+    <p>Une maquette propre, meublée, éclairée comme une photo. On choisit l'heure du jour, on vole vers une pièce, on ouvre sa fiche. Parfait pour un bien sur plan ou un bien à rafraîchir.</p>
+    <ul class="atouts"><li>Heure du jour au curseur</li><li>Points d'intérêt et fiches de pièces</li><li>Marche au doigt, à la souris ou au clavier</li></ul>
+  </div>
+  <div class="essai apparait" id="essai-maquette" data-src="" data-titre="Maquette 3D de démonstration" data-poids="">
+    <picture>
+      <source type="image/avif" srcset="media/plan-maquette-600.avif 600w, media/plan-maquette-1200.avif 1200w" sizes="(max-width: 900px) 100vw, 55vw">
+      <img src="media/plan-maquette-1200.webp" srcset="media/plan-maquette-600.webp 600w, media/plan-maquette-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 55vw" alt="Maquette blanche d'un appartement vue de trois quarts" loading="lazy" width="2200" height="1500">
+    </picture>
+    <span class="bientot">Démo en finition : la maison contemporaine arrive ici</span>
+    <span class="etiquette">Démo · modèle créé par nos soins</span>
+  </div>
+</section>
+
+<!-- 5. Plans, coupe étage par étage -->
+<section class="plans" id="plans" aria-labelledby="tplans">
+  <div class="plans-colle">
+    <div class="plans-texte">
+      <p class="surtitre"><span class="num">04</span> Plans et vues coupées</p>
+      <h2 id="tplans">Du volume au plan coté, en un défilement.</h2>
+      <ol class="etapes-plan">
+        <li class="actif"><b>Maquette blanche</b><span>Les volumes, sans distraction.</span></li>
+        <li><b>Maison de poupée</b><span>Murs coupés, chaque pièce meublée.</span></li>
+        <li><b>Plan 3D vu du dessus</b><span>La circulation d'un coup d'œil.</span></li>
+        <li><b>Plan 2D coté</b><span>Surfaces, cotes, orientation. Prêt pour l'annonce.</span></li>
+      </ol>
+    </div>
+    <div class="plans-scene" aria-hidden="false">
+      <figure class="calque" data-i="0"><picture><source type="image/avif" srcset="media/plan-maquette-600.avif 600w, media/plan-maquette-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 50vw"><img src="media/plan-maquette-1200.webp" srcset="media/plan-maquette-600.webp 600w, media/plan-maquette-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 50vw" alt="Maquette blanche de l'appartement" loading="lazy"></picture></figure>
+      <figure class="calque" data-i="1"><picture><source type="image/avif" srcset="media/plan-poupee-600.avif 600w, media/plan-poupee-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 50vw"><img src="media/plan-poupee-1200.webp" srcset="media/plan-poupee-600.webp 600w, media/plan-poupee-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 50vw" alt="Maison de poupée : l'appartement meublé, murs coupés" loading="lazy"></picture></figure>
+      <figure class="calque" data-i="2"><picture><source type="image/avif" srcset="media/plan-dessus-600.avif 600w, media/plan-dessus-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 50vw"><img src="media/plan-dessus-1200.webp" srcset="media/plan-dessus-600.webp 600w, media/plan-dessus-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 50vw" alt="Plan 3D de l'appartement vu du dessus" loading="lazy"></picture></figure>
+      <figure class="calque" data-i="3"><picture><source type="image/avif" srcset="media/plan-2d-600.avif 600w, media/plan-2d-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 50vw"><img src="media/plan-2d-1200.webp" srcset="media/plan-2d-600.webp 600w, media/plan-2d-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 50vw" alt="Plan 2D coté de l'appartement, 148,5 m²" loading="lazy"></picture></figure>
+      <div class="ligne-coupe" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Photos et ambiances -->
+<section class="bloc large" id="photos" aria-labelledby="tphotos">
+  <div class="bloc-texte apparait">
+    <p class="surtitre"><span class="num">05</span> Photos et ambiances</p>
+    <h2 id="tphotos">Le même salon, à midi et à la tombée du jour.</h2>
+    <p>Des images calculées comme une photo d'architecte : soleil qui entre, lampes allumées le soir. Faites glisser pour passer du jour au soir.</p>
+  </div>
+  <div class="comparer apparait" data-pos="50" data-gauche="Jour" data-droite="Soir">
+    <picture><source type="image/avif" srcset="media/soir-351-800.avif 800w, media/soir-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/soir-351-1600.webp" srcset="media/soir-351-800.webp 800w, media/soir-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Le salon le soir, lampes allumées" loading="lazy" width="1393" height="793"></picture>
+    <div class="dessus"><picture><source type="image/avif" srcset="media/jour-351-800.avif 800w, media/jour-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/jour-351-1600.webp" srcset="media/jour-351-800.webp 800w, media/jour-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Le salon en journée, soleil qui entre" loading="lazy" width="1393" height="793"></picture></div>
+    <div class="poignee" role="slider" tabindex="0" aria-label="Comparer le jour et le soir" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+    <span class="tag g">Jour</span><span class="tag d">Soir</span>
+  </div>
+  <div class="vignettes apparait" role="group" aria-label="Autres vues">
+    <button class="vig" aria-pressed="true" data-a="jour-351" data-b="soir-351" data-ga="Jour" data-db="Soir"><img src="media/jour-351-800.webp" alt="" loading="lazy"><span>Salon, vue fenêtres</span></button>
+    <button class="vig" aria-pressed="false" data-a="jour-345" data-b="soir-345" data-ga="Jour" data-db="Soir"><img src="media/jour-345-800.webp" alt="" loading="lazy"><span>Salon, vue entrée</span></button>
+    <button class="vig" aria-pressed="false" data-a="jour-immo" data-b="soir-immo" data-ga="Jour" data-db="Soir"><img src="media/jour-immo-800.webp" alt="" loading="lazy"><span>Vue photo d'annonce</span></button>
+    <button class="vig" aria-pressed="false" data-a="photo-351" data-b="jour-351" data-ga="Photo d'origine" data-db="Rendu"><img src="media/photo-351-800.webp" alt="" loading="lazy"><span>Photo d'origine contre rendu</span></button>
+  </div>
+</section>
+
+<!-- 7. Home staging -->
+<section class="bloc large" id="staging" aria-labelledby="tstaging">
+  <div class="bloc-texte apparait">
+    <p class="surtitre"><span class="num">06</span> Home staging et rénovation virtuels</p>
+    <h2 id="tstaging">Rangé, repeint, meublé. Sans déplacer un carton.</h2>
+    <p>On enlève le bazar, on repeint, on meuble dans le style qui parle à vos acheteurs. L'acquéreur se projette, et la photo d'origine reste disponible.</p>
+  </div>
+  <div class="comparer apparait" id="comparer-staging" data-pos="50">
+    <picture><source type="image/avif" srcset="media/staging-351-800.avif 800w, media/staging-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/staging-351-1600.webp" srcset="media/staging-351-800.webp 800w, media/staging-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Le même salon, rangé et meublé en style scandinave" loading="lazy" width="1393" height="793"></picture>
+    <div class="dessus"><picture><source type="image/avif" srcset="media/photo-351-800.avif 800w, media/photo-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/photo-351-1600.webp" srcset="media/photo-351-800.webp 800w, media/photo-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Photo d'origine du salon, avec cartons et câbles" loading="lazy" width="1393" height="793"></picture></div>
+    <div class="poignee" role="slider" tabindex="0" aria-label="Comparer avant et après le home staging" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+    <span class="tag g">Avant</span><span class="tag d">Après</span>
+  </div>
+  <div class="vignettes apparait" role="group" aria-label="Autres exemples">
+    <button class="vig" aria-pressed="true" data-a="photo-351" data-b="staging-351" data-ga="Avant" data-db="Après"><img src="media/staging-351-800.webp" alt="" loading="lazy"><span>Photo rangée et meublée</span></button>
+    <button class="vig" aria-pressed="false" data-a="jour-immo" data-b="staging-rendu" data-ga="Rendu" data-db="Rénové"><img src="media/staging-rendu-800.webp" alt="" loading="lazy"><span>Rénovation, style scandinave</span></button>
+    <button class="vig" aria-pressed="false" data-a="jour-345" data-b="croquis" data-ga="Rendu" data-db="Croquis"><img src="media/croquis-800.webp" alt="" loading="lazy"><span>Croquis d'architecte</span></button>
+  </div>
+  <p class="mention apparait">Les images retouchées sont toujours livrées avec la photo d'origine, et présentées comme telles dans l'annonce.</p>
+</section>
+
+<!-- 8. Vol FPV -->
+<section class="bloc large" id="fpv" aria-labelledby="tfpv">
+  <div class="bloc-texte apparait">
+    <p class="surtitre"><span class="num">07</span> Vol FPV</p>
+    <h2 id="tfpv">Le film du bien, en un seul plan.</h2>
+    <p>Un vol fluide qui traverse le logement d'une pièce à l'autre, comme un drone FPV, sans drone et sans pilote. Pour les réseaux sociaux, l'annonce et la vitrine.</p>
+  </div>
+  <div class="video-fpv apparait">
+    <video id="fpv-video" controls playsinline preload="none" poster="media/vol-fpv-1600.webp" width="1280" height="720">
+      <source src="media/vol-fpv-720.mp4" type="video/mp4">
+    </video>
+    <button class="btn btn-clair lancer-video" aria-label="Lire le vol FPV">Lancer le vol</button>
+  </div>
+</section>
+
+<!-- 9. Comment ça marche -->
+<section class="deroule" id="deroule" aria-labelledby="tderoule">
+  <p class="surtitre apparait">Comment ça marche</p>
+  <h2 id="tderoule" class="apparait">Vous ouvrez la porte, on fait le reste.</h2>
+  <ol class="trois">
+    <li class="carte apparait"><span class="gros">1</span><h3>On passe une fois</h3><p>Photos et vidéo de chaque pièce, une à deux heures selon la surface. Logement rangé, personne dans le champ.</p></li>
+    <li class="carte apparait"><span class="gros">2</span><h3>On construit</h3><p>Visite, plans, photos, staging et film sortent du même modèle. On vérifie chaque image avant de vous l'envoyer.</p></li>
+    <li class="carte apparait"><span class="gros">3</span><h3>Vous partagez</h3><p>Un lien, un QR code, des fichiers prêts pour l'annonce. Rien à installer, ni pour vous ni pour vos acheteurs.</p></li>
+  </ol>
+</section>
+
+<!-- 10. Offres -->
+<section class="offres" id="offres" aria-labelledby="toffres">
+  <p class="surtitre apparait">Offres</p>
+  <h2 id="toffres" class="apparait">Des prix clairs, fixés avant de venir.</h2>
+  <div class="bascule apparait" role="tablist" aria-label="Vous êtes">
+    <span class="goutte" aria-hidden="true"></span>
+    <button role="tab" data-public="agence" aria-selected="true">Agences</button>
+    <button role="tab" data-public="particulier" aria-selected="false">Particuliers</button>
+  </div>
+
+  <div class="grille-offres pour-agence">
+    <article class="carte offre apparait">
+      <h3>Par bien</h3>
+      <p class="prix"><span>à partir de</span> 250 €</p>
+      <p>Visite 360° ou 3D stylée, plan 2D coté, lien et QR code pour la vitrine.</p>
+      <ul><li>Livrée sous quelques jours</li><li>Hébergement du lien inclus</li></ul>
+    </article>
+    <article class="carte offre vedette apparait">
+      <span class="badge">Le plus complet</span>
+      <h3>Pack agence</h3>
+      <p class="prix"><span>à partir de</span> 500 €</p>
+      <p>Visite 3D, plans 2D et 3D, photos jour et soir, home staging, vol FPV. Tout ce qu'il faut pour un mandat qui doit partir vite.</p>
+      <ul><li>Un seul passage dans le bien</li><li>Fichiers prêts pour les portails</li></ul>
+    </article>
+    <article class="carte offre apparait">
+      <h3>Abonnement</h3>
+      <p class="prix">Sur devis</p>
+      <p>Pour plusieurs biens par mois : prix dégressif, rendez-vous prioritaires, charte à vos couleurs.</p>
+      <ul><li>Sans engagement de durée</li><li>Un interlocuteur unique</li></ul>
+    </article>
+  </div>
+
+  <div class="grille-offres pour-particulier">
+    <article class="carte offre apparait">
+      <h3>Visite en ligne</h3>
+      <p class="prix"><span>à partir de</span> 250 €</p>
+      <p>Votre maison en 360° ou en 3D, avec son plan. Un lien à mettre dans votre annonce Leboncoin, PAP ou SeLoger.</p>
+      <ul><li>Les curieux visitent en ligne</li><li>Vous ne recevez que les acheteurs motivés</li></ul>
+    </article>
+    <article class="carte offre vedette apparait">
+      <span class="badge">Le plus demandé</span>
+      <h3>Maison mise en valeur</h3>
+      <p class="prix"><span>à partir de</span> 400 €</p>
+      <p>La visite en ligne, plus des photos jour et soir et le home staging des pièces vides ou chargées.</p>
+      <ul><li>Des photos qui sortent du lot</li><li>Avant et après fournis</li></ul>
+    </article>
+    <article class="carte offre apparait">
+      <h3>Options</h3>
+      <p class="prix petit-prix">à la carte</p>
+      <ul class="options"><li><span>Home staging, par style</span><b>+50 €</b></li><li><span>Vol FPV virtuel</span><b>dès 100 €</b></li><li><span>Plans 3D et maison de poupée</span><b>inclus dès le pack</b></li></ul>
+    </article>
+  </div>
+  <p class="mention apparait">Prix indicatifs TTC pour un logement jusqu'à 150 m² à moins d'une heure de chez nous. Le prix exact est fixé avec vous avant de venir.</p>
+</section>
+
+<!-- 11. Questions -->
+<section class="faq" id="faq" aria-labelledby="tfaq">
+  <h2 id="tfaq" class="apparait">Questions fréquentes</h2>
+  <div class="liste-faq">
+    <details class="apparait"><summary>Est-ce que ça remplace la visite ?</summary><p>Non, et ce n'est pas le but. La visite en ligne trie les curieux : ceux qui se déplacent ont déjà vu le logement et viennent en connaissance de cause.</p></details>
+    <details class="apparait"><summary>Combien de temps chez moi ?</summary><p>Une à deux heures pour un logement de 100 m². Ensuite tout se fait chez nous, en quelques jours selon les options.</p></details>
+    <details class="apparait"><summary>Et si le logement est occupé ou en désordre ?</summary><p>On filme avec l'accord de l'occupant. Photos de famille et papiers sont rangés avant. Le home staging virtuel peut aussi enlever ce qui reste et remeubler les pièces.</p></details>
+    <details class="apparait"><summary>Ça marche sur téléphone ?</summary><p>Oui. La 360° et les photos s'ouvrent partout. La 3D marche sur les téléphones récents ; si elle n'est pas adaptée à un bien, on vous le dit et on reste sur la 360°.</p></details>
+    <details class="apparait"><summary>Le home staging virtuel, c'est légal ?</summary><p>Oui. On recommande de l'indiquer dans l'annonce (« photo avec ameublement virtuel ») et on vous fournit toujours la photo d'origine à côté.</p></details>
+    <details class="apparait"><summary>Les lieux de cette page sont-ils des clients ?</summary><p>Non. Ce sont des démonstrations, faites à partir d'images libres de droits ou de modèles créés par nous. Le détail est dans les <a href="credits.html">crédits</a>.</p></details>
+  </div>
+</section>
+
+<!-- 12. Contact -->
+<section class="contact" id="contact" aria-labelledby="tcontact">
+  <div class="carte contact-carte apparait">
+    <h2 id="tcontact">Un bien à faire visiter ?</h2>
+    <p class="chapo">Dites-nous où il se trouve et ce qui vous intéresse. On vous répond avec une formule et un prix.</p>
+    <form id="form-contact" novalidate>
+      <div class="champs">
+        <label>Vous êtes<select name="public"><option value="agence">Une agence immobilière</option><option value="particulier">Un particulier qui vend</option><option value="promoteur">Un promoteur ou un architecte</option></select></label>
+        <label>Ville<input name="ville" autocomplete="address-level2" placeholder="Ex. : Annecy"></label>
+        <label>Surface (m²)<input name="surface" inputmode="numeric" placeholder="Ex. : 120"></label>
+      </div>
+      <fieldset class="cases"><legend>Ce qui vous intéresse</legend>
+        <label><input type="checkbox" name="presta" value="Visite 360°">360°</label>
+        <label><input type="checkbox" name="presta" value="Visite 3D">3D</label>
+        <label><input type="checkbox" name="presta" value="Plans">Plans</label>
+        <label><input type="checkbox" name="presta" value="Photos jour et soir">Photos</label>
+        <label><input type="checkbox" name="presta" value="Home staging">Staging</label>
+        <label><input type="checkbox" name="presta" value="Vol FPV">Vol FPV</label>
+      </fieldset>
+      <label class="plein">Un mot sur le bien (facultatif)<textarea name="message" rows="3" placeholder="Maison de 2005, jardin, à vendre au printemps…"></textarea></label>
+      <button class="btn btn-clair" type="submit">Préparer mon mail</button>
+      <p class="mention">Le bouton ouvre votre messagerie avec le mail déjà rempli. Rien n'est envoyé sans vous.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <span>Visites immersives, un projet de Noé Dagonet</span>
+  <nav><a href="credits.html">Crédits</a><a href="../">Ancienne page</a></nav>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
