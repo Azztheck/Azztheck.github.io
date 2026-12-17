@@ -132,12 +132,19 @@ function ouvrir(essai) {
   essai.append(f, outils);
   const b = $('.lancer', essai); if (b) b.hidden = true;
 }
-function fermer(essai) {
+function fermer(essai, silencieux) {
   $$('iframe, .outils', essai).forEach(n => n.remove());
   essai.classList.remove('ouvert');
-  const b = $('.lancer', essai); if (b) { b.hidden = false; b.focus(); }
+  const b = $('.lancer', essai); if (b) { b.hidden = false; if (!silencieux) b.focus({ preventScroll: true }); }
 }
+// une démo ouverte qu'on a quittée en défilant est refermée (sinon sa 3D continue de tourner et ralentit la page)
+const quitte = new IntersectionObserver(es => es.forEach(e => {
+  const el = e.target;
+  clearTimeout(el._t);
+  if (!e.isIntersecting && el.classList.contains('ouvert')) el._t = setTimeout(() => fermer(el, true), 1500);
+}));
 $$('.essai').forEach(essai => {
+  quitte.observe(essai);
   const b = $('.lancer', essai); if (!b) return;
   if (essai.dataset.poids) b.insertAdjacentHTML('beforeend', ` <small>${essai.dataset.poids}</small>`);
   b.onclick = () => ouvrir(essai);
