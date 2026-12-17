@@ -77,6 +77,12 @@ aside{--r:28px;padding:16px 10px;display:flex;flex-direction:column;overflow:hid
 .pc h3 .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#06247a;background:var(--pcol);box-shadow:0 0 14px var(--pcol)}
 .pc .sub{color:var(--l2);margin:6px 0 0}
 .open{margin-top:auto;padding-top:14px}
+.pc h3 .mini{margin-left:auto;font-size:11px;font-weight:600;color:var(--l2);text-decoration:none;padding:3px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--sep)}
+.pc h3 .mini+.mini{margin-left:6px}
+.pc h3 .mini:hover{color:var(--l1)}
+.ssec{margin:14px 0 0;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--pcol)}
+.pc .tasks{margin-top:4px}
+.pc .task{padding:6px 6px}
 .btn{--r:999px;border:0;cursor:pointer;font-weight:600;font-size:12px;padding:8px 14px;text-shadow:inherit;display:inline-flex;align-items:center;gap:6px}
 a.btn{text-decoration:none;color:var(--l1)}
 .btn.blue{background:linear-gradient(180deg,#3c9bff,#0A84FF);color:#fff}
@@ -257,6 +263,6 @@ a.btn{text-decoration:none;color:var(--l1)}
 <div id="setup" hidden></div>
 <div class="toast lg" id="toast"></div>
 
-<script src="glass.js"></script>
-<script src="app.js"></script>
+<script src="glass.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body></html>

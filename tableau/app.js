@@ -189,20 +189,20 @@ function vAccueil() {
   </div><div class="grid3">`;
   for (const p of PROJETS) {
     const ts = tachesProjet(p), s = stats(ts), pct = s.tot ? s.done / s.tot * 100 : 0;
-    const nx = prochaines(ts).slice(0, 4);
+    // toutes les tâches ouvertes, groupées par partie de la to-do (en cours d'abord)
+    const secs = todos(p).secs.filter(x => !estCommun(x)).map(x => ({name:x.name, ts:prochaines(x.tasks)})).filter(x => x.ts.length);
     h += `<div class="card lg big-glass pc" style="--pcol:${p.col}">
-      <h3><span class="n">${p.n}</span>${esc(p.nom)}</h3><div class="sub">${esc(p.sub)}</div>
+      <h3><span class="n">${p.n}</span>${esc(p.nom)}<a class="mini" href="#p/${p.id}/plan" title="Plan détaillé">Plan</a><a class="mini" href="#p/${p.id}/docs" title="Documents">Docs ${(CACHE[p.id]?.docs || []).length}</a></h3>
       <div class="bar"><i style="width:${pct}%"></i></div>
-      <div class="barl"><span>${s.done} faites sur ${s.tot}</span><span>${s.doing ? s.doing + ' en cours' : ''}</span></div>
-      <div class="tasks">${nx.length ? nx.map(t => taskRow(p, t)).join('') : '<div class="empty">Rien à faire 🎉</div>'}</div>
-      <div class="open"><a class="btn lg int light" href="#p/${p.id}/todo">Ouvrir le projet →</a> <a class="btn lg int light" href="#p/${p.id}/plan">Plan</a> <a class="btn lg int light" href="#p/${p.id}/docs">Docs · ${(CACHE[p.id]?.docs || []).length}</a></div>
+      <div class="barl"><span>${s.tot - s.done} à faire · ${s.done}/${s.tot} faites</span><span>${s.doing ? s.doing + ' en cours' : ''}</span></div>
+      ${secs.length ? secs.map(x => `${x.name ? `<div class="ssec">${inl(x.name)}</div>` : ''}<div class="tasks">${x.ts.map(t => taskRow(p, t)).join('')}</div>`).join('') : '<div class="empty">Rien à faire 🎉</div>'}
     </div>`;
   }
-  h += `</div><div class="grid2"><div>`;
+  h += `</div><div class="grid3">`;
   const com = tachesCommun(), tp = P('ticketing');
-  h += `<div class="card lg big-glass"><div class="k">Commun aux trois · ${stats(com).done}/${com.length}</div><div class="tasks">${prochaines(com).map(t => taskRow(tp, t)).join('') || '<div class="empty">Rien en commun à faire</div>'}</div></div>`;
-  h += `<div class="card lg big-glass"><div class="k">À trancher ensemble</div>${trancher.map(([p, x]) => `<div class="atr"><span class="chip pr" style="background:${p.col};color:#06247a">${esc(p.nom)}</span> ${inl(x)}</div>`).join('') || '<div class="empty">Rien à trancher</div>'}</div>`;
-  h += `</div><div class="card lg big-glass"><div class="k" style="margin-bottom:6px">Derniers changements</div>${evs(10)}<div style="margin-top:10px"><a class="btn lg int light" href="#activite">Tout voir</a></div></div></div>`;
+  h += `<div class="card lg big-glass"><div class="k">Commun aux trois · ${prochaines(com).length} à faire</div><div class="tasks">${prochaines(com).map(t => taskRow(tp, t)).join('') || '<div class="empty">Rien en commun à faire</div>'}</div></div>`;
+  h += `<div class="card lg big-glass"><div class="k">À trancher ensemble · ${trancher.length}</div>${trancher.map(([p, x]) => `<div class="atr"><span class="chip pr" style="background:${p.col};color:#06247a">${esc(p.nom)}</span> ${inl(x)}</div>`).join('') || '<div class="empty">Rien à trancher</div>'}</div>`;
+  h += `<div class="card lg big-glass"><div class="k" style="margin-bottom:6px">Derniers changements</div>${evs(8)}<div style="margin-top:10px"><a class="btn lg int light" href="#activite">Tout voir</a></div></div></div>`;
   return h;
 }
 function evs(n) {
