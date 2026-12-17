@@ -7,6 +7,12 @@
 <meta name="description" content="Visite 360°, jumeau 3D, maquette interactive, plans, photos jour et soir, home staging virtuel et vol FPV : tout ce qu'il faut pour vendre un bien, à partir d'un seul passage chez vous.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230a2a6e'/%3E%3Cpath d='M8 17l8-7 8 7v7H8z' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Visites immersives : faites visiter avant la visite">
+<meta property="og:description" content="360°, jumeau 3D, maquette, plans, photos jour et soir, home staging virtuel et vol FPV, à partir d'un seul passage.">
+<meta property="og:image" content="https://azztheck.github.io/immo/v2/media/partage.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06122e">
 <link rel="preload" as="image" href="media/jour-immo-800.avif" type="image/avif" media="(max-width: 700px)">
 <link rel="preload" as="image" href="media/jour-immo-1600.avif" type="image/avif" media="(min-width: 701px)">
@@ -34,7 +40,7 @@
     </picture>
     <picture class="ambiance soir">
       <source type="image/avif" srcset="media/soir-immo-800.avif 800w, media/soir-immo-1600.avif 1393w" sizes="100vw">
-      <img src="media/soir-immo-1600.webp" srcset="media/soir-immo-800.webp 800w, media/soir-immo-1600.webp 1393w" sizes="100vw" alt="" loading="lazy">
+      <img src="media/soir-immo-1600.webp" srcset="media/soir-immo-800.webp 800w, media/soir-immo-1600.webp 1393w" sizes="100vw" alt="" loading="lazy" decoding="async">
     </picture>
     <div id="hero-3d" class="hero-3d" hidden></div>
   </div>
@@ -75,7 +81,7 @@
     <ul class="atouts"><li>Lien et QR code à partager</li><li>Marche sur tous les téléphones</li><li>Idéale en vitrine et sur les annonces</li></ul>
   </div>
   <div class="essai apparait" data-src="../demo/visite360/index.html" data-titre="Visite 360° de démonstration" data-poids="≈ 3 Mo">
-    <img src="../img/affiche.webp" alt="Terrasse d'une maison, point de départ de la visite 360°" loading="lazy" width="800" height="420">
+    <img src="../img/affiche.webp" alt="Terrasse d'une maison, point de départ de la visite 360°" loading="lazy" decoding="async" width="800" height="420">
     <button class="btn btn-clair lancer">Essayer la visite 360°</button>
     <span class="etiquette">Démo · Poly Haven, CC0</span>
   </div>
@@ -93,7 +99,7 @@
     </div>
   </div>
   <div class="essai apparait" id="essai-3d" data-src="../visite3d.html?lieu=demo/newyork/" data-titre="Jumeau 3D de démonstration" data-poids="≈ 35 Mo">
-    <img src="../img/demo-3d.webp" alt="Intérieur d'appartement reconstruit en 3D" loading="lazy" width="1600" height="1000">
+    <img src="../img/demo-3d.webp" alt="Intérieur d'appartement reconstruit en 3D" loading="lazy" decoding="async" width="1600" height="1000">
     <button class="btn btn-clair lancer">Entrer dans l'appartement</button>
     <span class="etiquette">Démo · photos Zip-NeRF, CC BY 4.0</span>
   </div>
@@ -110,7 +116,7 @@
   <div class="essai apparait" id="essai-maquette" data-src="" data-titre="Maquette 3D de démonstration" data-poids="">
     <picture>
       <source type="image/avif" srcset="media/plan-maquette-600.avif 600w, media/plan-maquette-1200.avif 1200w" sizes="(max-width: 900px) 100vw, 55vw">
-      <img src="media/plan-maquette-1200.webp" srcset="media/plan-maquette-600.webp 600w, media/plan-maquette-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 55vw" alt="Maquette blanche d'un appartement vue de trois quarts" loading="lazy" width="2200" height="1500">
+      <img src="media/plan-maquette-1200.webp" srcset="media/plan-maquette-600.webp 600w, media/plan-maquette-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 55vw" alt="Maquette blanche d'un appartement vue de trois quarts" loading="lazy" decoding="async" width="2200" height="1500">
     </picture>
     <span class="bientot">Démo en finition : la maison contemporaine arrive ici</span>
     <span class="etiquette">Démo · modèle créé par nos soins</span>
@@ -131,10 +137,10 @@
       </ol>
     </div>
     <div class="plans-scene" aria-hidden="false">
-      <figure class="calque" data-i="0"><picture><source type="image/avif" srcset="media/plan-maquette-600.avif 600w, media/plan-maquette-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 50vw"><img src="media/plan-maquette-1200.webp" srcset="media/plan-maquette-600.webp 600w, media/plan-maquette-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 50vw" alt="Maquette blanche de l'appartement" loading="lazy"></picture></figure>
-      <figure class="calque" data-i="1"><picture><source type="image/avif" srcset="media/plan-poupee-600.avif 600w, media/plan-poupee-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 50vw"><img src="media/plan-poupee-1200.webp" srcset="media/plan-poupee-600.webp 600w, media/plan-poupee-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 50vw" alt="Maison de poupée : l'appartement meublé, murs coupés" loading="lazy"></picture></figure>
-      <figure class="calque" data-i="2"><picture><source type="image/avif" srcset="media/plan-dessus-600.avif 600w, media/plan-dessus-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 50vw"><img src="media/plan-dessus-1200.webp" srcset="media/plan-dessus-600.webp 600w, media/plan-dessus-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 50vw" alt="Plan 3D de l'appartement vu du dessus" loading="lazy"></picture></figure>
-      <figure class="calque" data-i="3"><picture><source type="image/avif" srcset="media/plan-2d-600.avif 600w, media/plan-2d-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 50vw"><img src="media/plan-2d-1200.webp" srcset="media/plan-2d-600.webp 600w, media/plan-2d-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 50vw" alt="Plan 2D coté de l'appartement, 148,5 m²" loading="lazy"></picture></figure>
+      <figure class="calque" data-i="0"><picture><source type="image/avif" srcset="media/plan-maquette-600.avif 600w, media/plan-maquette-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 50vw"><img src="media/plan-maquette-1200.webp" srcset="media/plan-maquette-600.webp 600w, media/plan-maquette-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 50vw" width="2181" height="1500" alt="Maquette blanche de l'appartement" loading="lazy" decoding="async"></picture></figure>
+      <figure class="calque" data-i="1"><picture><source type="image/avif" srcset="media/plan-poupee-600.avif 600w, media/plan-poupee-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 50vw"><img src="media/plan-poupee-1200.webp" srcset="media/plan-poupee-600.webp 600w, media/plan-poupee-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 50vw" width="2121" height="1500" alt="Maison de poupée : l'appartement meublé, murs coupés" loading="lazy" decoding="async"></picture></figure>
+      <figure class="calque" data-i="2"><picture><source type="image/avif" srcset="media/plan-dessus-600.avif 600w, media/plan-dessus-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 50vw"><img src="media/plan-dessus-1200.webp" srcset="media/plan-dessus-600.webp 600w, media/plan-dessus-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 50vw" width="1500" height="2100" alt="Plan 3D de l'appartement vu du dessus" loading="lazy" decoding="async"></picture></figure>
+      <figure class="calque" data-i="3"><picture><source type="image/avif" srcset="media/plan-2d-600.avif 600w, media/plan-2d-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 50vw"><img src="media/plan-2d-1200.webp" srcset="media/plan-2d-600.webp 600w, media/plan-2d-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 50vw" width="1825" height="2544" alt="Plan 2D coté de l'appartement, 148,5 m²" loading="lazy" decoding="async"></picture></figure>
       <div class="ligne-coupe" aria-hidden="true"></div>
     </div>
   </div>
@@ -148,16 +154,16 @@
     <p>Des images calculées comme une photo d'architecte : soleil qui entre, lampes allumées le soir. Faites glisser pour passer du jour au soir.</p>
   </div>
   <div class="comparer apparait" data-pos="50" data-gauche="Jour" data-droite="Soir">
-    <picture><source type="image/avif" srcset="media/soir-351-800.avif 800w, media/soir-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/soir-351-1600.webp" srcset="media/soir-351-800.webp 800w, media/soir-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Le salon le soir, lampes allumées" loading="lazy" width="1393" height="793"></picture>
-    <div class="dessus"><picture><source type="image/avif" srcset="media/jour-351-800.avif 800w, media/jour-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/jour-351-1600.webp" srcset="media/jour-351-800.webp 800w, media/jour-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Le salon en journée, soleil qui entre" loading="lazy" width="1393" height="793"></picture></div>
+    <picture><source type="image/avif" srcset="media/soir-351-800.avif 800w, media/soir-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/soir-351-1600.webp" srcset="media/soir-351-800.webp 800w, media/soir-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Le salon le soir, lampes allumées" loading="lazy" decoding="async" width="1393" height="793"></picture>
+    <div class="dessus"><picture><source type="image/avif" srcset="media/jour-351-800.avif 800w, media/jour-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/jour-351-1600.webp" srcset="media/jour-351-800.webp 800w, media/jour-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Le salon en journée, soleil qui entre" loading="lazy" decoding="async" width="1393" height="793"></picture></div>
     <div class="poignee" role="slider" tabindex="0" aria-label="Comparer le jour et le soir" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
     <span class="tag g">Jour</span><span class="tag d">Soir</span>
   </div>
   <div class="vignettes apparait" role="group" aria-label="Autres vues">
-    <button class="vig" aria-pressed="true" data-a="jour-351" data-b="soir-351" data-ga="Jour" data-db="Soir"><img src="media/jour-351-800.webp" alt="" loading="lazy"><span>Salon, vue fenêtres</span></button>
-    <button class="vig" aria-pressed="false" data-a="jour-345" data-b="soir-345" data-ga="Jour" data-db="Soir"><img src="media/jour-345-800.webp" alt="" loading="lazy"><span>Salon, vue entrée</span></button>
-    <button class="vig" aria-pressed="false" data-a="jour-immo" data-b="soir-immo" data-ga="Jour" data-db="Soir"><img src="media/jour-immo-800.webp" alt="" loading="lazy"><span>Vue photo d'annonce</span></button>
-    <button class="vig" aria-pressed="false" data-a="photo-351" data-b="jour-351" data-ga="Photo d'origine" data-db="Rendu"><img src="media/photo-351-800.webp" alt="" loading="lazy"><span>Photo d'origine contre rendu</span></button>
+    <button class="vig" aria-pressed="true" data-a="jour-351" data-b="soir-351" data-ga="Jour" data-db="Soir"><img src="media/jour-351-800.webp" alt="" loading="lazy" decoding="async"><span>Salon, vue fenêtres</span></button>
+    <button class="vig" aria-pressed="false" data-a="jour-345" data-b="soir-345" data-ga="Jour" data-db="Soir"><img src="media/jour-345-800.webp" alt="" loading="lazy" decoding="async"><span>Salon, vue entrée</span></button>
+    <button class="vig" aria-pressed="false" data-a="jour-immo" data-b="soir-immo" data-ga="Jour" data-db="Soir"><img src="media/jour-immo-800.webp" alt="" loading="lazy" decoding="async"><span>Vue photo d'annonce</span></button>
+    <button class="vig" aria-pressed="false" data-a="photo-351" data-b="jour-351" data-ga="Photo d'origine" data-db="Rendu"><img src="media/photo-351-800.webp" alt="" loading="lazy" decoding="async"><span>Photo d'origine contre rendu</span></button>
   </div>
 </section>
 
@@ -169,15 +175,15 @@
     <p>On enlève le bazar, on repeint, on meuble dans le style qui parle à vos acheteurs. L'acquéreur se projette, et la photo d'origine reste disponible.</p>
   </div>
   <div class="comparer apparait" id="comparer-staging" data-pos="50">
-    <picture><source type="image/avif" srcset="media/staging-351-800.avif 800w, media/staging-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/staging-351-1600.webp" srcset="media/staging-351-800.webp 800w, media/staging-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Le même salon, rangé et meublé en style scandinave" loading="lazy" width="1393" height="793"></picture>
-    <div class="dessus"><picture><source type="image/avif" srcset="media/photo-351-800.avif 800w, media/photo-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/photo-351-1600.webp" srcset="media/photo-351-800.webp 800w, media/photo-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Photo d'origine du salon, avec cartons et câbles" loading="lazy" width="1393" height="793"></picture></div>
+    <picture><source type="image/avif" srcset="media/staging-351-800.avif 800w, media/staging-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/staging-351-1600.webp" srcset="media/staging-351-800.webp 800w, media/staging-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Le même salon, rangé et meublé en style scandinave" loading="lazy" decoding="async" width="1393" height="793"></picture>
+    <div class="dessus"><picture><source type="image/avif" srcset="media/photo-351-800.avif 800w, media/photo-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/photo-351-1600.webp" srcset="media/photo-351-800.webp 800w, media/photo-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Photo d'origine du salon, avec cartons et câbles" loading="lazy" decoding="async" width="1393" height="793"></picture></div>
     <div class="poignee" role="slider" tabindex="0" aria-label="Comparer avant et après le home staging" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
     <span class="tag g">Avant</span><span class="tag d">Après</span>
   </div>
   <div class="vignettes apparait" role="group" aria-label="Autres exemples">
-    <button class="vig" aria-pressed="true" data-a="photo-351" data-b="staging-351" data-ga="Avant" data-db="Après"><img src="media/staging-351-800.webp" alt="" loading="lazy"><span>Photo rangée et meublée</span></button>
-    <button class="vig" aria-pressed="false" data-a="jour-immo" data-b="staging-rendu" data-ga="Rendu" data-db="Rénové"><img src="media/staging-rendu-800.webp" alt="" loading="lazy"><span>Rénovation, style scandinave</span></button>
-    <button class="vig" aria-pressed="false" data-a="jour-345" data-b="croquis" data-ga="Rendu" data-db="Croquis"><img src="media/croquis-800.webp" alt="" loading="lazy"><span>Croquis d'architecte</span></button>
+    <button class="vig" aria-pressed="true" data-a="photo-351" data-b="staging-351" data-ga="Avant" data-db="Après"><img src="media/staging-351-800.webp" alt="" loading="lazy" decoding="async"><span>Photo rangée et meublée</span></button>
+    <button class="vig" aria-pressed="false" data-a="jour-immo" data-b="staging-rendu" data-ga="Rendu" data-db="Rénové"><img src="media/staging-rendu-800.webp" alt="" loading="lazy" decoding="async"><span>Rénovation, style scandinave</span></button>
+    <button class="vig" aria-pressed="false" data-a="jour-345" data-b="croquis" data-ga="Rendu" data-db="Croquis"><img src="media/croquis-800.webp" alt="" loading="lazy" decoding="async"><span>Croquis d'architecte</span></button>
   </div>
   <p class="mention apparait">Les images retouchées sont toujours livrées avec la photo d'origine, et présentées comme telles dans l'annonce.</p>
 </section>
@@ -190,10 +196,26 @@
     <p>Un vol fluide qui traverse le logement d'une pièce à l'autre, comme un drone FPV, sans drone et sans pilote. Pour les réseaux sociaux, l'annonce et la vitrine.</p>
   </div>
   <div class="video-fpv apparait">
-    <video id="fpv-video" controls playsinline preload="none" poster="media/vol-fpv-1600.webp" width="1280" height="720">
+    <video id="fpv-video" controls playsinline preload="none" poster="media/vol-fpv-800.webp" width="1280" height="720">
       <source src="media/vol-fpv-720.mp4" type="video/mp4">
     </video>
     <button class="btn btn-clair lancer-video" aria-label="Lire le vol FPV">Lancer le vol</button>
+  </div>
+</section>
+
+<!-- Pour vous (change selon agence / particulier) -->
+<section class="pourvous" id="pourvous" aria-labelledby="tpv">
+  <p class="surtitre apparait">Ce qui change pour vous</p>
+  <h2 id="tpv" class="apparait"><span class="pour-agence">Des mandats qui partent plus vite, sans matériel à acheter.</span><span class="pour-particulier">Moins de visites pour rien, des acheteurs déjà convaincus.</span></h2>
+  <div class="trois pour-agence">
+    <div class="carte apparait"><h3>Rien à acheter</h3><p>Pas de caméra à près de 2 000 €, pas de logiciel à apprendre, pas d'abonnement obligatoire. On vient, vous recevez des liens et des fichiers.</p></div>
+    <div class="carte apparait"><h3>Un rendez-vous, sept supports</h3><p>Visite, plans, photos jour et soir, staging et film sortent du même passage. De quoi nourrir l'annonce, la vitrine et les réseaux.</p></div>
+    <div class="carte apparait"><h3>Des annonces qui se voient</h3><p>Un plan 3D et une photo du soir arrêtent le défilement sur les portails. Le QR code fait visiter même agence fermée.</p></div>
+  </div>
+  <div class="trois pour-particulier">
+    <div class="carte apparait"><h3>Les curieux restent en ligne</h3><p>Ceux qui sonnent ont déjà fait le tour du logement. Vous ouvrez la porte moins souvent, et à des gens sérieux.</p></div>
+    <div class="carte apparait"><h3>Votre maison sous son meilleur jour</h3><p>Même vide, même encombrée : le home staging la remeuble, la photo du soir lui donne une ambiance.</p></div>
+    <div class="carte apparait"><h3>Un lien, c'est tout</h3><p>À coller dans votre annonce Leboncoin, PAP ou SeLoger, ou à envoyer par SMS. Rien à installer pour personne.</p></div>
   </div>
 </section>
 

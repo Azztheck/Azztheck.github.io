@@ -10,6 +10,10 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const vus = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); vus.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 $$('.apparait').forEach((el, i) => { el.style.transitionDelay = (el.parentElement.children.length > 2 ? (i % 3) * 70 : 0) + 'ms'; vus.observe(el); });
 
+/* ---------- arrivée : pause hors écran ---------- */
+const hero = $('.hero');
+new IntersectionObserver(es => hero.classList.toggle('cache', !es[0].isIntersecting)).observe(hero);
+
 /* ---------- boutons : gel + lueur qui part du point d'appui ---------- */
 document.addEventListener('pointerdown', e => {
   const b = e.target.closest('.btn'); if (!b) return;
@@ -82,7 +86,7 @@ function choisirPublic(p, defiler) {
   $$('.bascule button').forEach(b => b.setAttribute('aria-selected', b.dataset.public === p));
   goutte($('.bascule'), $(`.bascule [data-public="${p}"]`));
   const sel = $('#form-contact select[name="public"]'); if (sel) sel.value = p;
-  $$('.grille-offres .apparait').forEach(el => el.classList.add('vu'));
+  $$('.pour-agence .apparait, .pour-particulier .apparait').forEach(el => el.classList.add('vu'));
   if (defiler) $('#offres').scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });
 }
 $$('.choix-public button').forEach(b => b.onclick = () => choisirPublic(b.dataset.public, true));
@@ -186,6 +190,7 @@ $$('.vignettes').forEach(v => {
 
 /* ---------- vol FPV ---------- */
 const fpv = $('#fpv-video'), cadreFpv = $('.video-fpv');
+if (innerWidth * devicePixelRatio > 1000) fpv.poster = 'media/vol-fpv-1600.webp';
 $('.lancer-video').onclick = () => { cadreFpv.classList.add('joue'); fpv.play(); };
 fpv.addEventListener('play', () => cadreFpv.classList.add('joue'));
 

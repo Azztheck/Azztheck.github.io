@@ -307,3 +307,24 @@ form .btn { justify-self: start; }
 .bloc.inverse { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 @media (max-width: 900px) { .bloc.inverse { grid-template-columns: 1fr; } }
 .hero .surtitre { color: #fff; text-shadow: 0 1px 12px rgba(0,10,40,.7); }
+@media (max-width: 700px) {
+  .hero-fond::after { background: linear-gradient(180deg, rgba(5,15,39,.6) 0%, rgba(5,15,39,.2) 25%, rgba(5,15,39,.55) 50%, rgba(5,15,39,.96) 100%); }
+  .hero { padding-bottom: 44px; }
+  .choix-public .btn { flex: 1 1 100%; }
+  .essai .bientot { border-radius: 18px; font-size: 14px; }
+  .surtitre { letter-spacing: .09em; }
+}
+.pourvous { max-width: 1320px; margin: 0 auto; padding: clamp(80px, 12vw, 160px) var(--marge) 0; }
+.pourvous h2 { max-width: 900px; }
+.pourvous .trois { counter-reset: none; }
+.pourvous .carte h3 { margin-bottom: 8px; }
+body[data-public="agence"] .pourvous .pour-particulier, body[data-public="particulier"] .pourvous .pour-agence { display: none; }
+/* contraste des étapes inactives (audit : ≥ 4,5) */
+.etapes-plan li { opacity: 1; }
+.etapes-plan li b { color: rgba(255,255,255,.72); transition: color .4s; }
+.etapes-plan li span { color: rgba(255,255,255,.66); }
+.etapes-plan li.actif b { color: #fff; }
+.etapes-plan li.actif span { color: var(--texte-2); }
+/* arrivée : animations en pause hors écran, et pas de zoom lent sur téléphone (coût CPU) */
+.hero.cache .ambiance img, .hero.cache .soir, .hero.cache .defiler span { animation-play-state: paused; }
+@media (max-width: 700px) { .hero-fond .ambiance img { animation: none; transform: scale(1.04); } }
