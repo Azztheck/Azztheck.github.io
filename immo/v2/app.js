@@ -143,8 +143,10 @@ const quitte = new IntersectionObserver(es => es.forEach(e => {
   clearTimeout(el._t);
   if (!e.isIntersecting && el.classList.contains('ouvert')) el._t = setTimeout(() => fermer(el, true), 1500);
 }));
+const telephone = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
 $$('.essai').forEach(essai => {
   quitte.observe(essai);
+  if (telephone && essai.dataset.srcMobile) { essai.dataset.src = essai.dataset.srcMobile; essai.dataset.poids = essai.dataset.poidsMobile || essai.dataset.poids; }
   const b = $('.lancer', essai); if (!b) return;
   if (essai.dataset.poids) b.insertAdjacentHTML('beforeend', ` <small>${essai.dataset.poids}</small>`);
   b.onclick = () => ouvrir(essai);
