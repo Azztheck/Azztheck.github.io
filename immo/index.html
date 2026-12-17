@@ -3,42 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Visites immersives — immobilier</title>
-<meta name="description" content="Visites virtuelles 360°, modèles 3D navigables et vols en drone FPV pour l'immobilier.">
-<link rel="stylesheet" href="style.css">
+<title>Visites immersives : visites 360° et 3D pour agences immobilières</title>
+<meta name="description" content="On filme le logement, vous recevez un lien. Vos acquéreurs se promènent dedans depuis leur téléphone, en 360° ou en 3D.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312231c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f0b43c'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12231c">
+<link rel="preload" href="img/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="barre">
-  <div class="interieur">
+
+<header class="accueil">
+  <canvas id="pano" tabindex="0" role="img" aria-label="Vue à 360° d'un intérieur. Glissez, ou utilisez les flèches du clavier, pour regarder autour."></canvas>
+  <div class="tete">
     <a class="marque" href="./">Visites immersives</a>
-    <nav><a href="#biens">Réalisations</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#demos">Démos</a><a href="#deroule">Déroulé</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="accroche">
+    <div>
+      <h1>Faites visiter avant la visite</h1>
+      <p>On filme le logement, vous recevez un lien. Vos acquéreurs s'y promènent depuis leur téléphone. Essayez&nbsp;: attrapez l'image et tournez.</p>
+      <a class="bouton" href="demo/">Visiter la démo</a>
+    </div>
+    <div class="lieux" id="lieux"><span>Changer de lieu</span></div>
   </div>
 </header>
 
-<div class="page">
-  <section class="entete">
-    <p class="surtitre">Immobilier</p>
-    <h1>Visitez avant de visiter.</h1>
-    <p class="chapo">Visite 360° pièce par pièce, modèle 3D dans lequel on se déplace librement, et vol en drone à travers le logement.
-      Un lien à partager, prêt pour vos annonces.</p>
+<main>
+  <section class="demos" id="demos">
+    <h2>Deux façons d'entrer</h2>
+    <p class="chapo">La 360° montre chaque pièce depuis un point fixe. La 3D va plus loin&nbsp;: on marche dans le logement et on s'arrête où on veut.</p>
+    <div class="duo">
+      <a class="demo" href="demo/#3d">
+        <div class="cadre"><img src="img/demo-3d.webp" alt="Intérieur reconstruit en 3D" width="1600" height="1000" loading="lazy"></div>
+        <h3>Marcher dans la 3D</h3>
+        <p>Un appartement entier, reconstruit à partir de photos. Suivez la visite guidée, ou touchez le plan pour changer de pièce.</p>
+      </a>
+      <a class="demo" href="demo/#360">
+        <div class="cadre"><img src="img/demo-360.webp" alt="Maison et sa terrasse, vues en petite planète" width="1000" height="1000" loading="lazy"></div>
+        <h3>Passer de pièce en pièce</h3>
+        <p>Terrasse, salon, chambre&nbsp;: on suit les flèches.</p>
+      </a>
+    </div>
+    <p class="mention">Ces lieux sont des exemples&nbsp;: images libres de droits, pas des biens à vendre ni des clients. <a href="credits.html">Voir les crédits</a></p>
   </section>
 
-  <section class="biens" id="biens">
-    <a class="bien" href="biens/demo/">
-      <div class="vignette">Aperçu à venir</div>
-      <div class="infos">
-        <b>Bien de démonstration</b>
-        <span>Appartement</span>
-        <div class="formats"><i>360°</i><i>3D</i><i>Drone</i></div>
+  <section class="vitrine">
+    <div>
+      <h2>Votre vitrine reste ouverte la nuit</h2>
+      <p class="chapo">Un QR code sur l'affiche, et le passant visite depuis le trottoir, même agence fermée. Celui-ci fonctionne&nbsp;: visez-le avec votre téléphone.</p>
+      <p class="chapo">Le même lien part par SMS ou par mail, et s'intègre à une page de votre site.</p>
+    </div>
+    <div class="affiche">
+      <img class="photo" src="img/affiche.webp" alt="" width="800" height="420" loading="lazy">
+      <div class="bas">
+        <div><b>Maison avec terrasse et jardin</b><span>Affiche d'exemple. Scannez pour entrer.</span></div>
+        <a href="demo/#360" aria-label="Ouvrir la visite de démonstration"><img class="qr" src="img/qr-demo.svg" alt="QR code vers la visite de démonstration" width="124" height="124"></a>
       </div>
-    </a>
+    </div>
+  </section>
+
+  <section class="deroule" id="deroule">
+    <h2>Vous ouvrez la porte, on fait le reste</h2>
+    <ol>
+      <li><h3>On filme</h3><p>Une caméra 360° sur perche, pièce par pièce. Le logement est rangé, lumières allumées, personne dans le champ.</p></li>
+      <li><h3>On reconstruit</h3><p>Les images deviennent une visite 360° ou un modèle 3D. On vérifie chaque pièce avant de vous l'envoyer.</p></li>
+      <li><h3>Vous partagez</h3><p>Un lien et un QR code. Rien à installer, ni pour vous, ni pour vos clients.</p></li>
+    </ol>
+  </section>
+
+  <section class="questions">
+    <h2>Avant de vous lancer</h2>
+    <dl>
+      <dt>Est-ce que ça remplace la visite&nbsp;?</dt>
+      <dd>Non, et ce n'est pas le but. Ça sert à recevoir des gens qui ont déjà vu le logement et qui viennent en connaissance de cause.</dd>
+      <dt>Et si le logement est occupé&nbsp;?</dt>
+      <dd>On filme avec l'accord du propriétaire et de l'occupant. Photos de famille, papiers et objets personnels sont rangés avant, et on contrôle le résultat avec vous avant toute mise en ligne.</dd>
+      <dt>La 3D marche-t-elle partout&nbsp;?</dt>
+      <dd>Les miroirs, les baies vitrées et les recoins très étroits sont plus difficiles à reconstruire. Si la 3D n'est pas adaptée à un bien, on vous le dit et on reste sur la 360°.</dd>
+      <dt>Combien ça coûte&nbsp;?</dt>
+      <dd>Ça dépend de la surface et de la formule. Le prix est fixé avec vous avant de filmer.</dd>
+    </dl>
   </section>
 
   <section class="contact" id="contact">
-    <h2>Un bien à mettre en valeur ?</h2>
-    <p class="chapo">À compléter.</p>
+    <h2>Un bien à faire visiter&nbsp;?</h2>
+    <p class="chapo">Dites-nous où il se trouve et sa surface, on vous répond avec une formule et un prix.</p>
+    <a class="bouton" href="mailto:dagonet.noe@gmail.com?subject=Visite%20immersive%20pour%20un%20bien&amp;body=Bonjour%2C%0A%0AVille%20%3A%20%0ASurface%20%3A%20%0AType%20de%20bien%20%3A%20%0ADate%20souhait%C3%A9e%20%3A%20%0A">Écrire un mail</a>
   </section>
-</div>
-<footer class="pied">Visites immersives</footer>
+</main>
+
+<footer>
+  <span>Visites immersives, un projet de Noé Dagonet</span>
+  <a href="credits.html">Crédits</a>
+</footer>
+
+<script type="module">
+import { planete } from './planete.js';
+const lieux = {
+  loft:     { nom: 'Le loft',        image: 'img/loft.webp',     lacet: 42,  tangage: -9 },
+  verriere: { nom: 'La verrière',    image: 'img/verriere.webp', lacet: 95,  tangage: -4 },
+  maison:   { nom: 'La maison',      image: 'img/maison.webp',   lacet: 50,  tangage: -4 },
+};
+const boite = document.getElementById('lieux');
+const p = planete(document.getElementById('pano'), {
+  lieux, depart: 'loft',
+  surChange: id => boite.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id)),
+});
+if (!p) { boite.remove(); document.querySelector('.accueil').classList.add('fixe'); }
+else for (const [id, l] of Object.entries(lieux)) {
+  const b = document.createElement('button');
+  b.textContent = l.nom; b.dataset.id = id; b.setAttribute('aria-pressed', id === 'loft');
+  b.onclick = () => p.aller(id);
+  boite.append(b);
+}
+window.planete = p;
+</script>
 </body>
 </html>
