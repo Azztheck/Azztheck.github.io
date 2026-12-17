@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312231c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f0b43c'/%3E%3C/svg%3E">
+<title>New York : maquette 3D</title>
+<meta name="robots" content="noindex">
+<style>
+  @font-face { font-family: Bricolage; src: url(../../img/bricolage.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #12231c; color: #e6ece6; font: 500 16px/1.3 Bricolage, "Segoe UI", system-ui, sans-serif;
+               user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+  canvas.saisi { cursor: grabbing; }
+  button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid #f0b43c; outline-offset: 2px; }
+  #charge { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; background: #12231c; transition: opacity .9s; text-align: center; padding: 24px; }
+  #charge.fini { opacity: 0; pointer-events: none; }
+  #charge b { font-size: clamp(60px, 14vw, 120px); font-weight: 300; line-height: 1; letter-spacing: -.05em; color: #f0b43c; font-variant-numeric: tabular-nums; }
+  #bas { position: fixed; inset: auto 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; pointer-events: none;
+         padding: 0 max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+  #bas > * { pointer-events: auto; }
+  #plan { position: relative; background: rgb(18 35 28 / .86); border-radius: 12px; padding: 10px; cursor: pointer; touch-action: manipulation; }
+  #plan img { display: block; height: min(34vh, 290px); width: auto; pointer-events: none; }
+  #plan svg { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); overflow: visible; pointer-events: none; }
+  #plan.replie { display: none; }
+  .boutons { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+  .boutons button { min-height: 48px; padding: 0 20px; border-radius: 10px; background: rgb(18 35 28 / .86); }
+  .boutons button:hover { background: #1c352b; }
+  .boutons #guide { background: #f0b43c; color: #12231c; font-weight: 600; }
+  .boutons #guide:hover { background: #ffca5c; }
+  #piece { position: fixed; top: max(18px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); font-size: clamp(24px, 4vw, 38px); font-weight: 600; letter-spacing: -.03em; white-space: nowrap;
+           text-shadow: 0 1px 14px rgb(0 0 0 / .65); transition: opacity .5s; pointer-events: none; }
+  #aide { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgb(18 35 28 / .86); padding: 14px 22px; border-radius: 12px; text-align: center; pointer-events: none; transition: opacity .6s; max-width: calc(100% - 40px); }
+  .off { opacity: 0; }
+  @media (max-width: 620px) { #plan { max-width: calc(100vw - 190px); } #plan img { height: auto; width: auto; max-width: 100%; max-height: 24vh; } .boutons { flex-direction: column; align-items: stretch; } }
+</style>
+<script type="importmap">
+  { "imports": { "three": "../../lib/three/three.module.js", "three/addons/": "../../lib/three/addons/", "@sparkjsdev/spark": "../../lib/spark.module.js" } }
+</script>
+</head>
+<body>
+<div id="bas" hidden>
+  <div id="plan" role="button" aria-label="Plan du logement : touchez un endroit pour y aller"><img alt=""><svg aria-hidden="true"></svg></div>
+  <div class="boutons"><button id="voirplan">Plan</button><button id="guide">Visite guidée</button></div>
+</div>
+<div id="piece" class="off" aria-live="polite"></div>
+<div id="aide" class="off"></div>
+<div id="charge"><b>0</b><span>On prépare l'appartement</span></div>
+
+<script type="module">
+// Visionneuse 3D d'un logement. URL : visite3d.html?lieu=demo/appartement/
+// Le dossier contient modele.spz (ordi), modele-m.spz (téléphone, plus léger), plan.webp et scene.json (les deux derniers viennent de visites360/plan_parcours.py).
+// Repère : mètres, Y vers le haut. On ne se déplace que là où la caméra est passée : pas de murs traversés, et l'image y est nette.
+import * as THREE from 'three';
+
+const q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const lieu = q.get('lieu') || './';
+const S = await (await fetch(lieu + 'scene.json')).json();
+const { SparkRenderer, SplatMesh } = S.glb ? {} : await import('@sparkjsdev/spark');
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, tactile = matchMedia('(pointer: coarse)').matches || q.has('mobile');
+
+const rendu = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+document.body.prepend(rendu.domElement);
+const toile = rendu.domElement; toile.tabIndex = 0; toile.setAttribute('aria-label', 'Visite 3D. Flèches pour avancer et tourner.');
+const scene = new THREE.Scene(); scene.background = new THREE.Color(q.get('fond') ? '#' + q.get('fond') : S.fond || '#000000');   // vu à travers les endroits jamais photographiés
+const camera = new THREE.PerspectiveCamera(70, 1, .03, 200);
+// sortRadial : tri par distance, l'ordre ne change pas quand on tourne la tête (sinon les objets deviennent transparents le temps du retri)
+// clipXY et maxPixelRadius larges : les murs sont faits de très grandes taches dont le centre est souvent hors de l'écran
+const dessin = S.glb ? null : new SparkRenderer({ renderer: rendu, sortRadial: true, maxPixelRadius: 4096, clipXY: 4, ...JSON.parse(q.get('spark') || '{}') });
+if (dessin) scene.add(dessin);
+if (dessin) { // Passages de portes : deux retouches dans le dessin de chaque tache
+  let v = dessin.material.vertexShader; const avantV = v;
+  const ici = (motif, code, apres) => { if (!v.includes(motif)) return console.warn('Spark a changé, retouche ignorée :', motif); v = v.replace(motif, apres ? motif + code : code + motif); };
+  // 1. caméra DANS une tache = voile sur toute l'image : elle s'efface en douceur (distance comptée en épaisseurs de tache, un mur fin qu'on longe reste)
+  if (q.get('voile') !== '0') ici('mat3 RS = scaleQuaternionToMatrix(scales, viewQuaternion);', `
+        { vec4 qRetour = vec4(-viewQuaternion.xyz, viewQuaternion.w);
+          float dedans = length(quatVec(qRetour, viewCenter) / max(scales, vec3(1e-4)));
+          rgba.a *= smoothstep(${q.get('v0') || '2.0'}, ${q.get('v1') || '4.5'}, dedans) * smoothstep(.08, .28, length(viewCenter));
+          if (rgba.a < minAlpha) return; }
+        `);
+  // 2. tache très près et très de côté : la perspective l'étire sans fin, on borne
+  if (q.get('etire') !== '0') ici('vec2 J2 = -(J1 * viewCenter.xy) * invZ;', `
+        { vec2 borne = ${q.get('borne') || '1.2'} / vec2(projectionMatrix[0][0], projectionMatrix[1][1]);
+          J2 = J1 * clamp(-viewCenter.xy * invZ, -borne, borne); }
+        `, true);
+  if (v !== avantV) { dessin.material.vertexShader = v; dessin.material.needsUpdate = true; }
+}
+
+// Des centaines de taches transparentes se superposent : en 8 bits par couleur, chaque mélange arrondit et les murs se tachent de vert et de violet.
+// On mélange donc en virgule flottante (16 bits), puis on copie à l'écran avec un léger tramage.
+const precis = !S.glb && q.get('cible') !== '0' && rendu.extensions.has('EXT_color_buffer_float') | rendu.extensions.has('EXT_color_buffer_half_float');
+const cible = precis ? new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, colorSpace: THREE.SRGBColorSpace, depthBuffer: true }) : null;
+const copie = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { t: { value: cible?.texture } },
+  vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: 'varying vec2 v; uniform sampler2D t; void main(){ vec3 c = texture2D(t, v).rgb; float b = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5; gl_FragColor = vec4(c + b / 255., 1.); }' }));
+copie.frustumCulled = false;
+const sceneCopie = new THREE.Scene(); sceneCopie.add(copie);
+function afficher() {
+  if (!cible) return rendu.render(scene, camera);
+  // Spark convertit en linéaire dès qu'on ne dessine pas à l'écran ; les modèles sont entraînés en sRGB, le mélange doit donc rester en sRGB
+  const avantEspace = THREE.ColorManagement.workingColorSpace; THREE.ColorManagement.workingColorSpace = THREE.SRGBColorSpace;
+  rendu.setRenderTarget(cible); rendu.render(scene, camera);
+  THREE.ColorManagement.workingColorSpace = avantEspace;
+  rendu.setRenderTarget(null); rendu.render(sceneCopie, camera);
+}
+const FINESSE = Math.min(devicePixelRatio || 1, tactile ? 1.25 : 1.5); let finesse = FINESSE;
+function cadrer() {
+  rendu.setPixelRatio(finesse); rendu.setSize(innerWidth, innerHeight, false); const T = rendu.getDrawingBufferSize(new THREE.Vector2()); cible?.setSize(T.x, T.y);
+  camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 82 : 66; camera.updateProjectionMatrix();
+}
+addEventListener('resize', cadrer); cadrer();
+
+const modele = S.glb ? (await import('./maquette3d.js')).chargerMaquette({ scene, rendu, S, lieu, tactile, progres: e => { if (e.total) $('charge').firstChild.textContent = Math.round(100 * e.loaded / e.total); } }) : new SplatMesh({
+  ...JSON.parse(q.get('maille') || '{}'),
+  url: lieu + (q.get('fichier') || (tactile ? 'modele-m.spz' : 'modele.spz')),
+  onProgress: e => { if (e.total) $('charge').firstChild.textContent = Math.round(100 * e.loaded / e.total); },
+});
+if (!S.glb) { modele.quaternion.set(...S.quaternion); modele.scale.setScalar(S.echelle);
+scene.add(modele); }
+if (S.plafond) {                                           // plafond peu photographié : une surface unie juste derrière, au lieu de voir le vide à travers
+  const P = S.plan, m = new THREE.Mesh(new THREE.PlaneGeometry(P.largeur, P.hauteur), new THREE.MeshBasicMaterial({ color: new THREE.Color().setStyle(S.plafond.couleur, cible ? THREE.LinearSRGBColorSpace : THREE.SRGBColorSpace), side: THREE.DoubleSide }));
+  m.rotation.x = Math.PI / 2; m.position.set(P.x0 + P.largeur / 2, S.plafond.y + .06, P.z0 + P.hauteur / 2);
+  scene.add(m);
+}
+
+// ---- Où l'on peut marcher ----
+// marche = [[x, z, dégagement], ...] calculé par visites360/degager.py : jamais collé à un mur, au milieu des portes.
+const N = S.marche, FIN = N[0].length > 2, RAYON = FIN ? .15 : .5;
+const caseDe = (x, z) => Math.floor(x / .3) + ',' + Math.floor(z / .3), CASES = new Map();
+N.forEach((n, i) => { const c = caseDe(n[0], n[1]); CASES.has(c) ? CASES.get(c).push(i) : CASES.set(c, [i]); });
+function proche(x, z) {                                    // point permis le plus près : d'abord les cases voisines, sinon partout
+  let m = 1e9, k = 0; const cx = Math.floor(x / .3), cz = Math.floor(z / .3);
+  const voir = i => { const d = (N[i][0] - x) ** 2 + (N[i][1] - z) ** 2; if (d < m) { m = d; k = i; } };
+  for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) CASES.get((cx + a) + ',' + (cz + b))?.forEach(voir);
+  if (m > .09) for (let i = 0; i < N.length; i++) voir(i);
+  return [k, Math.sqrt(m)];
+}
+let PORTEE = FIN ? .26 : .7, G;
+// un trajet près d'un mur « coûte » plus cher : la caméra prend le large et passe au milieu des portes
+const relier = () => { G = N.map((a, i) => { const L = []; for (let j = 0; j < N.length; j++) { const dx = Math.abs(a[0] - N[j][0]); if (dx > PORTEE || i === j) continue; const d = Math.hypot(dx, a[1] - N[j][1]); if (d < PORTEE) L.push([j, FIN ? d * (1 + 6 * Math.max(0, .7 - Math.min(a[2], N[j][2])) / .7) : d ** 1.5]); } return L; }); };
+let memoire = { a: -1 };
+function explorer(a) {                                     // tous les chemins depuis a (gardés en mémoire : un clic en demande plusieurs)
+  if (memoire.a === a && memoire.G === G) return memoire;
+  const dist = new Float64Array(N.length).fill(1e9), prec = new Int32Array(N.length).fill(-1), T = [[0, a]]; dist[a] = 0;
+  const pousser = e => { let i = T.push(e) - 1; while (i) { const p = (i - 1) >> 1; if (T[p][0] <= e[0]) break; T[i] = T[p]; i = p; } T[i] = e; };
+  const sortir = () => { const r = T[0], e = T.pop(); if (T.length) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= T.length) break; if (c + 1 < T.length && T[c + 1][0] < T[c][0]) c++; if (T[c][0] >= e[0]) break; T[i] = T[c]; i = c; } T[i] = e; } return r; };
+  while (T.length) { const [c, i] = sortir(); if (c > dist[i]) continue; for (const [j, w] of G[i]) if (c + w < dist[j]) { dist[j] = c + w; prec[j] = i; pousser([dist[j], j]); } }
+  return memoire = { a, G, dist, prec };
+}
+function route(a, b) {
+  const { dist, prec } = explorer(a); if (dist[b] > 1e8) return null;
+  const r = []; for (let i = b; i >= 0; i = prec[i]) r.push(N[i].slice(0, 2));
+  return r.reverse();
+}
+relier();
+for (const b of S.pieces || []) while (PORTEE < 2.5 && !route(proche(S.pieces[0].x, S.pieces[0].z)[0], proche(b.x, b.z)[0])) { PORTEE += .2; relier(); }
+
+function poser(x, z) {                                      // où s'arrêter : près de l'endroit demandé, mais avec du recul si c'est possible
+  if (!FIN) return proche(x, z)[0];
+  let m = 1e9, k = proche(x, z)[0]; const d0 = Math.hypot(N[k][0] - x, N[k][1] - z);
+  for (let i = 0; i < N.length; i++) { const d = Math.hypot(N[i][0] - x, N[i][1] - z); if (d > d0 + .6) continue; const c = d + 1.6 * Math.max(0, .8 - N[i][2]); if (c < m) { m = c; k = i; } }
+  return k;
+}
+function lisser(L) {                                       // points espacés de 6 cm, angles arrondis
+  const D = []; let reste = 0;
+  for (let i = 1; i < L.length; i++) {
+    const [ax, az] = L[i - 1], [bx, bz] = L[i], d = Math.hypot(bx - ax, bz - az);
+    let t = reste; for (; t < d; t += .06) D.push([ax + (bx - ax) * t / d, az + (bz - az) * t / d]);
+    reste = t - d;
+  }
+  D.push(L.at(-1));
+  for (let passe = 0; passe < 3; passe++) { const C = D.map(p => p.slice()); for (let i = 1; i < D.length - 1; i++) for (const k of [0, 1]) {
+    let s = 0, n = 0; const r = Math.min(5, i, D.length - 1 - i); for (let j = i - r; j <= i + r; j++) { s += C[j][k]; n++; } D[i][k] = s / n; } }
+  return D;
+}
+
+// ---- État ----
+const HAUT = (S.pente_max ?? 69) * Math.PI / 180;           // on ne lève pas les yeux vers ce qui n'a pas été photographié
+const tour = a => Math.atan2(Math.sin(a), Math.cos(a));
+const p0 = (S.pieces || [{ x: N[0][0], z: N[0][1], cap: 0 }])[+(q.get('piece') || 0)] || S.pieces[0];   // ?piece=N : point de depart
+const moi = { x: p0.x, z: p0.z, cap: +(q.get('cap') ?? p0.cap ?? 0) * Math.PI / 180, pente: 0, vCap: 0, vPente: 0, vx: 0, vz: 0 };
+let trajet = null;                                         // { L, s, v, regarder, guide, arrets }
+const touches = new Set();
+
+function partir(x, z, regarder) {
+  const depart = proche(moi.x, moi.z)[0]; let but = poser(x, z); const direct = proche(x, z)[0];
+  if (explorer(depart).dist[but] > explorer(depart).dist[direct] + 2) but = direct;   // l'endroit dégagé est derrière un mur : on garde le point demandé
+  const L = route(depart, but);
+  if (!L) return;
+  arreter();
+  const P = lisser([[moi.x, moi.z], ...(L.length > 1 ? L.slice(1) : L)]);
+  if (P.length > 3) trajet = { L: P, s: 0, v: 0, regarder: regarder ?? P.length * .06 > 1.8 };
+}
+function arreter() { if (trajet?.guide) $('guide').textContent = 'Reprendre la visite'; trajet = null; }
+
+let repere = 0;
+function guider() {
+  if (trajet?.guide) return arreter();
+  if (repere >= S.parcours.length - 4) repere = 0;
+  const L = S.parcours, arrets = []; let depuis = 0;
+  for (const p of S.pieces) {                              // les pièces sont visitées dans l'ordre du parcours
+    let m = .35, k = -1; for (let i = depuis; i < L.length; i++) { const d = Math.hypot(L[i][0] - p.x, L[i][1] - p.z); if (d < m) { m = d; k = i; } else if (k >= 0 && d > m + .5) break; }
+    if (k >= 0) { arrets.push({ i: k, cap: (p.cap ?? 0) * Math.PI / 180 }); depuis = k; }
+  }
+  const debut = repere, dx = L[debut][0] - moi.x, dz = L[debut][1] - moi.z;
+  const lance = () => { trajet = { L, s: debut * .06, v: 0, regarder: true, guide: true, arrets: arrets.filter(a => a.i >= debut), pause: 0 }; $('guide').textContent = 'Pause'; };
+  if (Math.hypot(dx, dz) > .5) { partir(L[debut][0], L[debut][1], true); if (trajet) { trajet.ensuite = lance; $('guide').textContent = 'Pause'; return; } }
+  lance();
+}
+
+// ---- Une image ----
+function avancer(dt) {
+  let but = null, vite = 2.4;
+  if (trajet) {
+    const T = trajet, fin = (T.L.length - 1) * .06, vmax = T.guide ? .85 : +(q.get('vmax') || 1.7);
+    let cible = vmax, borne = fin;
+    if (T.guide && T.arrets.length) borne = T.arrets[0].i * .06;
+    cible = Math.min(vmax, Math.sqrt(2 * .8 * Math.max(0, borne - T.s)) + .03);
+    if (T.pause > 0) { T.pause -= dt; cible = 0; but = T.cap; vite = 1.1; if (T.pause <= 0) T.cap = null; }
+    T.v += (cible - T.v) * (1 - Math.exp(-dt * 4)); T.s = Math.min(fin, T.s + T.v * dt);
+    if (T.guide && T.pause <= 0 && T.arrets.length && T.s >= borne - .02) { const a = T.arrets.shift(); if (!calme) { T.pause = 3.6; T.cap = a.cap; } }
+    const f = T.s / .06, i = Math.min(T.L.length - 2, f | 0), k = Math.min(1, f - i);
+    moi.x = T.L[i][0] + (T.L[i + 1][0] - T.L[i][0]) * k; moi.z = T.L[i][1] + (T.L[i + 1][1] - T.L[i][1]) * k;
+    if (T.guide) repere = i;
+    if (but === null && T.regarder) {
+      const loin = T.L[Math.min(T.L.length - 1, i + 20)], ex = loin[0] - moi.x, ez = loin[1] - moi.z;
+      if (Math.hypot(ex, ez) > .35) but = Math.atan2(ex, ez);
+    }
+    if (T.s >= fin - .01 && !(T.pause > 0)) { if (T.guide) { repere = 0; trajet = null; $('guide').textContent = 'Recommencer'; } else { trajet = null; T.ensuite?.(); } }
+  } else {
+    const a = (touches.has('avant') ? 1 : 0) - (touches.has('arriere') ? 1 : 0), c = (touches.has('pasD') ? 1 : 0) - (touches.has('pasG') ? 1 : 0);
+    const s = Math.sin(moi.cap), o = Math.cos(moi.cap), k = 1 - Math.exp(-dt * 7);
+    moi.vx += ((s * a - o * c) * 1.5 - moi.vx) * k; moi.vz += ((o * a + s * c) * 1.5 - moi.vz) * k;
+    let x = moi.x + moi.vx * dt, z = moi.z + moi.vz * dt; const [n, d] = proche(x, z);
+    if (d > RAYON) { x = N[n][0] + (x - N[n][0]) * RAYON / d; z = N[n][1] + (z - N[n][1]) * RAYON / d; }
+    const g = d > RAYON ? 1 - Math.exp(-dt * 12) : 1; moi.x += (x - moi.x) * g; moi.z += (z - moi.z) * g;   // glisse le long des murs sans à-coups
+  }
+  const t = (touches.has('gauche') ? 1 : 0) - (touches.has('droite') ? 1 : 0);
+  if (t) moi.vCap += (t * 1.4 - moi.vCap) * (1 - Math.exp(-dt * 6));
+  else if (but !== null && !saisie) { const e = tour(but - moi.cap); moi.vCap += (Math.max(-vite, Math.min(vite, e * 2.2)) - moi.vCap) * (1 - Math.exp(-dt * 5)); moi.pente *= Math.exp(-dt * 1.5); }
+  else if (!saisie) moi.vCap *= Math.exp(-dt * 5);
+  if (!saisie) { moi.cap += moi.vCap * dt; moi.vPente *= Math.exp(-dt * 5); moi.pente += moi.vPente * dt; }
+  moi.pente = Math.max(-1.2, Math.min(HAUT, moi.pente));
+}
+
+const euler = new THREE.Euler(0, 0, 0, 'YXZ');
+let avant = performance.now(), lent = 0, images = 0, depuisMesure = avant;
+function image(t) {
+  const dt = Math.min(.05, (t - avant) / 1000); avant = t;
+  avancer(dt);
+  camera.position.set(moi.x, S.oeil, moi.z);
+  euler.set(moi.pente, moi.cap + Math.PI, 0); camera.quaternion.setFromEuler(euler);
+  afficher();
+  window.apresImage?.();                                   // pour les tests automatiques
+  placer();
+  images++;
+  if (t - depuisMesure > 1500) {                           // appareil lent : on baisse un peu la finesse plutôt que la fluidité
+    const ips = images * 1000 / (t - depuisMesure); images = 0; depuisMesure = t; window.ips = ips;
+    if (!q.has('fixe')) {                                  // un coup de mou passager ne doit pas laisser l'image floue : la netteté remonte toute seule
+      lent = ips < 32 ? Math.max(1, lent + 1) : ips > 52 ? Math.min(-1, lent - 1) : 0;
+      if (lent >= 3 && finesse > FINESSE * .72) { finesse = Math.max(FINESSE * .7, finesse * .88); lent = 0; cadrer(); }
+      else if (lent <= -5 && finesse < FINESSE) { finesse = Math.min(FINESSE, finesse / .88); lent = 0; cadrer(); }
+    }
+  }
+}
+
+// ---- Plan ----
+const svg = $('plan').querySelector('svg'), P = S.plan;
+$('plan').querySelector('img').src = lieu + 'plan.webp';
+svg.setAttribute('viewBox', `${P.x0} ${P.z0} ${P.largeur} ${P.hauteur}`);
+svg.innerHTML = (S.pieces || []).map(p => `<circle cx="${p.x}" cy="${p.z}" r=".2" fill="#9db8a8"/>`).join('') +
+  '<g id="moi"><path d="M0 0 L-1.05 1.9 A2.2 2.2 0 0 0 1.05 1.9 Z" fill="#f0b43c" opacity=".38"/><circle r=".34" fill="#f0b43c" stroke="#12231c" stroke-width=".1"/></g>';
+const point = svg.querySelector('#moi');
+let dernierePiece = '', finPiece = 0;
+function placer() {
+  point.setAttribute('transform', `translate(${moi.x} ${moi.z}) rotate(${-moi.cap * 180 / Math.PI})`);
+  if (!S.pieces) return;
+  let m = 1.5, nom = ''; for (const p of S.pieces) { const d = Math.hypot(p.x - moi.x, p.z - moi.z); if (d < m) { m = d; nom = p.nom; } }
+  if (nom && nom !== dernierePiece) { dernierePiece = nom; $('piece').textContent = nom; $('piece').classList.remove('off'); finPiece = performance.now() + 2600; }
+  else if (finPiece && performance.now() > finPiece) { finPiece = 0; $('piece').classList.add('off'); }
+}
+$('plan').addEventListener('click', e => {
+  const r = svg.getBoundingClientRect();
+  partir(P.x0 + (e.clientX - r.left) / r.width * P.largeur, P.z0 + (e.clientY - r.top) / r.height * P.hauteur, true);
+});
+$('voirplan').onclick = () => $('plan').classList.toggle('replie');
+if (S.parcours) $('guide').onclick = guider; else $('guide').remove();
+
+// ---- Gestes ----
+let saisie = null;
+toile.addEventListener('pointerdown', e => {
+  if (!e.isPrimary) return;
+  saisie = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: e.timeStamp, t: e.timeStamp, bouge: false };
+  moi.vCap = moi.vPente = 0; toile.setPointerCapture(e.pointerId); toile.classList.add('saisi'); $('aide').classList.add('off');
+});
+toile.addEventListener('pointermove', e => {
+  if (!saisie || !e.isPrimary) return;
+  if (Math.hypot(e.clientX - saisie.x0, e.clientY - saisie.y0) > 7 && !saisie.bouge) { saisie.bouge = true; if (trajet?.guide) arreter(); else if (trajet) trajet.regarder = false; }
+  const g = camera.fov * Math.PI / 180 / innerHeight, dx = (e.clientX - saisie.x) * g, dy = (e.clientY - saisie.y) * g, dt = Math.max(1, e.timeStamp - saisie.t) / 1000;
+  if (saisie.bouge) { moi.cap += dx; moi.pente += dy; moi.vCap += (dx / dt - moi.vCap) * .4; moi.vPente += (dy / dt - moi.vPente) * .4; }
+  saisie.x = e.clientX; saisie.y = e.clientY; saisie.t = e.timeStamp;
+});
+const lacher = e => {
+  if (!saisie || !e.isPrimary) return;
+  const s = saisie; saisie = null; toile.classList.remove('saisi');
+  if (e.timeStamp - s.t > 80) moi.vCap = moi.vPente = 0;
+  if (e.type === 'pointerup' && !s.bouge && e.timeStamp - s.t0 < 400) viser(e.clientX, e.clientY);
+};
+toile.addEventListener('pointerup', lacher); toile.addEventListener('pointercancel', lacher);
+
+function viser(px, py) {                                   // toucher le sol = y aller ; toucher plus haut = faire quelques pas par là
+  const d = new THREE.Vector3(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2, .5).unproject(camera).sub(camera.position).normalize();
+  const haut = Math.hypot(d.x, d.z); let loin = d.y < -.05 ? (S.oeil - S.sol) / -d.y * haut : 2.2;
+  loin = Math.min(loin, 6);
+  for (; loin > .4; loin -= .25) {                         // on s'arrête avant les murs : le chemin doit rester à peu près droit
+    const x = moi.x + d.x / haut * loin, z = moi.z + d.z / haut * loin, [n, e] = proche(x, z);
+    if (e > (FIN ? .35 : .7)) continue;
+    if (FIN && proche(x + d.x / haut * .65, z + d.z / haut * .65)[1] > .25) continue;   // garder plus d'un mètre de recul devant ce qu'on regarde
+    const r = route(proche(moi.x, moi.z)[0], n); if (!r) continue;
+    let l = 0; for (let i = 1; i < r.length; i++) l += Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]);
+    if (l < loin * 1.5 + .6) return partir(N[n][0], N[n][1], false);
+  }
+}
+const CLES = { ArrowUp: 'avant', KeyW: 'avant', ArrowDown: 'arriere', KeyS: 'arriere', ArrowLeft: 'gauche', ArrowRight: 'droite', KeyA: 'pasG', KeyD: 'pasD' };
+addEventListener('keydown', e => { const c = CLES[e.code]; if (!c || e.ctrlKey || e.metaKey) return; e.preventDefault(); if (!touches.size) arreter(); touches.add(c); $('aide').classList.add('off'); });
+addEventListener('keyup', e => touches.delete(CLES[e.code]));
+addEventListener('blur', () => touches.clear());
+toile.addEventListener('wheel', e => { e.preventDefault(); if (trajet) arreter(); const v = -Math.sign(e.deltaY) * 1.6; moi.vx = Math.sin(moi.cap) * v; moi.vz = Math.cos(moi.cap) * v; }, { passive: false });
+
+modele.initialized.then(() => {
+  rendu.setAnimationLoop(image);
+  $('bas').hidden = false; if (innerWidth < 620 && innerHeight < 560) $('plan').classList.add('replie');
+  setTimeout(() => $('charge').classList.add('fini'), 250);
+  $('aide').textContent = tactile ? 'Glissez pour regarder, touchez le sol pour avancer' : 'Glissez pour regarder, cliquez au sol pour avancer';
+  setTimeout(() => $('aide').classList.remove('off'), 900); setTimeout(() => $('aide').classList.add('off'), 6500);
+  window.pret = true;
+}).catch(e => { $('charge').innerHTML = '<span>La visite 3D ne s\'est pas chargée. Vérifiez la connexion, puis rechargez la page.</span>'; console.error(e); });
+Object.assign(window, { moi, camera, guider, partir });
+</script>
+</body>
+</html>
