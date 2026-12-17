@@ -21,7 +21,7 @@
 <body data-public="agence">
 <a class="saut" href="#visites">Aller au contenu</a>
 
-<header class="barre" id="barre">
+<header class="barre" id="barre" data-lentille data-flou="blur(6px) saturate(170%)">
   <a class="marque" href="#haut" aria-label="Visites immersives, haut de page"><span class="logo" aria-hidden="true"></span>Visites immersives</a>
   <nav class="menu" aria-label="Sections">
     <span class="goutte" aria-hidden="true"></span>
@@ -51,10 +51,10 @@
     <p class="chapo">Un seul passage chez vous. Ensuite, le bien se visite en ligne, de jour comme de nuit, meublé ou vide, vu du ciel ou à hauteur d'œil.</p>
     <div class="choix-public" role="group" aria-label="Vous êtes">
       <button class="btn btn-clair" data-public="agence">Je suis une agence</button>
-      <button class="btn btn-verre" data-public="particulier">Je vends ma maison</button>
+      <button class="btn btn-verre" data-public="particulier" data-lentille>Je vends ma maison</button>
     </div>
   </div>
-  <label class="heure"><span class="heure-txt">Heure <b id="heure-val">13 h</b></span><input id="heure" type="range" min="8" max="22" step="0.1" value="13" aria-label="Heure de la journée dans la scène"></label>
+  <label class="heure" data-lentille data-flou="blur(4px)"><span class="heure-txt">Heure <b id="heure-val">13 h</b></span><input id="heure" type="range" min="8" max="22" step="0.1" value="13" aria-label="Heure de la journée dans la scène"></label>
   <a class="defiler" href="#visites" aria-label="Voir les démos"><span></span></a>
 </section>
 
@@ -235,7 +235,7 @@
 <section class="offres" id="offres" aria-labelledby="toffres">
   <p class="surtitre apparait">Offres</p>
   <h2 id="toffres" class="apparait">Des prix clairs, fixés avant de venir.</h2>
-  <div class="bascule apparait" role="tablist" aria-label="Vous êtes">
+  <div class="bascule apparait" role="tablist" aria-label="Vous êtes" data-lentille data-flou="blur(3px)">
     <span class="goutte" aria-hidden="true"></span>
     <button role="tab" data-public="agence" aria-selected="true">Agences</button>
     <button role="tab" data-public="particulier" aria-selected="false">Particuliers</button>
@@ -332,5 +332,6 @@
 </footer>
 
 <script src="app.js" defer></script>
+<script src="verre.js" defer></script>
 </body>
 </html>

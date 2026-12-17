@@ -337,3 +337,7 @@ body[data-public="agence"] .pourvous .pour-particulier, body[data-public="partic
 .heure b { font-variant-numeric: tabular-nums; }
 .heure input { width: 170px; min-height: 0; padding: 0; border: 0; background: none; accent-color: var(--chaud); height: 28px; }
 @media (max-width: 700px) { .heure { position: static; margin-top: 18px; width: 100%; justify-content: space-between; } .heure input { flex: 1; width: auto; } .hero { align-items: end; } }
+/* verre à lentille (verre.js) : reflet fixe en haut à gauche, liseré à 135° */
+.lentille-ok { box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,.32), inset -1px -1px 0 rgba(255,255,255,.08), 0 10px 40px rgba(0,6,24,.35) !important; }
+.barre.lentille-ok { background: rgba(10,30,80,.30); }
+.barre.lentille-ok.basse { background: rgba(8,24,66,.55); }
