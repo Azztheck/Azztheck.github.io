@@ -251,6 +251,7 @@ $('#form-contact').addEventListener('submit', e => { e.preventDefault(); locatio
 /* ---------- visite 3D de la maison en plein écran dans l'arrivée (seulement au clic) ---------- */
 const boutonVisite = $('#hero-visite'), cadre3d = $('#hero-3d');
 if (boutonVisite && cadre3d) {
+  if (telephone && boutonVisite.dataset.srcMobile) { boutonVisite.dataset.src = boutonVisite.dataset.srcMobile; const sm = $('small', boutonVisite); if (sm) sm.textContent = boutonVisite.dataset.poidsMobile; }
   boutonVisite.onclick = () => {
     const f = document.createElement('iframe');
     f.src = boutonVisite.dataset.src; f.title = 'Visite 3D de la maison'; f.allow = 'fullscreen; gyroscope; accelerometer';
