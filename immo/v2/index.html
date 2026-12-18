@@ -14,8 +14,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06122e">
-<link rel="preload" as="image" href="media/jour-immo-800.avif" type="image/avif" media="(max-width: 700px)">
-<link rel="preload" as="image" href="media/jour-immo-1600.avif" type="image/avif" media="(min-width: 701px)">
+<link rel="preload" as="image" href="media/maison-ext-heros-coucher-800.avif" type="image/avif" media="(max-aspect-ratio: 3/2)">
+<link rel="preload" as="image" href="media/maison-ext-heros21-coucher-1600.avif" type="image/avif" media="(min-aspect-ratio: 3/2)">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-public="agence">
@@ -33,14 +33,12 @@
 <main id="haut">
 <!-- 1. Arrivée -->
 <section class="hero" aria-labelledby="titre">
-  <div class="hero-fond">
-    <picture class="ambiance jour">
-      <source type="image/avif" srcset="media/jour-immo-800.avif 800w, media/jour-immo-1600.avif 1393w" sizes="100vw">
-      <img src="media/jour-immo-1600.webp" srcset="media/jour-immo-800.webp 800w, media/jour-immo-1600.webp 1393w" sizes="100vw" alt="Salon rendu en 3D, en journée" fetchpriority="high">
-    </picture>
-    <picture class="ambiance soir" data-de="16.5" data-a="20">
-      <source type="image/avif" srcset="media/soir-immo-800.avif 800w, media/soir-immo-1600.avif 1393w" sizes="100vw">
-      <img src="media/soir-immo-1600.webp" srcset="media/soir-immo-800.webp 800w, media/soir-immo-1600.webp 1393w" sizes="100vw" alt="" loading="lazy" decoding="async">
+  <div class="hero-fond maison">
+    <picture class="ambiance coucher">
+      <source media="(min-aspect-ratio: 3/2)" type="image/avif" srcset="media/maison-ext-heros21-coucher-1600.avif 1600w, media/maison-ext-heros21-coucher-2400.avif 2400w" sizes="100vw">
+      <source media="(min-aspect-ratio: 3/2)" type="image/webp" srcset="media/maison-ext-heros21-coucher-1600.webp 1600w, media/maison-ext-heros21-coucher-2400.webp 2400w" sizes="100vw">
+      <source type="image/avif" srcset="media/maison-ext-heros-coucher-800.avif 800w, media/maison-ext-heros-coucher-1600.avif 1600w" sizes="100vw">
+      <img src="media/maison-ext-heros-coucher-1600.webp" srcset="media/maison-ext-heros-coucher-800.webp 800w, media/maison-ext-heros-coucher-1600.webp 1600w" sizes="100vw" alt="Maison contemporaine de démonstration, au coucher du soleil" fetchpriority="high">
     </picture>
     <div id="hero-3d" class="hero-3d" hidden></div>
   </div>
@@ -54,7 +52,7 @@
       <button class="btn btn-verre" data-public="particulier" data-lentille>Je vends ma maison</button>
     </div>
   </div>
-  <label class="heure" data-lentille data-flou="blur(4px)"><span class="heure-txt">Heure <b id="heure-val">13 h</b></span><input id="heure" type="range" min="8" max="22" step="0.1" value="13" aria-label="Heure de la journée dans la scène"></label>
+  <label hidden class="heure" data-lentille data-flou="blur(4px)"><span class="heure-txt">Heure <b id="heure-val">13 h</b></span><input id="heure" type="range" min="8" max="22" step="0.1" value="13" aria-label="Heure de la journée dans la scène"></label>
   <a class="defiler" href="#visites" aria-label="Voir les démos"><span></span></a>
 </section>
 
