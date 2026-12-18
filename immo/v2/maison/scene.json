@@ -282,7 +282,8 @@
     -31,
     19
    ],
-   "texte": "Maison contemporaine de 150 m² sur deux niveaux, toit plat, grandes baies plein sud."
+   "texte": "Maison contemporaine de 150 m² sur deux niveaux, toit plat, grandes baies plein sud.",
+   "photo": "fiches/ext_aerien_jour.webp"
   },
   {
    "nom": "Terrasse et piscine",
@@ -296,7 +297,8 @@
     -13.5,
     1.5
    ],
-   "texte": "Piscine 10 x 4 m à débordement, plage en pierre, terrasse en bois exposée plein sud."
+   "texte": "Piscine 10 x 4 m à débordement, plage en pierre, terrasse en bois exposée plein sud.",
+   "photo": "fiches/ext_piscine_jour.webp"
   },
   {
    "nom": "Séjour",
@@ -310,7 +312,8 @@
     6.7,
     1.45
    ],
-   "texte": "88 m² ouverts sur le jardin, baies coulissantes sur 14 m, chêne au sol."
+   "texte": "88 m² ouverts sur le jardin, baies coulissantes sur 14 m, chêne au sol.",
+   "photo": "fiches/int_sejour_jour.webp"
   },
   {
    "nom": "Cuisine",
@@ -324,7 +327,8 @@
     1.2,
     1.45
    ],
-   "texte": "Cuisine ouverte avec îlot de 2,6 m. Façades, plan de travail et crédence au choix."
+   "texte": "Cuisine ouverte avec îlot de 2,6 m. Façades, plan de travail et crédence au choix.",
+   "photo": "fiches/int_cuisine_jour.webp"
   },
   {
    "nom": "Chambre parents",
@@ -338,7 +342,8 @@
     3.3,
     4.6
    ],
-   "texte": "19 m² au sud, baie toute hauteur, vue sur les montagnes."
+   "texte": "19 m² au sud, baie toute hauteur, vue sur les montagnes.",
+   "photo": "fiches/ch1_jour.webp"
   },
   {
    "nom": "Salle de bains",
@@ -352,7 +357,8 @@
     5.2,
     4.65
    ],
-   "texte": "Double vasque en chêne et marbre, douche à l'italienne."
+   "texte": "Double vasque en chêne et marbre, douche à l'italienne.",
+   "photo": "fiches/sdb_jour.webp"
   },
   {
    "nom": "Toit",
@@ -366,7 +372,8 @@
     -14,
     9.5
    ],
-   "texte": "Toit plat végétalisable, panneaux solaires possibles."
+   "texte": "Toit plat végétalisable, panneaux solaires possibles.",
+   "photo": "fiches/ext_heros_coucher.webp"
   }
  ],
  "marche": {

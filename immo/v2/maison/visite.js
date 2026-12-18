@@ -276,7 +276,7 @@ const racineDecor = new THREE.Group(); scene.add(racineDecor);
 const CFG = {
   facades: { titre: 'Façades', choix: [['blanc', 'Blanc', '#f2f0eb'], ['sauge', 'Vert sauge', '#9caf88'], ['chene', 'Chêne', '#b98d5b']] },
   plan: { titre: 'Plan de travail', choix: [['marbre', 'Marbre', '#e6e3dd'], ['beton', 'Béton ciré', '#8d8f91'], ['granit', 'Granit noir', '#3b3d40']] },
-  credence: { titre: 'Crédence', choix: [['zellige', 'Zellige', '#2f7f86'], ['marbre', 'Marbre', '#d9d6d0'], ['terrazzo', 'Terrazzo', '#c9b5a0']] },
+  credence: { titre: 'Crédence', choix: [['zellige', 'Zellige', '#a08a6e'], ['marbre', 'Marbre', '#d9d6d0'], ['terrazzo', 'Terrazzo', '#c9b5a0']] },
 };
 const cfgSel = { facades: 'blanc', plan: 'marbre', credence: 'zellige' };
 const cfgNoeuds = {}; for (const e of Object.keys(CFG)) cfgNoeuds[e] = {};
