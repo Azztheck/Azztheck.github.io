@@ -225,7 +225,7 @@ $$('.vignettes').forEach(v => {
 
 /* ---------- vol FPV ---------- */
 const fpv = $('#fpv-video'), cadreFpv = $('.video-fpv');
-if (innerWidth * devicePixelRatio > 1000) fpv.poster = 'media/vol-fpv-1600.webp';
+if (innerWidth * devicePixelRatio > 1000) fpv.poster = 'media/vol-maison-1600.webp';
 $('.lancer-video').onclick = () => { cadreFpv.classList.add('joue'); fpv.play(); };
 fpv.addEventListener('play', () => cadreFpv.classList.add('joue'));
 
