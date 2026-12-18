@@ -66,5 +66,6 @@ function materialiser(el) {
   requestAnimationFrame(pas);
 }
 const ro = new ResizeObserver(es => es.forEach(e => verre(e.target)));
-document.querySelectorAll('[data-lentille]').forEach(el => ro.observe(el));
+const demarrer = () => document.querySelectorAll('[data-lentille]').forEach(el => ro.observe(el));
+(window.requestIdleCallback || (f => setTimeout(f, 300)))(demarrer, { timeout: 1500 });   // les cartes de lentille se calculent quand la page est au repos
 })();

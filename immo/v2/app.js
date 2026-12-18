@@ -91,8 +91,8 @@ function majPlans() {
   }
 }
 // un clic sur une étape fait défiler jusqu'à elle
-coupes.forEach(C => C.etapes.forEach((li, i) => { li.style.cursor = 'pointer'; li.tabIndex = 0; li.setAttribute('role', 'button');
-  li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.onclick(); } };
+coupes.forEach(C => C.etapes.forEach((li, i) => { li.style.cursor = 'pointer'; const t = li.firstElementChild; t.tabIndex = 0; t.setAttribute('role', 'button');   // le rôle va sur le titre : un <li> doit rester un élément de liste
+  t.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.onclick(); } };
   li.onclick = () => {
   const r = C.sec.getBoundingClientRect(), total = r.height - innerHeight, n = C.calques.length - 1;
   const p = i ? Math.min(1, (i - .2) / (n * 1.15)) : 0;
@@ -103,7 +103,7 @@ let attente = false;
 function auDefilement() { if (attente) return; attente = true; requestAnimationFrame(() => { attente = false; majMenu(); majPlans(); }); }
 addEventListener('scroll', auDefilement, { passive: true });
 addEventListener('resize', () => { actif = null; auDefilement(); goutte($('.bascule'), $('.bascule [aria-selected="true"]')); });
-auDefilement();
+requestAnimationFrame(auDefilement);   // après le premier affichage (évite une mise en page forcée au chargement)
 
 /* ---------- public : agence ou particulier ---------- */
 function choisirPublic(p, defiler) {

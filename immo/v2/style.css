@@ -402,3 +402,13 @@ html.fige, html.fige body { overflow: hidden; }
 .visionneuse.la iframe { transform: none; }
 @media (min-width: 901px) { .visionneuse { padding: 16px 24px 24px; } }
 @media (max-width: 600px) { .visionneuse-barre a { display: none; } .visionneuse iframe { border-radius: 16px; } }
+/* téléphone : arrivée allégée (l'heure défile seule), la maison reste visible au-dessus du titre */
+@media (max-width: 700px) {
+  .hero .heure { display: none; }
+  .hero-visite { margin-top: 10px; }
+  .hero h1 { font-size: 40px; margin-bottom: 14px; }
+  .hero .chapo { font-size: 17px; }
+  .choix-public { margin-top: 22px; gap: 10px; }
+}
+@media (max-width: 700px) { .hero { align-content: end; } }
+.etapes-plan b[role="button"]:focus-visible { outline-offset: 6px; }
