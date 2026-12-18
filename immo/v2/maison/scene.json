@@ -1,0 +1,408 @@
+{
+ "version": 1,
+ "ambiances": {
+  "jour": {
+   "echelle": 1.8274,
+   "expo": 1.0,
+   "soleil": [
+    -0.2834,
+    -0.6079,
+    0.7417
+   ],
+   "soleil_couleur": [
+    0.991,
+    1.0,
+    0.909
+   ],
+   "soleil_force": 4.345,
+   "ciel": [
+    0.6,
+    0.7,
+    0.9
+   ],
+   "sol": [
+    0.3,
+    0.35,
+    0.25
+   ],
+   "brouillard": [
+    0.75,
+    0.8,
+    0.85
+   ],
+   "lampes": 0.0
+  },
+  "coucher": {
+   "echelle": 1.319,
+   "expo": 1.414,
+   "soleil": [
+    -0.8295,
+    -0.5183,
+    0.2079
+   ],
+   "soleil_couleur": [
+    1.0,
+    0.345,
+    0.024
+   ],
+   "soleil_force": 8.584,
+   "ciel": [
+    0.6,
+    0.7,
+    0.9
+   ],
+   "sol": [
+    0.3,
+    0.35,
+    0.25
+   ],
+   "brouillard": [
+    0.75,
+    0.8,
+    0.85
+   ],
+   "lampes": 0.7
+  },
+  "nuit": {
+   "echelle": 0.8796,
+   "expo": 1.0,
+   "soleil": [
+    -0.0,
+    0.6588,
+    0.7523
+   ],
+   "soleil_couleur": [
+    0.953,
+    1.0,
+    0.893
+   ],
+   "soleil_force": 0.0,
+   "ciel": [
+    0.6,
+    0.7,
+    0.9
+   ],
+   "sol": [
+    0.3,
+    0.35,
+    0.25
+   ],
+   "brouillard": [
+    0.75,
+    0.8,
+    0.85
+   ],
+   "lampes": 1.0
+  },
+  "pluie": {
+   "echelle": 1.6775,
+   "expo": 1.231,
+   "soleil": [
+    -0.0,
+    0.6588,
+    0.7523
+   ],
+   "soleil_couleur": [
+    0.953,
+    1.0,
+    0.893
+   ],
+   "soleil_force": 0.0,
+   "ciel": [
+    0.6,
+    0.7,
+    0.9
+   ],
+   "sol": [
+    0.3,
+    0.35,
+    0.25
+   ],
+   "brouillard": [
+    0.75,
+    0.8,
+    0.85
+   ],
+   "lampes": 0.25
+  }
+ },
+ "heures": {
+  "jour": 13,
+  "coucher": 19,
+  "nuit": 22
+ },
+ "niveaux": {
+  "rdc": {
+   "z": 0.0,
+   "h": 2.85
+  },
+  "etage": {
+   "z": 3.15,
+   "h": 2.6
+  }
+ },
+ "pieces": {
+  "sejour": {
+   "niveau": "rdc",
+   "rect": [
+    [
+     0.3,
+     14.2,
+     0.3,
+     5.1
+    ],
+    [
+     0.3,
+     12.1,
+     5.1,
+     7.2
+    ]
+   ],
+   "sol": "chene",
+   "titre": "Séjour, cuisine",
+   "surface": 88
+  },
+  "wc": {
+   "niveau": "rdc",
+   "rect": [
+    [
+     12.2,
+     14.2,
+     5.2,
+     7.2
+    ]
+   ],
+   "sol": "carreau",
+   "mur": "carreau_mur",
+   "titre": "WC, cellier",
+   "surface": 4
+  },
+  "ch1": {
+   "niveau": "etage",
+   "rect": [
+    [
+     1.8,
+     6.0,
+     -0.9,
+     3.6
+    ]
+   ],
+   "sol": "chene",
+   "titre": "Chambre parents",
+   "surface": 19
+  },
+  "ch2": {
+   "niveau": "etage",
+   "rect": [
+    [
+     6.1,
+     10.0,
+     -0.9,
+     3.6
+    ]
+   ],
+   "sol": "chene",
+   "titre": "Chambre 2",
+   "surface": 17.5
+  },
+  "ch3": {
+   "niveau": "etage",
+   "rect": [
+    [
+     10.1,
+     14.2,
+     -0.9,
+     3.6
+    ]
+   ],
+   "sol": "chene",
+   "titre": "Chambre 3",
+   "surface": 18.5
+  },
+  "couloir": {
+   "niveau": "etage",
+   "rect": [
+    [
+     1.8,
+     14.2,
+     3.7,
+     4.9
+    ],
+    [
+     5.9,
+     11.4,
+     4.9,
+     7.2
+    ]
+   ],
+   "sol": "chene",
+   "titre": "Palier",
+   "surface": 20
+  },
+  "sdb": {
+   "niveau": "etage",
+   "rect": [
+    [
+     1.8,
+     5.8,
+     5.0,
+     7.2
+    ]
+   ],
+   "sol": "carreau",
+   "mur": "carreau_mur",
+   "titre": "Salle de bains",
+   "surface": 8.8
+  },
+  "bureau": {
+   "niveau": "etage",
+   "rect": [
+    [
+     11.5,
+     14.2,
+     5.0,
+     7.2
+    ]
+   ],
+   "sol": "chene",
+   "titre": "Bureau",
+   "surface": 6
+  }
+ },
+ "points": [
+  {
+   "nom": "Vue d'ensemble",
+   "cible": [
+    8,
+    0,
+    2.5
+   ],
+   "camera": [
+    31,
+    -31,
+    19
+   ],
+   "texte": "Maison contemporaine de 150 m² sur deux niveaux, toit plat, grandes baies plein sud."
+  },
+  {
+   "nom": "Terrasse et piscine",
+   "cible": [
+    7.0,
+    -8.0,
+    0.5
+   ],
+   "camera": [
+    -2.5,
+    -13.5,
+    1.5
+   ],
+   "texte": "Piscine 10 x 4 m à débordement, plage en pierre, terrasse en bois exposée plein sud."
+  },
+  {
+   "nom": "Séjour",
+   "cible": [
+    9.0,
+    0.6,
+    1.1
+   ],
+   "camera": [
+    0.9,
+    6.7,
+    1.45
+   ],
+   "texte": "88 m² ouverts sur le jardin, baies coulissantes sur 14 m, chêne au sol."
+  },
+  {
+   "nom": "Cuisine",
+   "cible": [
+    13.5,
+    3.5,
+    1.2
+   ],
+   "camera": [
+    8.2,
+    1.2,
+    1.45
+   ],
+   "texte": "Cuisine ouverte avec îlot de 2,6 m. Façades, plan de travail et crédence au choix."
+  },
+  {
+   "nom": "Chambre parents",
+   "cible": [
+    2.4,
+    -0.6,
+    4.35
+   ],
+   "camera": [
+    5.7,
+    3.3,
+    4.6
+   ],
+   "texte": "19 m² au sud, baie toute hauteur, vue sur les montagnes."
+  },
+  {
+   "nom": "Salle de bains",
+   "cible": [
+    1.8,
+    6.9,
+    4.25
+   ],
+   "camera": [
+    4.3,
+    5.2,
+    4.65
+   ],
+   "texte": "Double vasque en chêne et marbre, douche à l'italienne."
+  },
+  {
+   "nom": "Toit",
+   "cible": [
+    8.0,
+    3.0,
+    6.3
+   ],
+   "camera": [
+    22,
+    -14,
+    9.5
+   ],
+   "texte": "Toit plat végétalisable, panneaux solaires possibles."
+  }
+ ],
+ "marche": {
+  "hauteur_yeux": 1.6,
+  "sols": [
+   "lm_sols",
+   "lm_escalier",
+   "lm_dalles",
+   "sol"
+  ],
+  "depart": [
+   7.0,
+   -4.0,
+   0.0
+  ],
+  "cap": 0
+ },
+ "orbite": {
+  "cible": [
+   8,
+   2,
+   3
+  ],
+  "distance": 38,
+  "min": 12,
+  "max": 90
+ },
+ "tailles": {
+  "pc_mo": 0,
+  "mobile_mo": 0
+ },
+ "sol": {
+  "centre": [
+   8.0,
+   -2.0
+  ],
+  "cote": 140.0
+ }
+}
