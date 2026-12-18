@@ -247,16 +247,29 @@ function lienMail() {
 window.lienMail = lienMail;
 $('#form-contact').addEventListener('submit', e => { e.preventDefault(); location.href = lienMail(); });
 
-/* ---------- livrables de la maison (branchés quand ils sont prêts) ---------- */
-fetch('livrables.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(L => {
-  if (!L) return;
-  if (L.visite) {                                   // maquette 3D interactive de la maison
-    const m = $('#essai-maquette'); m.dataset.src = L.visite; m.dataset.poids = L.poids || '';
-    $('.bientot', m)?.remove();
-    if (L.poster) { const i = $('img', m); $('source', m)?.remove(); i.removeAttribute('srcset'); i.src = L.poster; i.alt = L.posterAlt || 'Maison contemporaine en 3D'; }
-    const b = document.createElement('button'); b.className = 'btn btn-clair lancer'; b.textContent = 'Visiter la maison';
-    if (L.poids) b.insertAdjacentHTML('beforeend', ` <small>${L.poids}</small>`);
-    b.onclick = () => ouvrir(m); m.append(b);
-  }
-}).catch(() => {});
+/* ---------- visite 3D de la maison en plein écran dans l'arrivée (seulement au clic) ---------- */
+const boutonVisite = $('#hero-visite'), cadre3d = $('#hero-3d');
+if (boutonVisite && cadre3d) {
+  boutonVisite.onclick = () => {
+    const f = document.createElement('iframe');
+    f.src = boutonVisite.dataset.src; f.title = 'Visite 3D de la maison'; f.allow = 'fullscreen; gyroscope; accelerometer';
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'btn btn-verre petit fermer-3d'; x.textContent = 'Revenir à la page';
+    x.onclick = () => { cadre3d.replaceChildren(); cadre3d.hidden = true; hero.classList.remove('en-3d'); boutonVisite.focus({ preventScroll: true }); };
+    cadre3d.replaceChildren(f, x); cadre3d.hidden = false; hero.classList.add('en-3d');
+    hero.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });
+  };
+}
+// onglets des fenêtres d'essai (ex. maquette : maison / appartement)
+$$('.onglets[data-essai]').forEach(g => {
+  const essai = document.getElementById(g.dataset.essai);
+  $$('[role="tab"]', g).forEach(t => t.onclick = () => {
+    $$('[role="tab"]', g).forEach(x => x.setAttribute('aria-selected', x === t));
+    essai.dataset.src = telephone && t.dataset.srcMobile ? t.dataset.srcMobile : t.dataset.src;
+    const poids = telephone && t.dataset.poidsMobile ? t.dataset.poidsMobile : t.dataset.poids;
+    const b = $('.lancer', essai); if (b) { b.firstChild.textContent = t.dataset.bouton + ' '; const sm = $('small', b); if (sm) sm.textContent = poids; }
+    const i = $('img', essai); if (t.dataset.image) { i.removeAttribute('srcset'); i.src = t.dataset.image; i.alt = t.dataset.alt || ''; }
+    const e = $('.etiquette', essai); if (e && t.dataset.etiquette) e.textContent = t.dataset.etiquette;
+    if (essai.classList.contains('ouvert')) { fermer(essai, true); ouvrir(essai); }
+  });
+});
 })();

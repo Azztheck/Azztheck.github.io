@@ -376,3 +376,16 @@ body[data-public="agence"] .pourvous .pour-particulier, body[data-public="partic
 .galerie-photos figure { flex: 0 0 min(420px, 80vw); margin: 0; scroll-snap-align: start; }
 .galerie-photos img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; box-shadow: 0 12px 30px rgba(0,8,30,.35); }
 .galerie-photos figcaption { margin-top: 8px; font-size: 14.5px; color: var(--texte-2); }
+
+/* visite 3D dans l'arrivée */
+.hero-3d { z-index: 2; }
+.hero.en-3d .hero-texte, .hero.en-3d .heure, .hero.en-3d .defiler, .hero.en-3d .hero-visite { visibility: hidden; }
+.hero.en-3d .hero-fond::after { display: none; }
+.hero.en-3d .hero-fond { z-index: 1; inset: 0; height: auto; -webkit-mask-image: none; mask-image: none; }
+.fermer-3d { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%) scale(var(--s)); z-index: 3; }
+.hero-visite { position: absolute; right: var(--marge); top: 96px; }
+.hero-visite small { font-weight: 500; opacity: .7; }
+@media (max-width: 700px) { .hero-visite { position: static; margin-top: 12px; width: 100%; } }
+.hero.en-3d .hero-3d { top: calc(max(12px, env(safe-area-inset-top)) + 64px); }
+.fermer-3d { left: 16px; bottom: auto; top: 12px; transform: scale(var(--s)); }
+.essai .outils { right: auto; left: 50%; transform: translateX(-50%); }
