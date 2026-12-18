@@ -64,6 +64,7 @@
       <button class="btn btn-verre" data-public="particulier" data-lentille>Je vends ma maison</button>
     </div>
   </div>
+  <button class="btn btn-verre petit hero-visite" id="hero-visite" data-src="maison/index.html?embed=1" data-lentille>Visiter la maison en 3D <small>≈ 44 Mo</small></button>
   <label class="heure" data-lentille data-flou="blur(4px)"><span class="heure-txt">Heure <b id="heure-val">13 h</b></span><input id="heure" type="range" min="8" max="22" step="0.1" value="13" aria-label="Heure de la journée dans la scène"></label>
   <a class="defiler" href="#visites" aria-label="Voir les démos"><span></span></a>
 </section>
@@ -123,11 +124,15 @@
     <h2 id="tmaq">Une maquette propre, meublée, éclairée comme une photo.</h2>
     <p>Le logement est redessiné au propre, meublé, puis éclairé de jour comme de soir. On s'y promène comme dans un jeu vidéo. Parfait pour un bien sur plan, vide ou à rafraîchir.</p>
     <ul class="atouts"><li>Jour et soir d'un clic</li><li>Visite guidée et plan pour changer de pièce</li><li>Marche au doigt, à la souris ou au clavier</li></ul>
+  <div class="onglets" role="tablist" aria-label="Choisir une maquette" data-essai="essai-maquette">
+      <button role="tab" aria-selected="true" data-src="maison/index.html?embed=1" data-src-mobile="maison/index.html?embed=1&mobile=1" data-poids="≈ 44 Mo" data-poids-mobile="≈ 33 Mo" data-bouton="Visiter la maison" data-image="media/maison-ext-aerien-jour-1600.webp" data-alt="Maison contemporaine vue du ciel, avec piscine et jardin" data-etiquette="Démo · maison créée par nos soins">Maison</button>
+      <button role="tab" aria-selected="false" data-src="../demo/newyork-modele/index.html" data-src-mobile="../demo/newyork-modele/index.html?mobile=1" data-poids="≈ 18 Mo" data-poids-mobile="≈ 10 Mo" data-bouton="Entrer dans la maquette" data-image="media/maquette-ny-1200.webp" data-alt="Maquette 3D meublée d'un salon new-yorkais" data-etiquette="Démo · appartement de New York remodélisé">Appartement</button>
+    </div>
   </div>
-  <div class="essai apparait" id="essai-maquette" data-src="../demo/newyork-modele/index.html" data-src-mobile="../demo/newyork-modele/index.html?mobile=1" data-titre="Maquette 3D de démonstration" data-poids="≈ 18 Mo" data-poids-mobile="≈ 10 Mo">
-    <img src="media/maquette-ny-1200.webp" srcset="media/maquette-ny-600.webp 600w, media/maquette-ny-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 55vw" alt="Maquette 3D meublée d'un salon new-yorkais, vue par les fenêtres" loading="lazy" decoding="async" width="1200" height="750">
-    <button class="btn btn-clair lancer">Entrer dans la maquette</button>
-    <span class="etiquette">Démo · appartement de New York remodélisé</span>
+  <div class="essai apparait" id="essai-maquette" data-src="maison/index.html?embed=1" data-src-mobile="maison/index.html?embed=1&mobile=1" data-titre="Visite 3D de démonstration" data-poids="≈ 44 Mo" data-poids-mobile="≈ 33 Mo">
+    <img src="media/maison-ext-aerien-jour-1600.webp" srcset="media/maison-ext-aerien-jour-800.webp 800w, media/maison-ext-aerien-jour-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 55vw" alt="Maison contemporaine vue du ciel, avec piscine et jardin" loading="lazy" decoding="async" width="1600" height="900">
+    <button class="btn btn-clair lancer">Visiter la maison</button>
+    <span class="etiquette">Démo · maison créée par nos soins</span>
   </div>
 </section>
 

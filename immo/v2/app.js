@@ -120,32 +120,34 @@ requestAnimationFrame(() => goutte($('.bascule'), $('.bascule [aria-selected="tr
 if (document.fonts) document.fonts.ready.then(() => goutte($('.bascule'), $('.bascule [aria-selected="true"]')));
 
 /* ---------- fenêtres d'essai : iframe seulement au clic ---------- */
+// les démos s'ouvrent dans une visionneuse plein écran par-dessus la page (iframe créée au clic, détruite à la fermeture)
+let ouverte = null;
 function ouvrir(essai) {
-  const src = essai.dataset.src; if (!src || essai.classList.contains('ouvert')) return;
-  essai.classList.add('ouvert');
+  const src = essai.dataset.src; if (!src || ouverte) return;
+  const v = document.createElement('div'); v.className = 'visionneuse'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
+  v.setAttribute('aria-label', essai.dataset.titre || 'Démo');
+  v.innerHTML = `<div class="visionneuse-barre"><b></b><a class="btn btn-verre petit" target="_blank" rel="noopener">Nouvel onglet</a><button type="button" class="btn btn-clair petit">Fermer</button></div>`;
+  $('b', v).textContent = essai.dataset.titre || 'Démo';
+  $('a', v).href = src;
   const f = document.createElement('iframe');
   f.src = src; f.title = essai.dataset.titre || 'Démo'; f.allow = 'fullscreen; gyroscope; accelerometer; xr-spatial-tracking';
-  f.loading = 'eager';
-  const outils = document.createElement('div'); outils.className = 'outils';
-  outils.innerHTML = `<a href="${src}" target="_blank" rel="noopener">Plein écran</a><button type="button">Fermer</button>`;
-  outils.querySelector('button').onclick = () => fermer(essai);
-  essai.append(f, outils);
-  const b = $('.lancer', essai); if (b) b.hidden = true;
+  f.addEventListener('load', () => { try { f.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); }); } catch (e) {} });   // Échap marche aussi quand la démo a le focus
+  v.append(f);
+  $('button', v).onclick = () => fermer();
+  document.body.append(v); document.documentElement.classList.add('fige');
+  ouverte = { v, essai };
+  requestAnimationFrame(() => v.classList.add('la'));
+  f.focus();
 }
-function fermer(essai, silencieux) {
-  $$('iframe, .outils', essai).forEach(n => n.remove());
-  essai.classList.remove('ouvert');
-  const b = $('.lancer', essai); if (b) { b.hidden = false; if (!silencieux) b.focus({ preventScroll: true }); }
+function fermer() {
+  if (!ouverte) return;
+  const { v, essai } = ouverte; ouverte = null;
+  v.remove(); document.documentElement.classList.remove('fige');
+  const b = $('.lancer', essai); if (b) b.focus({ preventScroll: true });
 }
-// une démo ouverte qu'on a quittée en défilant est refermée (sinon sa 3D continue de tourner et ralentit la page)
-const quitte = new IntersectionObserver(es => es.forEach(e => {
-  const el = e.target;
-  clearTimeout(el._t);
-  if (!e.isIntersecting && el.classList.contains('ouvert')) el._t = setTimeout(() => fermer(el, true), 1500);
-}));
+addEventListener('keydown', e => { if (e.key === 'Escape' && ouverte) fermer(); });
 const telephone = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
 $$('.essai').forEach(essai => {
-  quitte.observe(essai);
   if (telephone && essai.dataset.srcMobile) { essai.dataset.src = essai.dataset.srcMobile; essai.dataset.poids = essai.dataset.poidsMobile || essai.dataset.poids; }
   const b = $('.lancer', essai); if (!b) return;
   if (essai.dataset.poids) b.insertAdjacentHTML('beforeend', ` <small>${essai.dataset.poids}</small>`);
@@ -156,7 +158,6 @@ const essai3d = $('#essai-3d');
 $$('#jumeau [role="tab"]').forEach(t => t.onclick = () => {
   $$('#jumeau [role="tab"]').forEach(x => x.setAttribute('aria-selected', x === t));
   essai3d.dataset.src = '../visite3d.html?lieu=' + t.dataset.lieu;
-  if (essai3d.classList.contains('ouvert')) { fermer(essai3d); ouvrir(essai3d); }
 });
 
 /* ---------- comparateurs avant / après ---------- */
@@ -269,7 +270,6 @@ $$('.onglets[data-essai]').forEach(g => {
     const b = $('.lancer', essai); if (b) { b.firstChild.textContent = t.dataset.bouton + ' '; const sm = $('small', b); if (sm) sm.textContent = poids; }
     const i = $('img', essai); if (t.dataset.image) { i.removeAttribute('srcset'); i.src = t.dataset.image; i.alt = t.dataset.alt || ''; }
     const e = $('.etiquette', essai); if (e && t.dataset.etiquette) e.textContent = t.dataset.etiquette;
-    if (essai.classList.contains('ouvert')) { fermer(essai, true); ouvrir(essai); }
   });
 });
 })();
