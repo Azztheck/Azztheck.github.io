@@ -370,3 +370,9 @@ body[data-public="agence"] .pourvous .pour-particulier, body[data-public="partic
   .hero-fond.maison { -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%); }
   .hero-fond.maison::after { background: linear-gradient(180deg, rgba(5,15,39,.5) 0%, rgba(5,15,39,0) 22%, rgba(5,15,39,0) 50%, rgba(5,15,39,.6) 100%); }
 }
+
+/* galerie de photos de la maison (défile au doigt) */
+.galerie-photos { display: flex; gap: 14px; margin-top: 26px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+.galerie-photos figure { flex: 0 0 min(420px, 80vw); margin: 0; scroll-snap-align: start; }
+.galerie-photos img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; box-shadow: 0 12px 30px rgba(0,8,30,.35); }
+.galerie-photos figcaption { margin-top: 8px; font-size: 14.5px; color: var(--texte-2); }

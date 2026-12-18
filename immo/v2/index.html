@@ -14,8 +14,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06122e">
-<link rel="preload" as="image" href="media/maison-ext-heros-coucher-800.avif" type="image/avif" media="(max-aspect-ratio: 3/2)">
-<link rel="preload" as="image" href="media/maison-ext-heros21-coucher-1600.avif" type="image/avif" media="(min-aspect-ratio: 3/2)">
+<link rel="preload" as="image" href="media/maison-ext-heros-jour-800.avif" type="image/avif" media="(max-aspect-ratio: 3/2)">
+<link rel="preload" as="image" href="media/maison-ext-heros-jour-1600.avif" type="image/avif" media="(min-aspect-ratio: 3/2)">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-public="agence">
@@ -34,11 +34,23 @@
 <!-- 1. Arrivée -->
 <section class="hero" aria-labelledby="titre">
   <div class="hero-fond maison">
-    <picture class="ambiance coucher">
-      <source media="(min-aspect-ratio: 3/2)" type="image/avif" srcset="media/maison-ext-heros21-coucher-1600.avif 1600w, media/maison-ext-heros21-coucher-2400.avif 2400w" sizes="100vw">
-      <source media="(min-aspect-ratio: 3/2)" type="image/webp" srcset="media/maison-ext-heros21-coucher-1600.webp 1600w, media/maison-ext-heros21-coucher-2400.webp 2400w" sizes="100vw">
+    <picture class="ambiance jour">
+      <source media="(min-aspect-ratio: 3/2)" type="image/avif" srcset="media/maison-ext-heros-jour-1600.avif 1600w, media/maison-ext-heros-jour-2400.avif 2400w" sizes="100vw">
+      <source media="(min-aspect-ratio: 3/2)" type="image/webp" srcset="media/maison-ext-heros-jour-1600.webp 1600w, media/maison-ext-heros-jour-2400.webp 2400w" sizes="100vw">
+      <source type="image/avif" srcset="media/maison-ext-heros-jour-800.avif 800w, media/maison-ext-heros-jour-1600.avif 1600w" sizes="100vw">
+      <img src="media/maison-ext-heros-jour-1600.webp" srcset="media/maison-ext-heros-jour-800.webp 800w, media/maison-ext-heros-jour-1600.webp 1600w" sizes="100vw" alt="Maison contemporaine de démonstration, en journée" fetchpriority="high">
+    </picture>
+    <picture class="ambiance coucher" data-de="15.5" data-a="18.5">
+      <source media="(min-aspect-ratio: 3/2)" type="image/avif" srcset="media/maison-ext-heros-coucher-1600.avif 1600w, media/maison-ext-heros-coucher-2400.avif 2400w" sizes="100vw">
+      <source media="(min-aspect-ratio: 3/2)" type="image/webp" srcset="media/maison-ext-heros-coucher-1600.webp 1600w, media/maison-ext-heros-coucher-2400.webp 2400w" sizes="100vw">
       <source type="image/avif" srcset="media/maison-ext-heros-coucher-800.avif 800w, media/maison-ext-heros-coucher-1600.avif 1600w" sizes="100vw">
-      <img src="media/maison-ext-heros-coucher-1600.webp" srcset="media/maison-ext-heros-coucher-800.webp 800w, media/maison-ext-heros-coucher-1600.webp 1600w" sizes="100vw" alt="Maison contemporaine de démonstration, au coucher du soleil" fetchpriority="high">
+      <img src="media/maison-ext-heros-coucher-1600.webp" srcset="media/maison-ext-heros-coucher-800.webp 800w, media/maison-ext-heros-coucher-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+    </picture>
+    <picture class="ambiance nuit" data-de="19.3" data-a="21.3">
+      <source media="(min-aspect-ratio: 3/2)" type="image/avif" srcset="media/maison-ext-heros-nuit-1600.avif 1600w, media/maison-ext-heros-nuit-2400.avif 2400w" sizes="100vw">
+      <source media="(min-aspect-ratio: 3/2)" type="image/webp" srcset="media/maison-ext-heros-nuit-1600.webp 1600w, media/maison-ext-heros-nuit-2400.webp 2400w" sizes="100vw">
+      <source type="image/avif" srcset="media/maison-ext-heros-nuit-800.avif 800w, media/maison-ext-heros-nuit-1600.avif 1600w" sizes="100vw">
+      <img src="media/maison-ext-heros-nuit-1600.webp" srcset="media/maison-ext-heros-nuit-800.webp 800w, media/maison-ext-heros-nuit-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
     </picture>
     <div id="hero-3d" class="hero-3d" hidden></div>
   </div>
@@ -52,7 +64,7 @@
       <button class="btn btn-verre" data-public="particulier" data-lentille>Je vends ma maison</button>
     </div>
   </div>
-  <label hidden class="heure" data-lentille data-flou="blur(4px)"><span class="heure-txt">Heure <b id="heure-val">13 h</b></span><input id="heure" type="range" min="8" max="22" step="0.1" value="13" aria-label="Heure de la journée dans la scène"></label>
+  <label class="heure" data-lentille data-flou="blur(4px)"><span class="heure-txt">Heure <b id="heure-val">13 h</b></span><input id="heure" type="range" min="8" max="22" step="0.1" value="13" aria-label="Heure de la journée dans la scène"></label>
   <a class="defiler" href="#visites" aria-label="Voir les démos"><span></span></a>
 </section>
 
@@ -164,20 +176,29 @@
 <section class="bloc large" id="photos" aria-labelledby="tphotos">
   <div class="bloc-texte apparait">
     <p class="surtitre"><span class="num">05</span> Photos et ambiances</p>
-    <h2 id="tphotos">Le même salon, à midi et à la tombée du jour.</h2>
-    <p>Des images calculées comme une photo d'architecte : soleil qui entre, lampes allumées le soir. Faites glisser pour passer du jour au soir.</p>
+    <h2 id="tphotos">À midi, au coucher du soleil, à la nuit tombée.</h2>
+    <p>Des images calculées comme une photo d'architecte : vrai soleil, ombres nettes, lampes allumées le soir. Faites glisser pour changer d'heure.</p>
   </div>
-  <div class="comparer apparait" data-pos="50" data-gauche="Jour" data-droite="Soir">
-    <picture><source type="image/avif" srcset="media/soir-351-800.avif 800w, media/soir-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/soir-351-1600.webp" srcset="media/soir-351-800.webp 800w, media/soir-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Le salon le soir, lampes allumées" loading="lazy" decoding="async" width="1393" height="793"></picture>
-    <div class="dessus"><picture><source type="image/avif" srcset="media/jour-351-800.avif 800w, media/jour-351-1600.avif 1393w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/jour-351-1600.webp" srcset="media/jour-351-800.webp 800w, media/jour-351-1600.webp 1393w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Le salon en journée, soleil qui entre" loading="lazy" decoding="async" width="1393" height="793"></picture></div>
-    <div class="poignee" role="slider" tabindex="0" aria-label="Comparer le jour et le soir" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
-    <span class="tag g">Jour</span><span class="tag d">Soir</span>
+  <div class="comparer apparait" data-pos="50">
+    <picture><source type="image/avif" srcset="media/maison-int-sejour-nuit-800.avif 800w, media/maison-int-sejour-nuit-1600.avif 1600w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/maison-int-sejour-nuit-1600.webp" srcset="media/maison-int-sejour-nuit-800.webp 800w, media/maison-int-sejour-nuit-1600.webp 1600w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Le séjour la nuit, lumières allumées" loading="lazy" decoding="async" width="1600" height="900"></picture>
+    <div class="dessus"><picture><source type="image/avif" srcset="media/maison-int-sejour-jour-800.avif 800w, media/maison-int-sejour-jour-1600.avif 1600w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="media/maison-int-sejour-jour-1600.webp" srcset="media/maison-int-sejour-jour-800.webp 800w, media/maison-int-sejour-jour-1600.webp 1600w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Le séjour en journée, ouvert sur la terrasse" loading="lazy" decoding="async" width="1600" height="900"></picture></div>
+    <div class="poignee" role="slider" tabindex="0" aria-label="Comparer : Jour et Nuit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+    <span class="tag g">Jour</span><span class="tag d">Nuit</span>
   </div>
   <div class="vignettes apparait" role="group" aria-label="Autres vues">
-    <button class="vig" aria-pressed="true" data-a="jour-351" data-b="soir-351" data-ga="Jour" data-db="Soir"><img src="media/jour-351-800.webp" alt="" loading="lazy" decoding="async"><span>Salon, vue fenêtres</span></button>
-    <button class="vig" aria-pressed="false" data-a="jour-345" data-b="soir-345" data-ga="Jour" data-db="Soir"><img src="media/jour-345-800.webp" alt="" loading="lazy" decoding="async"><span>Salon, vue entrée</span></button>
-    <button class="vig" aria-pressed="false" data-a="jour-immo" data-b="soir-immo" data-ga="Jour" data-db="Soir"><img src="media/jour-immo-800.webp" alt="" loading="lazy" decoding="async"><span>Vue photo d'annonce</span></button>
-    <button class="vig" aria-pressed="false" data-a="photo-351" data-b="jour-351" data-ga="Photo d'origine" data-db="Rendu"><img src="media/photo-351-800.webp" alt="" loading="lazy" decoding="async"><span>Photo d'origine contre rendu</span></button>
+    <button class="vig" aria-pressed="true" data-a="maison-int-sejour-jour" data-b="maison-int-sejour-nuit" data-ga="Jour" data-db="Nuit"><img src="media/maison-int-sejour-jour-800.webp" alt="" loading="lazy" decoding="async"><span>Séjour, jour et nuit</span></button>
+    <button class="vig" aria-pressed="false" data-a="maison-int-sejour-jour" data-b="maison-int-sejour-coucher" data-ga="Jour" data-db="Coucher"><img src="media/maison-int-sejour-jour-800.webp" alt="" loading="lazy" decoding="async"><span>Séjour, jour et coucher</span></button>
+    <button class="vig" aria-pressed="false" data-a="maison-ch1-jour" data-b="maison-ch1-coucher" data-ga="Jour" data-db="Coucher"><img src="media/maison-ch1-jour-800.webp" alt="" loading="lazy" decoding="async"><span>Chambre, jour et coucher</span></button>
+    <button class="vig" aria-pressed="false" data-a="maison-ch1-jour" data-b="maison-ch1-nuit" data-ga="Jour" data-db="Nuit"><img src="media/maison-ch1-jour-800.webp" alt="" loading="lazy" decoding="async"><span>Chambre, jour et nuit</span></button>
+    <button class="vig" aria-pressed="false" data-a="maison-ext-heros-jour" data-b="maison-ext-heros-nuit" data-ga="Jour" data-db="Nuit"><img src="media/maison-ext-heros-jour-800.webp" alt="" loading="lazy" decoding="async"><span>Façade, jour et nuit</span></button>
+    <button class="vig" aria-pressed="false" data-a="jour-351" data-b="soir-351" data-ga="Jour" data-db="Soir"><img src="media/jour-351-800.webp" alt="" loading="lazy" decoding="async"><span>Appartement, jour et soir</span></button>
+  </div>
+  <div class="galerie-photos apparait" aria-label="Autres photos de la maison">
+    <figure><picture><source type="image/avif" srcset="media/maison-ext-aerien-jour-800.avif 800w, media/maison-ext-aerien-jour-1600.avif 1600w" sizes="(max-width: 700px) 80vw, 420px"><img src="media/maison-ext-aerien-jour-1600.webp" srcset="media/maison-ext-aerien-jour-800.webp 800w, media/maison-ext-aerien-jour-1600.webp 1600w" sizes="(max-width: 700px) 80vw, 420px" alt="Vue aérienne de la maison, de la piscine et du jardin" loading="lazy" decoding="async" width="1600" height="900"></picture><figcaption>Vue aérienne</figcaption></figure>
+    <figure><picture><source type="image/avif" srcset="media/maison-ext-piscine-jour-800.avif 800w, media/maison-ext-piscine-jour-1600.avif 1600w" sizes="(max-width: 700px) 80vw, 420px"><img src="media/maison-ext-piscine-jour-1600.webp" srcset="media/maison-ext-piscine-jour-800.webp 800w, media/maison-ext-piscine-jour-1600.webp 1600w" sizes="(max-width: 700px) 80vw, 420px" alt="La façade vitrée, la terrasse et la piscine en plein soleil" loading="lazy" decoding="async" width="1600" height="900"></picture><figcaption>Piscine et terrasse</figcaption></figure>
+    <figure><picture><source type="image/avif" srcset="media/maison-ext-entree-jour-800.avif 800w, media/maison-ext-entree-jour-1600.avif 1600w" sizes="(max-width: 700px) 80vw, 420px"><img src="media/maison-ext-entree-jour-1600.webp" srcset="media/maison-ext-entree-jour-800.webp 800w, media/maison-ext-entree-jour-1600.webp 1600w" sizes="(max-width: 700px) 80vw, 420px" alt="L'entrée côté nord, avec le garage en pierre" loading="lazy" decoding="async" width="1600" height="900"></picture><figcaption>Entrée et garage</figcaption></figure>
+    <figure><picture><source type="image/avif" srcset="media/maison-int-cuisine-jour-800.avif 800w, media/maison-int-cuisine-jour-1600.avif 1600w" sizes="(max-width: 700px) 80vw, 420px"><img src="media/maison-int-cuisine-jour-1600.webp" srcset="media/maison-int-cuisine-jour-800.webp 800w, media/maison-int-cuisine-jour-1600.webp 1600w" sizes="(max-width: 700px) 80vw, 420px" alt="Cuisine blanche avec îlot et tabourets en bois" loading="lazy" decoding="async" width="1600" height="900"></picture><figcaption>Cuisine</figcaption></figure>
+    <figure><picture><source type="image/avif" srcset="media/maison-sdb-jour-800.avif 800w, media/maison-sdb-jour-1600.avif 1600w" sizes="(max-width: 700px) 80vw, 420px"><img src="media/maison-sdb-jour-1600.webp" srcset="media/maison-sdb-jour-800.webp 800w, media/maison-sdb-jour-1600.webp 1600w" sizes="(max-width: 700px) 80vw, 420px" alt="Salle de bains en carreaux blancs, double vasque" loading="lazy" decoding="async" width="1600" height="900"></picture><figcaption>Salle de bains</figcaption></figure>
   </div>
 </section>
 
