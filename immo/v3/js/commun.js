@@ -145,6 +145,8 @@
     var sc = new Scrub({
       canvas: $('canvas', zone), zone: zone, count: n, lissage: reduit ? 40 : o.lissage, concurrency: 6,
       url: function (i) { return dossier + 'vol_' + ('000' + i).slice(-4) + '.webp'; },
+      paquets: o.paquets ? { nombre: mobile ? o.paquetsMobile : o.paquets, premiere: (mobile ? o.paquetsDossierMobile : o.paquetsDossier) + 'premiere.webp',
+        url: function (k) { return (mobile ? o.paquetsDossierMobile : o.paquetsDossier) + 'p' + ('0' + k).slice(-2) + '.bin'; } } : null,
       onProgress: function (p) { $('#film-pct').textContent = Math.round(p * 100) + ' %'; $('#film-barre').style.width = (p * 100) + '%';
         if (p >= 1) setTimeout(function () { $('.film-charge', zone).style.opacity = 0; }, 900); }
     });

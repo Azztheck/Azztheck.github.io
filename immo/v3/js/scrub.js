@@ -14,8 +14,30 @@ function Scrub(o){
   if(this.n>0&&!seen[this.n-1]){this.pass.splice(1,0,this.n-1)}
   this.resize=this.resize.bind(this); this.scroll=this.scroll.bind(this); this.tick=this.tick.bind(this);
   addEventListener('resize',this.resize); addEventListener('scroll',this.scroll,{passive:true});
-  this.resize(); this.scroll(); this.pump();
+  this.paq=o.paquets||null; // mode paquets : quelques gros fichiers entrelacés au lieu d'une requête par image
+  if(this.paq){this.pass=[];var B=this.paq.nombre,bits=Math.round(Math.log2(B));this.paqFile=[];
+    for(var k=0;k<B;k++){var r=0;for(var b=0;b<bits;b++)if(k&(1<<b))r|=1<<(bits-1-b);this.paqFile.push(r)} // ordre bit-inversé : couverture de plus en plus fine
+    this.maxConc=this.paq.simultanes||4;}
+  this.resize(); this.scroll();
+  if(this.paq&&this.paq.premiere)this.charge1(0,this.paq.premiere);
+  this.pump();
 }
+Scrub.prototype.charge1=function(i,src){ // une image (depuis une URL ou un blob) ; ne compte pas dans les requêtes
+  if(this.ok[i])return; var self=this, im=new Image(); im.decoding='async';
+  im.onload=function(){var fin=function(){if(self.ok[i])return;self.img[i]=im;self.ok[i]=1;self.nok++;
+    self.onProg(self.nok/self.n);if(self.nok===1)self.onLoad();self.dirty()};
+    if(im.decode){im.decode().then(fin,fin)}else fin()};
+  im.src=src;
+};
+Scrub.prototype.paquet=function(k){
+  var self=this; this.conc++;
+  fetch(this.paq.url(k)).then(function(r){if(!r.ok)throw r.status;return r.arrayBuffer()}).then(function(buf){
+    var dv=new DataView(buf), nb=dv.getUint32(0,true), pos=4+nb*8;
+    for(var j=0;j<nb;j++){var i=dv.getUint32(4+j*8,true), len=dv.getUint32(8+j*8,true);
+      if(!self.ok[i]&&i<self.n)self.charge1(i,URL.createObjectURL(new Blob([new Uint8Array(buf,pos,len)],{type:'image/webp'})));
+      pos+=len;}
+  }).catch(function(){self.fail=(self.fail||0)+1}).then(function(){self.conc--;self.pump()});
+};
 Scrub.prototype.load=function(i,cb){
   if(this.ok[i]||this.busy[i])return; this.busy[i]=1; this.conc++;
   var self=this, im=new Image(); im.decoding='async';
@@ -28,6 +50,7 @@ Scrub.prototype.load=function(i,cb){
   im.src=this.url(i);
 };
 Scrub.prototype.pump=function(){
+  if(this.paq){while(this.conc<this.maxConc&&this.paqFile.length)this.paquet(this.paqFile.shift());return}
   while(this.conc<this.maxConc){
     var i=-1;
     while(this.near.length){var c=this.near.shift();if(!this.ok[c]&&!this.busy[c]){i=c;break}}
@@ -36,7 +59,7 @@ Scrub.prototype.pump=function(){
   }
 };
 Scrub.prototype.want=function(c){ // priorité autour de la position courante
-  var k=Math.round(c); this.near.length=0;
+  if(this.paq)return; var k=Math.round(c); this.near.length=0;
   for(var d=0;d<=24;d++){
     if(k+d<this.n&&!this.ok[k+d])this.near.push(k+d);
     if(d&&k-d>=0&&!this.ok[k-d])this.near.push(k-d);
