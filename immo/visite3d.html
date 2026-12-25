@@ -179,8 +179,9 @@ function lisser(L) {                                       // points espacés de
 // ---- État ----
 const HAUT = (S.pente_max ?? 69) * Math.PI / 180;           // on ne lève pas les yeux vers ce qui n'a pas été photographié
 const tour = a => Math.atan2(Math.sin(a), Math.cos(a));
-const p0 = (S.pieces || [{ x: N[0][0], z: N[0][1], cap: 0 }])[0];
-const moi = { x: p0.x, z: p0.z, cap: (p0.cap ?? 0) * Math.PI / 180, pente: 0, vCap: 0, vPente: 0, vx: 0, vz: 0 };
+const dq = (q.get('depart') || '').split(',').map(Number);   // ?depart=x,z,cap[,pente] en degrés : point de départ choisi (sinon la première pièce)
+const p0 = dq.length >= 3 && dq.every(Number.isFinite) ? { x: dq[0], z: dq[1], cap: dq[2], pente: dq[3] || 0 } : (S.pieces || [{ x: N[0][0], z: N[0][1], cap: 0 }])[0];
+const moi = { x: p0.x, z: p0.z, cap: (p0.cap ?? 0) * Math.PI / 180, pente: (p0.pente || 0) * Math.PI / 180, vCap: 0, vPente: 0, vx: 0, vz: 0 };
 let trajet = null;                                         // { L, s, v, regarder, guide, arrets }
 const touches = new Set();
 

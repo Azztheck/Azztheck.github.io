@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home staging virtuel · Visites immersives</title>
+<meta name="description" content="Rangé, repeint, meublé, sans déplacer un carton. Le home staging virtuel, toujours livré avec la photo d'origine.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12231c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312231c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f0b43c'/%3E%3C/svg%3E">
+<link rel="preload" href="../img/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="barre">
+  <a class="marque" href="./">Visites immersives</a>
+  <nav class="onglets" aria-label="Pages">
+    <a href="./">Accueil</a>
+    <a href="visite-3d.html">Visite 3D</a>
+    <a href="360.html">360°</a>
+    <a href="staging.html" aria-current="page">Home staging</a>
+    <a href="maison-neuve.html">Maison neuve</a>
+    <a href="offres.html">Offres</a>
+  </nav>
+  <a class="bouton" href="offres.html#contact">Demander un devis</a>
+</header>
+
+<main id="contenu">
+  <div class="entete">
+    <p class="surtitre">Home staging virtuel</p>
+    <h1>Rangé, repeint, meublé. Sans déplacer un carton.</h1>
+    <p class="chapo">On enlève le bazar, on repeint, on meuble dans le style qui parle à vos acheteurs. La pièce, elle, ne bouge pas : mêmes murs, mêmes fenêtres, même lumière.</p>
+  </div>
+
+  <section style="padding-top:0" id="ranger">
+    <div class="tete-sec">
+      <div><p class="surtitre">01 · Désencombrer</p><h2>La vraie photo, sans ce qui dérange.</h2></div>
+      <p class="chapo">Cartons, câbles, objets personnels : tout ce qui détourne le regard disparaît. Faites glisser pour comparer.</p>
+    </div>
+    <div class="choix"></div>
+    <div class="comp">
+      <img class="avant" alt=""><img class="apres" alt="">
+      <span class="tag g"></span><span class="tag d"></span>
+      <div class="poignee"><i></i></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparer la photo d'origine et la photo retouchée">
+    </div>
+    <p class="legende"></p>
+  </section>
+
+  <section class="fonce" id="styles">
+    <div class="tete-sec">
+      <div><p class="surtitre">02 · Changer d'ambiance</p><h2>Une pièce, plusieurs styles.</h2></div>
+      <p class="chapo">Pour un bien vide ou daté, on propose plusieurs aménagements. L'acheteur se projette dans celui qui lui ressemble.</p>
+    </div>
+    <div class="choix" id="st-pieces"></div>
+    <div class="comp">
+      <img class="avant" alt=""><img class="apres" alt="">
+      <span class="tag g"></span><span class="tag d"></span>
+      <div class="poignee"><i></i></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparer les deux aménagements">
+    </div>
+    <div class="choix" id="st-styles" style="margin-top:16px"></div>
+  </section>
+
+  <section class="clair">
+    <div class="tete-sec">
+      <div><p class="surtitre">En toute transparence</p><h2>Toujours avec la photo d'origine.</h2></div>
+    </div>
+    <div class="atouts">
+      <div><h3>Livré avant et après</h3><p>Chaque image retouchée est livrée avec la photo d'origine. Vous choisissez laquelle publier.</p></div>
+      <div><h3>Indiqué dans l'annonce</h3><p>On recommande la mention « photo avec ameublement virtuel » sous chaque image retouchée.</p></div>
+      <div><h3>La pièce reste vraie</h3><p>On ne touche ni aux murs, ni aux fenêtres, ni à la vue. Seuls les objets et la décoration changent.</p></div>
+    </div>
+  </section>
+
+  <section class="appel">
+    <h2>Des photos qui donnent envie ?</h2>
+    <p class="chapo">50 € la photo, ou 3 photos incluses dans le pack visite 3D.</p>
+    <div class="boutons"><a class="bouton" href="offres.html">Voir les offres</a><a class="bouton creux" href="offres.html#contact">Nous écrire</a></div>
+  </section>
+</main>
+
+<footer>
+  <span>Visites immersives, un projet de Noé Dagonet</span>
+  <a href="credits.html">Crédits</a>
+  <a href="offres.html#contact">Contact</a>
+</footer>
+<script src="js/commun.js"></script>
+<script>
+(function () {
+  /* Désencombrement : vraies photos (appartement de New York), retouchées par IA */
+  var P = [
+    { nom: 'Séjour', avant: 'media/staging/photo-351-1600.webp', apres: 'media/staging/staging-351-1600.webp', legende: 'Séjour : carton, fauteuil, câbles et télécommandes enlevés, plante et tapis ajoutés.' }
+  ];
+  var r = document.getElementById('ranger'), c1 = V3.comparateur(r.querySelector('.comp'));
+  V3.choix(r.querySelector('.choix'), P.map(function (p) { return p.nom; }), function (i) {
+    var p = P[i]; c1.montre(p.avant, p.apres, 'Photo d\'origine', 'Après', p.nom + ', photo d\'origine', p.nom + ', après home staging');
+    r.querySelector('.legende').textContent = p.legende;
+  });
+
+  /* Ambiances : maison neuve de démonstration */
+  var S = [
+    { nom: 'Séjour', avant: 'media/neuf/styles/sejour__original.webp', variantes: [['Scandinave', 'media/neuf/styles/sejour__scandinave.webp'], ['Japonais', 'media/neuf/styles/sejour__japonais.webp'], ['Industriel', 'media/neuf/styles/sejour__industriel.webp']] },
+    { nom: 'Chambre', avant: 'media/neuf/styles/chambre__original.webp', variantes: [['Scandinave', 'media/neuf/styles/chambre__scandinave.webp']] }
+  ];
+  var c2 = V3.comparateur(document.querySelector('#styles .comp')), piece = S[0];
+  V3.choix(document.getElementById('st-pieces'), S.map(function (s) { return s.nom; }), function (i) {
+    piece = S[i];
+    V3.choix(document.getElementById('st-styles'), piece.variantes.map(function (v) { return v[0]; }), function (j) {
+      var v = piece.variantes[j];
+      c2.montre(piece.avant, v[1], 'Aménagement d\'origine', v[0], piece.nom + ', aménagement d\'origine', piece.nom + ', style ' + v[0].toLowerCase());
+    });
+  });
+})();
+</script>
+</body>
+</html>

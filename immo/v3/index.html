@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visites immersives : faites visiter avant la visite</title>
+<meta name="description" content="Visite 3D réelle, photos 360° et home staging pour vendre un bien, film et images pour les maisons neuves. Un seul passage chez vous, des liens prêts à partager.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12231c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312231c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f0b43c'/%3E%3C/svg%3E">
+<link rel="preload" href="../img/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="avec-film">
+<a class="saut" href="#apres-film">Aller au contenu</a>
+
+<header class="barre">
+  <a class="marque" href="./">Visites immersives</a>
+  <nav class="onglets" aria-label="Pages">
+    <a href="./" aria-current="page">Accueil</a>
+    <a href="visite-3d.html">Visite 3D</a>
+    <a href="360.html">360°</a>
+    <a href="staging.html">Home staging</a>
+    <a href="maison-neuve.html">Maison neuve</a>
+    <a href="offres.html">Offres</a>
+  </nav>
+  <a class="bouton" href="offres.html#contact">Demander un devis</a>
+</header>
+
+<div class="film" id="film">
+  <div class="film-pin">
+    <canvas aria-hidden="true"></canvas>
+    <div class="film-voile"></div>
+    <div class="film-textes">
+      <div class="ht une" data-de="-1" data-a="0.1">
+        <h1>Faites visiter avant la visite</h1>
+        <p>Visite 3D, photos 360° et home staging. Un seul passage chez vous, et vos acheteurs visitent le bien en ligne, depuis leur téléphone.</p>
+        <div class="boutons"><a class="bouton" href="visite-3d.html">Essayer la visite 3D</a><a class="bouton creux" href="offres.html">Voir les offres</a></div>
+      </div>
+      <div class="ht" data-de="0.135" data-a="0.22" aria-hidden="true"><h2>Une clairière dans la forêt</h2><p>Piscine, terrasse en bois</p></div>
+      <div class="ht" data-de="0.24" data-a="0.29" aria-hidden="true"><h2>Terrasse plein sud</h2><p>Le soleil jusqu'au soir</p></div>
+      <div class="ht" data-de="0.32" data-a="0.39" aria-hidden="true"><h2>Séjour traversant</h2><p>Baies vitrées toute hauteur</p></div>
+      <div class="ht" data-de="0.405" data-a="0.46" aria-hidden="true"><h2>Cuisine ouverte</h2><p>Îlot en marbre</p></div>
+      <div class="ht" data-de="0.47" data-a="0.53" aria-hidden="true"><h2>Escalier suspendu</h2></div>
+      <div class="ht" data-de="0.61" data-a="0.7" aria-hidden="true"><h2>Trois chambres à l'étage</h2><p>Chacune ouvre sur la forêt</p></div>
+      <div class="ht" data-de="0.88" data-a="1.05" aria-hidden="true"><h2>Vue sur le massif du Mont-Blanc</h2><p>Depuis la troisième chambre</p></div>
+    </div>
+    <div class="film-indice" aria-hidden="true"><i></i><span>Faites défiler : le film avance avec vous</span></div>
+    <a class="film-passer" href="#apres-film">Passer le film ↓</a>
+    <p class="film-mention">Maison neuve de démonstration, imaginée et rendue par nous dans Unreal Engine.</p>
+    <div class="film-charge" aria-hidden="true"><span id="film-pct">0 %</span><i><b id="film-barre"></b></i></div>
+    <div class="film-prog" aria-hidden="true"><b id="film-prog"></b></div>
+  </div>
+</div>
+
+<main id="apres-film">
+  <section class="clair">
+    <div class="tete-sec">
+      <div><p class="surtitre">Ce qu'on fait</p><h2>Un passage chez vous, tout ce qu'il faut pour l'annonce.</h2></div>
+      <p class="chapo">Chaque bien reçoit ce qui le met le mieux en valeur. Tout part du même rendez-vous, et tout s'ouvre sur un téléphone, sans rien installer.</p>
+    </div>
+    <div class="cartes">
+      <a class="carte large" href="visite-3d.html">
+        <div class="cadre"><video src="media/3d/ny-marche.mp4" poster="media/3d/ny-marche-poster.webp" autoplay muted loop playsinline preload="auto" width="1280" height="800" aria-label="On avance dans l'appartement de New York reconstruit en 3D"></video></div>
+        <p class="etiquette">À essayer en premier</p>
+        <h3>Visite 3D réelle</h3>
+        <p>Le vrai logement, reconstruit en 3D à partir de photos. On marche dedans, on s'arrête où on veut.</p>
+      </a>
+      <div class="carte etroite carte-360" id="carte-360">
+        <div class="cadre pano" tabindex="0" role="img" aria-label="Photo 360° d'une cuisine. Glissez, ou utilisez les flèches du clavier, pour regarder autour.">
+          <canvas></canvas><div class="repli"></div><div class="nom" hidden></div>
+          <div class="aide">Attrapez l'image pour regarder autour</div>
+        </div>
+        <div class="choix" hidden></div>
+        <h3><a href="360.html">Photos 360°</a></h3>
+        <p>Pièce par pièce, la plus légère. Elle s'ouvre en une seconde, même en 4G. <a class="lien" href="360.html">Voir les 360°</a></p>
+      </div>
+      <a class="carte etroite" href="staging.html">
+        <div class="cadre"><img src="media/staging-couverture.webp" alt="Pièce rangée et meublée par home staging virtuel" width="1600" height="1000" loading="lazy"></div>
+        <h3>Home staging virtuel</h3>
+        <p>Rangé, repeint, meublé. Sans déplacer un carton.</p>
+      </a>
+      <a class="carte large" href="maison-neuve.html">
+        <div class="cadre"><img src="media/neuf/rendus/1_terrasse_piscine.webp" srcset="media/neuf/rendus/1_terrasse_piscine-800.webp 800w, media/neuf/rendus/1_terrasse_piscine.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw" alt="Maison neuve de démonstration, terrasse et piscine en fin de journée" width="1600" height="900" loading="lazy"></div>
+        <p class="etiquette">Promoteurs, constructeurs, architectes</p>
+        <h3>Maison neuve ou sur plan</h3>
+        <p>À partir des plans : le film, les photos de jour comme de nuit, les plans de coupe. Vos acheteurs voient la maison finie.</p>
+      </a>
+    </div>
+    <p class="mention">Avec chaque visite : le plan 2D coté, un lien et un QR code. Les lieux montrés ici sont des démonstrations, pas des biens à vendre. <a href="credits.html">Voir les crédits</a></p>
+  </section>
+
+  <section class="fonce">
+    <div class="tete-sec">
+      <div><p class="surtitre">Réelle ou simulée</p><h2>Deux façons d'avoir la 3D. Vous choisissez.</h2></div>
+      <p class="chapo">Le vrai logement tel qu'il est, ou une simulation refaite à neuf. L'une ou l'autre, selon le bien et ce que vous voulez montrer.</p>
+    </div>
+    <div class="duo-3d">
+      <a class="choix-3d" href="visite-3d.html">
+        <div class="cadre"><img src="media/3d/ny-depart-800.webp" alt="Appartement réel reconstruit en 3D" width="800" height="450" loading="lazy"></div>
+        <h3>3D réelle</h3>
+        <p>On photographie le logement, on le reconstruit tel qu'il est : vrais murs, vraies matières, vraie lumière. Pour un bien qui existe et se visite déjà.</p>
+        <span class="lien">Essayer l'appartement de New York →</span>
+      </a>
+      <a class="choix-3d" href="maison-neuve.html">
+        <div class="cadre"><img src="media/neuf/rendus/3_sejour-800.webp" alt="Séjour simulé en 3D, meublé et éclairé" width="800" height="450" loading="lazy"></div>
+        <h3>3D simulée</h3>
+        <p>On reconstruit le bien en 3D, meublé et éclairé comme une photo d'architecte. Pour une maison neuve, un bien sur plan ou un logement à rénover.</p>
+        <span class="lien">Voir la maison de démonstration →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="vitrine">
+    <div>
+      <p class="surtitre">En vitrine</p>
+      <h2>Votre vitrine reste ouverte la nuit.</h2>
+      <p class="chapo">Un QR code sur l'affiche, et le passant visite depuis le trottoir, même agence fermée. Celui-ci fonctionne : visez-le avec votre téléphone.</p>
+      <p class="chapo">Le même lien part par SMS ou par mail, et se colle dans votre annonce.</p>
+    </div>
+    <div class="affiche">
+      <img class="photo" src="media/3d/ny-salon-800.webp" alt="" width="800" height="450" loading="lazy">
+      <div class="bas">
+        <div><b>Appartement lumineux, 148,5 m²</b><span>Affiche d'exemple. Scannez pour entrer dans la visite 3D.</span></div>
+        <a href="../visite3d.html?lieu=demo/newyork/&amp;depart=3.59,2.5,-127,-8" aria-label="Ouvrir la visite 3D de l'appartement"><img class="qr" src="media/qr-newyork.svg" alt="QR code vers la visite 3D de l'appartement" width="124" height="124"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="clair">
+    <div class="tete-sec">
+      <div><p class="surtitre">Comment ça marche</p><h2>Vous ouvrez la porte, on fait le reste.</h2></div>
+    </div>
+    <ol class="etapes">
+      <li><h3>On passe une fois</h3><p>Photos et vidéo de chaque pièce, une à deux heures selon la surface. Le logement est rangé, personne dans le champ.</p></li>
+      <li><h3>On construit</h3><p>La visite 3D, les 360°, le plan et les photos retouchées sortent du même passage. On vérifie chaque pièce avant de vous l'envoyer.</p></li>
+      <li><h3>Vous partagez</h3><p>Un lien et un QR code pour l'annonce, la vitrine et les SMS. Rien à installer, ni pour vous ni pour vos acheteurs.</p></li>
+    </ol>
+  </section>
+
+  <section class="fonce">
+    <div class="tete-sec">
+      <div><p class="surtitre">Ce qui change pour vous</p><h2>Moins de visites pour rien.</h2></div>
+    </div>
+    <div class="atouts">
+      <div><h3>Des acheteurs déjà convaincus</h3><p>Ceux qui se déplacent ont fait le tour du logement en ligne. Vous ouvrez la porte moins souvent, et à des gens sérieux.</p></div>
+      <div><h3>Des annonces qu'on remarque</h3><p>Une visite 3D et des photos soignées arrêtent le défilement sur les portails. Le QR code fait visiter même agence fermée.</p></div>
+      <div><h3>Rien à acheter</h3><p>Pas de caméra, pas de logiciel à apprendre, pas d'abonnement obligatoire. On vient, vous recevez des liens et des fichiers.</p></div>
+    </div>
+  </section>
+
+  <section class="appel">
+    <h2>Un bien à faire visiter ?</h2>
+    <p class="chapo">Des prix clairs, fixés avant de venir. Dites-nous où se trouve le bien, on vous répond avec une formule.</p>
+    <div class="boutons"><a class="bouton" href="offres.html">Voir les offres</a><a class="bouton creux" href="offres.html#contact">Nous écrire</a></div>
+  </section>
+</main>
+
+<footer>
+  <span>Visites immersives, un projet de Noé Dagonet</span>
+  <a href="credits.html">Crédits</a>
+  <a href="offres.html#contact">Contact</a>
+</footer>
+
+<script src="js/scrub.js"></script>
+<script src="js/pano.js"></script>
+<script src="js/commun.js"></script>
+<script>
+V3.visionneuse360(document.getElementById('carte-360'), [{ nom: 'Cuisine', src: 'media/360/nyc_cuisine.webp', cap: -5 }], { auto: true });
+V3.film({ nombre: 1800, dossier: 'media/vol/d/', vhParImage: 1.75, nombreMobile: 900, dossierMobile: 'media/vol/m/', vhParImageMobile: 3.5, lissage: 3.6 });
+</script>
+</body>
+</html>

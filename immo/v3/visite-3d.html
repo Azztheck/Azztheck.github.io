@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visite 3D réelle · Visites immersives</title>
+<meta name="description" content="Le vrai logement, reconstruit en 3D à partir de photos. On marche dedans depuis son téléphone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12231c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312231c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f0b43c'/%3E%3C/svg%3E">
+<link rel="preload" href="../img/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="barre">
+  <a class="marque" href="./">Visites immersives</a>
+  <nav class="onglets" aria-label="Pages">
+    <a href="./">Accueil</a>
+    <a href="visite-3d.html" aria-current="page">Visite 3D</a>
+    <a href="360.html">360°</a>
+    <a href="staging.html">Home staging</a>
+    <a href="maison-neuve.html">Maison neuve</a>
+    <a href="offres.html">Offres</a>
+  </nav>
+  <a class="bouton" href="offres.html#contact">Demander un devis</a>
+</header>
+
+<main id="contenu">
+  <div class="entete">
+    <p class="surtitre">Visite 3D réelle</p>
+    <h1>Le vrai logement, en 3D. On marche dedans.</h1>
+    <p class="chapo">Un appartement de 148,5 m² à New York, reconstruit à partir de simples photos. Ce n'est pas un dessin : ce sont ses vraies matières et sa vraie lumière. Vous préférez un bien refait à neuf ? Voyez la <a href="maison-neuve.html">3D simulée</a>.</p>
+  </div>
+
+  <section style="padding-top:0">
+    <div class="lecteur" id="lecteur-ny" data-src="../visite3d.html?lieu=demo/newyork/&amp;depart=3.59,2.5,-127,-8" data-titre="Visite 3D de l'appartement de New York">
+      <picture><source media="(max-width: 860px)" srcset="media/3d/ny-depart-haut.webp"><img src="media/3d/ny-depart-1600.webp" srcset="media/3d/ny-depart-800.webp 800w, media/3d/ny-depart-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900"></picture>
+      <button class="entrer" type="button" aria-label="Entrer dans l'appartement en 3D">
+        <span class="pilule"><span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+        <span class="txt"><b>Entrer dans l'appartement</b><small>Puis cliquez au sol pour avancer · environ 35 à 40 Mo</small></span></span>
+      </button>
+    </div>
+    <p class="mode-emploi"><b>Pour avancer, cliquez au sol</b> (ou touchez-le sur téléphone), là où vous voulez aller. Glissez pour regarder autour de vous.</p>
+    <div class="lecteur-outils">
+      <button type="button" data-plein-ecran="lecteur-ny">Plein écran</button>
+      <a href="../visite3d.html?lieu=demo/newyork/&amp;depart=3.59,2.5,-127,-8" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a>
+      <span>Démo · photos Zip-NeRF, CC BY 4.0</span>
+    </div>
+  </section>
+
+  <section class="clair">
+    <div class="tete-sec">
+      <div><p class="surtitre">Comment on s'y déplace</p><h2>Comme si on y était.</h2></div>
+      <p class="chapo">Aucune application à installer. La visite s'ouvre dans le navigateur, sur un téléphone récent comme sur un ordinateur.</p>
+    </div>
+    <div class="atouts">
+      <div><h3>On regarde</h3><p>On glisse le doigt ou la souris pour tourner la tête, vers le plafond, le sol, chaque coin.</p></div>
+      <div><h3>On avance</h3><p>On touche le sol là où on veut aller. Sur ordinateur, on clique, ou on marche au clavier.</p></div>
+      <div><h3>On suit le guide</h3><p>La visite guidée fait le tour du logement toute seule, et le plan permet de sauter d'une pièce à l'autre.</p></div>
+    </div>
+  </section>
+
+  <section class="plans">
+    <div class="tete-sec">
+      <div><p class="surtitre">Les plans qui vont avec</p><h2>Le même relevé donne les plans.</h2></div>
+      <p class="chapo">Le plan 2D coté est livré avec chaque visite. La maison de poupée et la vue du dessus montrent l'appartement d'un seul coup d'œil.</p>
+    </div>
+    <div class="trois">
+      <figure><button type="button" data-lb="plans" data-src="media/3d/plan-2d.svg" data-leg="Plan 2D coté, surfaces pièce par pièce"><img src="media/3d/plan-2d.svg" alt="Plan 2D coté de l'appartement" width="657" height="916" loading="lazy"></button>
+        <figcaption><b>Plan 2D coté</b><span>Surfaces et cotes, prêt pour l'annonce</span></figcaption></figure>
+      <figure class="noir"><button type="button" data-lb="plans" data-src="media/3d/plan-poupee-1200.webp" data-leg="Maison de poupée"><img src="media/3d/plan-poupee-600.webp" alt="Appartement vu en maison de poupée, plafond enlevé" width="600" height="450" loading="lazy"></button>
+        <figcaption><b>Maison de poupée</b><span>Toutes les pièces, en volume</span></figcaption></figure>
+      <figure class="noir"><button type="button" data-lb="plans" data-src="media/3d/plan-dessus-1200.webp" data-leg="Vue du dessus"><img src="media/3d/plan-dessus-600.webp" alt="Appartement vu du dessus, meublé" width="600" height="450" loading="lazy"></button>
+        <figcaption><b>Vue du dessus</b><span>Pour comprendre la distribution</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="fonce">
+    <div class="autre">
+      <a class="cadre" href="../visite3d.html?lieu=demo/berlin/" target="_blank" rel="noopener" aria-label="Ouvrir la visite 3D de l'appartement de Berlin">
+        <img src="media/3d/berlin-salon-1600.webp" srcset="media/3d/berlin-salon-800.webp 800w, media/3d/berlin-salon-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 55vw" alt="Salon d'un appartement berlinois reconstruit en 3D" width="1600" height="900" loading="lazy">
+      </a>
+      <div>
+        <p class="surtitre">Un autre exemple</p>
+        <h2>Berlin, un appartement ancien.</h2>
+        <p class="chapo">Parquet, grands meubles en bois, rideaux épais : une ambiance très différente, reconstruite de la même façon.</p>
+        <div class="boutons" style="margin-top:28px"><a class="bouton" href="../visite3d.html?lieu=demo/berlin/" target="_blank" rel="noopener">Visiter Berlin</a></div>
+        <p class="mention">Environ 65 Mo sur ordinateur, 35 Mo sur téléphone. Démo · photos Zip-NeRF, CC BY 4.0.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="clair questions">
+    <div><p class="surtitre">Bon à savoir</p><h2>Ce qu'il faut savoir avant.</h2></div>
+    <div>
+      <details><summary>Ça marche sur tous les biens ?</summary><p>Presque. Les miroirs, les grandes baies vitrées et les recoins très étroits sont plus difficiles à reconstruire. Si la 3D n'est pas adaptée à un bien, on vous le dit avant, et on reste sur la visite 360°.</p></details>
+      <details><summary>Ça marche sur téléphone ?</summary><p>Oui, sur les téléphones récents. Le modèle est allégé automatiquement sur mobile. Pour les téléphones plus anciens, la visite 360° prend le relais.</p></details>
+      <details><summary>Combien de temps chez moi ?</summary><p>Une à deux heures pour un logement de 100 m². Ensuite tout se fait chez nous, en quelques jours.</p></details>
+      <details><summary>Et si le logement est occupé ?</summary><p>On filme avec l'accord du propriétaire et de l'occupant. Photos de famille, papiers et objets personnels sont rangés avant, et on contrôle le résultat avec vous avant toute mise en ligne.</p></details>
+    </div>
+  </section>
+
+  <section class="appel">
+    <h2>Votre bien, en 3D ?</h2>
+    <p class="chapo">La visite 3D est incluse dans le pack complet, à partir de 500 €.</p>
+    <div class="boutons"><a class="bouton" href="offres.html">Voir les offres</a><a class="bouton creux" href="offres.html#contact">Nous écrire</a></div>
+  </section>
+</main>
+
+<footer>
+  <span>Visites immersives, un projet de Noé Dagonet</span>
+  <a href="credits.html">Crédits</a>
+  <a href="offres.html#contact">Contact</a>
+</footer>
+<script src="js/commun.js"></script>
+</body>
+</html>

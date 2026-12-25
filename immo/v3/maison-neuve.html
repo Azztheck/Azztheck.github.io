@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison neuve ou sur plan · Visites immersives</title>
+<meta name="description" content="À partir des plans, la maison construite en 3D, meublée et éclairée : film, photos de jour comme de nuit, 360°, plans de coupe, ambiances.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12231c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312231c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f0b43c'/%3E%3C/svg%3E">
+<link rel="preload" href="../img/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="barre">
+  <a class="marque" href="./">Visites immersives</a>
+  <nav class="onglets" aria-label="Pages">
+    <a href="./">Accueil</a>
+    <a href="visite-3d.html">Visite 3D</a>
+    <a href="360.html">360°</a>
+    <a href="staging.html">Home staging</a>
+    <a href="maison-neuve.html" aria-current="page">Maison neuve</a>
+    <a href="offres.html">Offres</a>
+  </nav>
+  <a class="bouton" href="offres.html#contact">Demander un devis</a>
+</header>
+
+<main id="contenu">
+  <div class="entete">
+    <p class="surtitre">Maison neuve ou sur plan</p>
+    <h1>La maison, finie avant les travaux.</h1>
+    <p class="chapo">Pour les promoteurs, constructeurs et architectes. À partir des plans, on construit la maison en 3D, meublée et éclairée comme une photo d'architecte. Vos acheteurs la voient telle qu'elle sera. La même 3D simulée marche pour un logement existant à rénover.</p>
+  </div>
+
+  <section style="padding-top:0">
+    <div class="tete-sec">
+      <div><p class="surtitre">01 · Le film</p><h2>Une minute, du jardin à la dernière chambre.</h2></div>
+      <p class="chapo">Un seul plan fluide, comme un drone qui traverse la maison. Pour l'annonce, le site du programme et les réseaux sociaux.</p>
+    </div>
+    <div class="video">
+      <video src="media/neuf/film-1080.mp4" poster="media/neuf/film-poster.webp" controls playsinline preload="none" width="1920" height="1080" aria-label="Film de la maison de démonstration, une minute"></video>
+    </div>
+  </section>
+
+  <section class="fonce" id="jour-nuit">
+    <div class="tete-sec">
+      <div><p class="surtitre">02 · Jour et nuit</p><h2>Du matin à la nuit, la maison change de lumière.</h2></div>
+      <p class="chapo">La lumière du soleil heure par heure, puis les lampes qui s'allument le soir. Faites glisser le curseur.</p>
+    </div>
+    <div class="choix"></div>
+    <div class="jn-scene"><div class="jn-heure"></div></div>
+    <div class="jn-curseur">
+      <input type="range" min="0" max="1000" value="0" aria-label="Heure de la journée">
+      <div class="jn-grad"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="tete-sec">
+      <div><p class="surtitre">03 · Les images</p><h2>Chaque pièce, telle qu'elle sera.</h2></div>
+      <p class="chapo">Des images prêtes pour l'annonce et la plaquette. Touchez une image pour l'agrandir.</p>
+    </div>
+    <div class="galerie">
+      <button type="button" data-lb="rendus" data-src="media/neuf/rendus/1_terrasse_piscine.webp" data-leg="Terrasse et piscine en fin de journée"><img src="media/neuf/rendus/1_terrasse_piscine-800.webp" alt="Terrasse et piscine en fin de journée" loading="lazy" width="800" height="450"></button>
+      <button type="button" data-lb="rendus" data-src="media/neuf/rendus/3_sejour.webp" data-leg="Séjour et salle à manger"><img src="media/neuf/rendus/3_sejour-800.webp" alt="Séjour et salle à manger" loading="lazy" width="800" height="450"></button>
+      <button type="button" data-lb="rendus" data-src="media/neuf/rendus/4_salon.webp" data-leg="Salon"><img src="media/neuf/rendus/4_salon-800.webp" alt="Salon" loading="lazy" width="800" height="450"></button>
+      <button type="button" data-lb="rendus" data-src="media/neuf/rendus/5_cuisine.webp" data-leg="Cuisine ouverte"><img src="media/neuf/rendus/5_cuisine-800.webp" alt="Cuisine ouverte" loading="lazy" width="800" height="450"></button>
+      <button type="button" data-lb="rendus" data-src="media/neuf/rendus/6_chambre.webp" data-leg="Chambre"><img src="media/neuf/rendus/6_chambre-800.webp" alt="Chambre" loading="lazy" width="800" height="450"></button>
+      <button type="button" data-lb="rendus" data-src="media/neuf/rendus/7_chambre_vue.webp" data-leg="Chambre, vue sur la forêt"><img src="media/neuf/rendus/7_chambre_vue-800.webp" alt="Chambre, vue sur la forêt" loading="lazy" width="800" height="450"></button>
+      <button type="button" data-lb="rendus" data-src="media/neuf/rendus/2_vue_drone.webp" data-leg="Vue aérienne sur la clairière"><img src="media/neuf/rendus/2_vue_drone.webp" alt="Vue aérienne de la maison dans sa clairière" loading="lazy" width="1600" height="900"></button>
+    </div>
+  </section>
+
+  <section class="fonce" id="pano-neuf">
+    <div class="tete-sec">
+      <div><p class="surtitre">04 · 360°</p><h2>On tourne la tête, comme sur place.</h2></div>
+      <p class="chapo">Glissez pour regarder autour de vous. Molette ou pincement pour zoomer.</p>
+    </div>
+    <div class="choix"></div>
+    <div class="pano" tabindex="0" role="img" aria-label="Photo 360° de la maison. Glissez, ou utilisez les flèches du clavier, pour regarder autour.">
+      <canvas></canvas><div class="repli"></div><div class="nom"></div>
+      <div class="aide">Glissez pour regarder autour</div>
+      <button class="plein" type="button" aria-label="Plein écran">⤢</button>
+    </div>
+  </section>
+
+  <section class="plans plans-169">
+    <div class="tete-sec">
+      <div><p class="surtitre">05 · Plans</p><h2>La maison, étage par étage.</h2></div>
+      <p class="chapo">Vue du dessus, puis le toit et l'étage enlevés pour voir l'aménagement de chaque niveau.</p>
+    </div>
+    <div class="trois">
+      <figure class="noir"><button type="button" data-lb="plans-neuf" data-src="media/neuf/plans/dessus.webp" data-leg="Vue du dessus"><img src="media/neuf/plans/dessus-800.webp" alt="Maison vue du dessus avec terrasse et piscine" loading="lazy" width="800" height="450"></button>
+        <figcaption><b>Vue du dessus</b><span>Terrain, terrasse et piscine</span></figcaption></figure>
+      <figure class="noir"><button type="button" data-lb="plans-neuf" data-src="media/neuf/plans/rdc.webp" data-leg="Rez-de-chaussée"><img src="media/neuf/plans/rdc-800.webp" alt="Plan de coupe du rez-de-chaussée meublé" loading="lazy" width="800" height="450"></button>
+        <figcaption><b>Rez-de-chaussée</b><span>Séjour, salle à manger, cuisine</span></figcaption></figure>
+      <figure class="noir"><button type="button" data-lb="plans-neuf" data-src="media/neuf/plans/etage.webp" data-leg="Étage"><img src="media/neuf/plans/etage-800.webp" alt="Plan de coupe de l'étage avec trois chambres" loading="lazy" width="800" height="450"></button>
+        <figcaption><b>Étage</b><span>Trois chambres</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="fonce" id="styles">
+    <div class="tete-sec">
+      <div><p class="surtitre">06 · Ambiances</p><h2>Une pièce, plusieurs styles.</h2></div>
+      <p class="chapo">La même pièce, aménagée dans différents styles, pour parler à chaque acheteur. Faites glisser pour comparer.</p>
+    </div>
+    <div class="choix" id="st-pieces"></div>
+    <div class="comp">
+      <img class="avant" alt=""><img class="apres" alt="">
+      <span class="tag g"></span><span class="tag d"></span>
+      <div class="poignee"><i></i></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparer les deux images">
+    </div>
+    <div class="choix" id="st-styles" style="margin-top:16px"></div>
+  </section>
+
+  <section class="appel">
+    <h2>Un programme à présenter ?</h2>
+    <p class="chapo">Le prix dépend de la taille du projet et des supports voulus. On vous fait un devis à partir de vos plans.</p>
+    <div class="boutons"><a class="bouton" href="offres.html#contact">Demander un devis</a><a class="bouton creux" href="offres.html">Voir les offres</a></div>
+    <p class="mention">Maison de démonstration imaginée par nous, rendue dans Unreal Engine 5. Meubles : voir les <a href="credits.html">crédits</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <span>Visites immersives, un projet de Noé Dagonet</span>
+  <a href="credits.html">Crédits</a>
+  <a href="offres.html#contact">Contact</a>
+</footer>
+<script src="js/pano.js"></script>
+<script src="js/commun.js"></script>
+<script>
+(function () {
+  var H = ['8 h', '10 h', '12 h', '14 h', '16 h', '18 h', '19 h', '20 h', '22 h'];
+  var serie = function (id) { return H.map(function (_, k) { return 'media/neuf/jour_nuit/' + id + '_' + k + '.webp'; }); };
+  V3.jourNuit(document.getElementById('jour-nuit'), H, [
+    { nom: 'Extérieur', images: serie('ext'), alt: 'Façade et terrasse de la maison' },
+    { nom: 'Séjour', images: serie('sejour'), alt: 'Séjour de la maison' },
+    { nom: 'Chambre', images: serie('chambre'), alt: 'Chambre de la maison' }
+  ]);
+  V3.visionneuse360(document.getElementById('pano-neuf'), [
+    { nom: 'Séjour', src: 'media/neuf/360/sejour.webp' },
+    { nom: 'Cuisine', src: 'media/neuf/360/cuisine.webp' },
+    { nom: 'Chambre', src: 'media/neuf/360/chambre.webp' },
+    { nom: 'Terrasse', src: 'media/neuf/360/terrasse.webp' },
+    { nom: 'Jardin, vu du ciel', src: 'media/neuf/360/jardin.webp' }
+  ]);
+  var S = [
+    { nom: 'Séjour', avant: 'media/neuf/styles/sejour__original.webp', variantes: [['Scandinave', 'media/neuf/styles/sejour__scandinave.webp'], ['Japonais', 'media/neuf/styles/sejour__japonais.webp'], ['Industriel', 'media/neuf/styles/sejour__industriel.webp']] },
+    { nom: 'Chambre', avant: 'media/neuf/styles/chambre__original.webp', variantes: [['Scandinave', 'media/neuf/styles/chambre__scandinave.webp']] }
+  ];
+  var comp = V3.comparateur(document.querySelector('#styles .comp')), piece = S[0];
+  V3.choix(document.getElementById('st-pieces'), S.map(function (s) { return s.nom; }), function (i) {
+    piece = S[i];
+    V3.choix(document.getElementById('st-styles'), piece.variantes.map(function (v) { return v[0]; }), function (j) {
+      var v = piece.variantes[j];
+      comp.montre(piece.avant, v[1], 'Aménagement d\'origine', v[0], piece.nom + ', aménagement d\'origine', piece.nom + ', style ' + v[0].toLowerCase());
+    });
+  });
+})();
+</script>
+</body>
+</html>
