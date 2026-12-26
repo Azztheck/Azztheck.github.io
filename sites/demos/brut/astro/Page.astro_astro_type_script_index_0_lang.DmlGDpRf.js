@@ -1,0 +1,1 @@
+import{n as e}from"./direct.C-6ELF_Y.js";var t=()=>{let t=e();document.querySelectorAll(`[data-live]`).forEach(e=>{e.textContent=t.enCours?`En ce moment : ${t.enCours.nom.toLowerCase()} avec ${t.enCours.qui}`:`Prochain cours : ${t.apres.nom.toLowerCase()}, ${t.apres.jour} ${t.apres.h}`})};t(),setInterval(t,6e4);

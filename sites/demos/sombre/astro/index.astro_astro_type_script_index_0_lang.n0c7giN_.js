@@ -1,0 +1,1 @@
+import"./filtre.CWdXGvll.js";var e=document.getElementById(`accords`);e.addEventListener(`click`,()=>{let t=e.getAttribute(`aria-pressed`)!==`true`;e.setAttribute(`aria-pressed`,String(t)),e.textContent=t?`Masquer les accords de la cave`:`Afficher les accords de la cave`,document.getElementById(`carte`).classList.toggle(`avec`,t)});

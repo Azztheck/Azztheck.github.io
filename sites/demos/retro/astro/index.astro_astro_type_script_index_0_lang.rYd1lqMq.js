@@ -1,0 +1,1 @@
+var e=document.getElementById(`ava`),t=e.querySelector(`input`);t.addEventListener(`input`,()=>e.style.setProperty(`--x`,t.value+`%`));
