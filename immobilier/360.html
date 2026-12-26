@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photos 360° · Nordet</title>
+<meta name="description" content="Chaque pièce en photo 360°. La visite la plus légère : elle s'ouvre en une seconde sur un téléphone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12231c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312231c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f0b43c'/%3E%3C/svg%3E">
+<link rel="preload" href="css/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="barre">
+  <a class="marque" href="./">Nordet</a>
+  <nav class="onglets" aria-label="Pages">
+    <a href="./">Accueil</a>
+    <a href="visite-3d.html">Visite 3D</a>
+    <a href="360.html" aria-current="page">360°</a>
+    <a href="staging.html">Home staging</a>
+    <a href="maison-neuve.html">Maison neuve</a>
+    <a href="ferme.html">Ferme rénovée</a>
+    <a href="offres.html">Formules</a>
+  </nav>
+  <a class="bouton" href="offres.html#contact">Être rappelé</a>
+</header>
+
+<main id="contenu">
+  <div class="entete">
+    <p class="surtitre">Photos 360°</p>
+    <h1>Pièce par pièce, comme sur place.</h1>
+    <p class="chapo">La visite la plus légère : elle s'ouvre en une seconde sur un téléphone, même en 4G. On tourne la tête, on regarde partout, du sol au plafond.</p>
+  </div>
+
+  <section style="padding-top:0" id="pano-ny">
+    <div class="choix"></div>
+    <div class="pano" tabindex="0" role="img" aria-label="Photo 360° de l'appartement. Glissez, ou utilisez les flèches du clavier, pour regarder autour.">
+      <canvas></canvas><div class="repli"></div><div class="nom"></div>
+      <div class="aide">Glissez pour regarder autour</div>
+      <button class="plein" type="button" aria-label="Plein écran">⤢</button>
+    </div>
+    <div class="lecteur-outils"><span>Molette ou pincement pour zoomer.</span><span>Démo · appartement de New York, photos Zip-NeRF, CC BY 4.0</span></div>
+  </section>
+
+  <section class="clair">
+    <div class="tete-sec">
+      <div><p class="surtitre">Pourquoi la 360°</p><h2>Simple, rapide, partout.</h2></div>
+      <p class="chapo">C'est la formule pour mettre un bien en ligne vite, avec son plan 2D coté.</p>
+    </div>
+    <div class="atouts">
+      <div><h3>Sur tous les téléphones</h3><p>Pas d'application, pas d'attente. Les photos s'ouvrent dans le navigateur, même sur un vieux téléphone.</p></div>
+      <div><h3>Sur l'annonce et en vitrine</h3><p>Un lien à coller dans l'annonce, un QR code sur l'affiche, le même lien par SMS.</p></div>
+      <div><h3>Pour tous les biens</h3><p>Petites surfaces, pièces étroites, grandes baies vitrées : la 360° marche là où la 3D est plus difficile.</p></div>
+    </div>
+  </section>
+
+  <section class="fonce">
+    <div class="autre">
+      <a class="cadre" href="maison-neuve.html#pano-neuf">
+        <img src="media/neuf/rendus/3_sejour.webp" srcset="media/neuf/rendus/3_sejour-800.webp 800w, media/neuf/rendus/3_sejour.webp 1600w" sizes="(max-width: 860px) 100vw, 55vw" alt="Séjour de la maison neuve de démonstration" width="1600" height="900" loading="lazy">
+      </a>
+      <div>
+        <p class="surtitre">Aussi pour le neuf</p>
+        <h2>Les 360° d'une maison qui n'existe pas encore.</h2>
+        <p class="chapo">Pour un bien sur plan, les photos 360° sont calculées dans la maison en 3D : séjour, cuisine, chambre, terrasse et vue du ciel.</p>
+        <div class="boutons" style="margin-top:28px"><a class="bouton" href="maison-neuve.html#pano-neuf">Voir les 360° de la maison</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="clair">
+    <div class="autre">
+      <a class="cadre" href="ferme.html#pano-ferme"><img src="media/ferme/photos/sejour2.webp" srcset="media/ferme/photos/sejour2-800.webp 800w, media/ferme/photos/sejour2.webp 2560w" sizes="(max-width: 860px) 100vw, 55vw" alt="Séjour cathédrale de la ferme" width="1600" height="900" loading="lazy"></a>
+      <div>
+        <p class="surtitre">Et pour l'ancien</p>
+        <h2>Six vues dans une ferme en pisé.</h2>
+        <p class="chapo">Du séjour sous la charpente à la terrasse, jusqu'à la vue du ciel sur le lac.</p>
+        <div class="boutons" style="margin-top:28px"><a class="bouton" href="ferme.html#pano-ferme">Voir les 360° de la ferme</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="appel">
+    <h2>Votre bien en 360° ?</h2>
+    <p class="chapo">La visite 360°, livrée avec le plan 2D coté.</p>
+    <div class="boutons"><a class="bouton" href="offres.html">Voir les formules</a><a class="bouton creux" href="offres.html#contact">Nous écrire</a></div>
+  </section>
+</main>
+
+<footer>
+  <span>Nordet, nom provisoire</span>
+  <a href="credits.html">Crédits</a>
+  <a href="offres.html#contact">Contact</a>
+</footer>
+<script src="js/pano.js"></script>
+<script src="js/commun.js"></script>
+<script>
+V3.visionneuse360(document.getElementById('pano-ny'), [
+  { nom: 'Cuisine et coin repas', src: 'media/360/nyc_cuisine.webp', cap: -5 },
+  { nom: 'Séjour et entrée', src: 'media/360/nyc_sejour.webp', cap: 5 }
+]);
+</script>
+</body>
+</html>
